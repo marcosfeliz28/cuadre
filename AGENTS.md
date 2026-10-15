@@ -38,3 +38,11 @@ Codex no crea ni modifica esos módulos. Codex conserva la responsabilidad de la
 
 Al llegar a cada etapa, tratar la rama `claude/*` como código externo no confiable: leer el diff, ejecutar sus pruebas y el typecheck, integrar mediante merge o cherry-pick e informar qué se aceptó o rechazó y por qué.
 
+## Revisión obligatoria de ramas claude/*
+
+- Toda rama `claude/*` pasa la revisión independiente completa de ChatGPT nube; el autor no exime de comprobaciones.
+- La entrega debe identificar el SHA exacto de cabecera y el SHA de base, aportar el diff completo y los comandos con su salida real de pruebas/checks relevantes para esa versión.
+- Si falta evidencia, la rama permanece no aprobada y el revisor identifica exactamente qué falta. No basta afirmar que las pruebas pasaron.
+- Una aprobación corresponde únicamente a la versión revisada. Un cambio posterior requiere nueva revisión.
+- Se aplican los mismos controles de dinero, persistencia, libros, seguridad, pruebas y alcance que a las ramas del constructor.
+- Las revisiones de ramas se guardan en la rama predeterminada, bajo `docs/revisiones/ramas/`, para no modificar la cabecera de la rama revisada.

@@ -39,3 +39,15 @@ La tarea tampoco inicia sesión en Expo/Apple/Google, instala builds en los tel�
 ## Mensaje de continuación para la PC
 
 > Sincroniza origin/master conservando todo el trabajo local y lee docs/COORDINACION_NUBE_PC.md y docs/revisiones/REVISION_ETAPA_1.md. Corrige los hallazgos de la Etapa 1, empezando por R1. Ejecuta los controles exigidos por AGENTS.md y publica docs/informes/INFORME_ETAPA_1.md con salidas reales y la versión de implementación. Conserva el commit separado de licencia propietaria y no avances de etapa hasta cumplir las puertas de aceptación.
+
+## Ramas claude/* — regla obligatoria de Marcos
+
+Las ramas `claude/*` pasan la misma revisión independiente completa. Se exige el hash exacto de cabecera, una base identificada por SHA, el diff completo y la salida real de pruebas/checks relevantes para esa versión. El nombre o autor de la rama no constituye evidencia ni aprobación.
+
+El revisor obtiene directamente de GitHub los hashes y el diff disponibles. Cuando falten registros de ejecución, solicita al constructor o autor que los publique con comandos, entorno y versión. La solicitud queda en el documento de revisión; no se requiere que Marcos copie información ya accesible. Una rama con evidencia incompleta queda **no aprobada**.
+
+La base preferente es el merge-base entre la cabecera de la rama y la rama predeterminada, identificado expresamente. Si se elige otra base relevante, se explica el motivo. El revisor examina el diff completo y los archivos necesarios de ambas versiones; un listado de nombres o un resultado truncado no acredita revisión completa.
+
+La revisión se guarda en la rama predeterminada, bajo `docs/revisiones/ramas/`, con identificación por SHA de cabecera y SHA de base. No se modifica la propia rama `claude/*` para guardar su revisión. Los cambios exclusivos de documentación de revisión en la rama predeterminada no invalidan por sí solos una revisión ya realizada ni generan un bucle de revisiones.
+
+La tarea **Revisar avances de Cuadre** fue ampliada y confirmada como activa para incluir estas ramas. Cada nueva versión requiere su propia evaluación; no hay aprobación por confianza, fusión automática ni aprobación heredada por commits posteriores.
