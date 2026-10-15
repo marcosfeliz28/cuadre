@@ -1,8 +1,54 @@
 # REVISIÓN INDEPENDIENTE INCREMENTAL — Etapa 1
 
+## Seguimiento documental vigente — 15 de octubre de 2026
+
+- Rama predeterminada resuelta mediante GitHub: `master`; **commit consultado: `63f57114baa58545a7f36697262f5e2826deecdb`**.
+- **Informe vigente: `docs/informes/INFORME_ETAPA_1.md`, blob `efd34d9561541702af1fc3e4e1cb4b131c190c3a`.**
+- **Protocolo de entrada:** `docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md`, blob `35850a53be3d5242ade122b279f9ec6579dc25fa`.
+- **Inspección nativa publicada por PC:** `docs/revisiones/evidencias/etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md`, blob `6826c3fb3f9529c854e8f896f80521110146e19d`.
+- Revisión anterior conservada: blob `6bb264d75615e3bcf13ffffe9e877dec696a698c`, [versión publicada en b934f12](https://github.com/marcosfeliz28/cuadre/blob/b934f124518b09685e9a49dc6e101d147a328098/docs/revisiones/REVISION_ETAPA_1.md).
+- [Diff completo de seguimiento](https://github.com/marcosfeliz28/cuadre/compare/b934f124518b09685e9a49dc6e101d147a328098...63f57114baa58545a7f36697262f5e2826deecdb): tres documentos, **180 inserciones y cero eliminaciones**, patches completos examinados sin truncamiento. Comprende la referencia del informe al protocolo, el protocolo ya revisado y la nueva inspección de PC. No cambia producto, pruebas automatizadas, configuración, dependencias o licencia.
+- Incremento solicitado `63f5711`: dos documentos, **47 inserciones y cero eliminaciones**. Se leyó íntegro INSPECCION_NATIVA_PC.md y la referencia añadida al protocolo.
+- AGENTS, GUIA, SISTEMA y DECISIONES_V3_2 se consultaron desde este mismo commit. Conservan respectivamente los blobs `cb9ed54766affac6dec78718d02150114a372af3`, `0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce`, `e4125c9e3776a33a395160b63ba0404300e71c68` y `0240977cb42df54b5b69530fbb0e5af5b56bbad0`, ya leídos. Se mantienen v3.2 y los roles separados.
+
+**Veredicto documental: APROBAR la incorporación de evidencia estática de PC con el alcance precisado en esta revisión.** Se conserva la aprobación técnica del código `839e2b33592507350155b6d23be6b451170d1de2`. **PF-20/PF-21 siguen PENDIENTE y la Etapa 1 sigue abierta.** Aceptar el documento no valida el APK ni renueva pruebas de producto.
+
+### Evidencia aceptada y límites
+
+La fuente publicada identifica el mismo build `39dec9ea-2021-4b86-865a-6c2043d858d1`, SHA-256 declarado del APK `69D81045B423F65C3FD2ACFB4D779FA083E2823EE8A39E833E829E4FE966A585`, entorno Windows y autoría PC. Declara 131 948 267 bytes, 1 319 entradas ZIP y 100 .so. Son resultados de inspección estática publicados por PC; Nube no los presenta como mediciones propias ni verificaciones independientes de bytes.
+
+La tabla contiene ocho entradas: libcrypto.so y libexpo-sqlite.so para arm64-v8a, armeabi-v7a, x86 y x86_64. Los ocho campos SHA-256 tienen 64 caracteres hexadecimales y el hash arm64 de libexpo-sqlite.so coincide textualmente entre tabla y nota de extracción (`332667D50AF1605243C7F6C9E2FD21D6FDA73611C3E262B43BE5351CD1090F57`). Esto verifica formato y consistencia del documento, sin recalcular hashes.
+
+La búsqueda binaria de PC se limita a arm64 y publica los nombres `cipher_version`, `sqlite3_key` y `sqlite3_rekey`. No se extrapola esa búsqueda a los otros ABI ni se confirma que sean símbolos exportados, funciones ejecutadas, bibliotecas cargadas o prueba de cifrado real.
+
+**Precisiones exclusivamente documentales incorporadas:**
+
+1. INSPECCION_NATIVA_PC.md identifica expresamente que tamaños, hashes y nombres son resultados de PC, sin descarga ni repetición de Nube.
+2. La siguiente comprobación física exige dispositivo identificado. Un emulador aporta evidencia nativa complementaria y separada; no completa la prueba física del candidato.
+3. La referencia del protocolo se convierte en enlace relativo y atribuye los datos a PC. No cambia ninguna celda de resultados o evidencia.
+
+No hay defectos de producto CRÍTICOS, ALTOS o MEDIOS nuevos comprobados en este incremento documental. La precisión de alcance evita convertir una presencia estática o una comprobación de emulador en aceptación física.
+
+### Informe, protocolo y pendientes conservados
+
+El nuevo blob del informe se registra por su referencia al protocolo ya revisado. La cobertura comprende PF-01 a PF-24, controles técnicos preparados por PC y registro separado de iPhone/TestFlight. **Los 24 resultados y sus celdas de evidencia se comprobaron y conservan PENDIENTE**, incluidos PF-20/PF-21. La aprobación de cobertura documental ya publicada no es entrega de resultados físicos ni auditoría externa final.
+
+**Instrucciones para PC:** conservar la atribución de la inspección; registrar por dispositivo y artefacto el método nativo y el resultado real de PF-20/PF-21 y del resto del [protocolo vigente](evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md). Mantener separados los controles de emulador y el candidato físico, la evidencia remota pendiente y la auditoría externa final. No avanzar de etapa ni compilar de nuevo por esta revisión documental. No se necesita una nueva decisión de Marcos para este registro; autenticaciones y pruebas físicas siguen correspondiéndole cuando proceda.
+
+**Pruebas manuales:** PF-01 a PF-24 y sus variantes Android/iPhone permanecen pendientes. Nube no ejecutó pruebas físicas, tests, Doctor, exportaciones, builds, extracción de bibliotecas ni nuevas consultas o descargas EAS en este seguimiento. Los límites HTTP 403 anteriores se conservan como antecedentes, sin reintentos ni avisos repetidos.
+
+**Ramas Claude:** enumeración paginada per_page=100: página 1 nueve ramas (ocho claude/*), página 2 vacía. Las ocho cabeceras coinciden con [el seguimiento registrado](ramas/SEGUIMIENTO_CLAUDE.json). No hay SHA nuevo ni cambio de implementación de la base; se mantienen sus revisiones y NO APROBADA, sin regenerarlas por el avance documental de master. No se fusionaron ni modificaron ramas Claude.
+
+Esta publicación cambia únicamente esta revisión y las dos precisiones documentales indicadas. Conserva el informe publicado, producto y licencia; no controla ni reanuda la sesión de PC y no envía mensajes a terceros.
+
+## Antecedente conservado — revisión del APK publicada en b934f12
+
+El texto siguiente corresponde al informe de f0f7ed1 y sus blobs históricos. La identidad documental vigente es la registrada arriba; sus límites técnicos, pruebas anteriores y pendientes se conservan.
+
+
 Fecha de actualización: 15 de octubre de 2026. Revisor: ChatGPT Nube.
 
-## Identidad y alcance vigentes
+## Identidad y alcance de la comprobación anterior del APK
 
 - Repositorio privado: `marcosfeliz28/cuadre`. Rama predeterminada resuelta en GitHub: `master`.
 - **Commit consultado del informe nuevo: `f0f7ed14453414990a0f300fab5d36ee3e3c791b`.**
