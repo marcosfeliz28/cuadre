@@ -1,28 +1,32 @@
 # REVISIÓN INDEPENDIENTE INCREMENTAL — Etapa 1
 
-Fecha: 15 de octubre de 2026. Revisor: ChatGPT Nube.
+Fecha de actualización: 15 de octubre de 2026. Revisor: ChatGPT Nube.
 
-## Identidad y alcance
+## Identidad y alcance vigentes
 
-- Repositorio privado: `marcosfeliz28/cuadre`. Rama predeterminada resuelta mediante GitHub: `master`.
-- **Commit evaluado: `839e2b33592507350155b6d23be6b451170d1de2`.**
-- **Base solicitada: `f47abf794bdc43ba0afe04cba4a341ae1567c3a6`.**
-- **Informe: `docs/informes/INFORME_ETAPA_1.md`, blob `13ff5eeddc13a8b024e0fcd563454e0bcdf708d4`.**
-- GitHub y el checkout local coinciden. La comparación completa tiene 21 archivos: ocho de producto/pruebas/informe (**124 inserciones, 20 eliminaciones**) y trece de revisiones/evidencias del propio revisor ya publicadas. Estas últimas coinciden íntegramente con `c5d9ccf`; no introducen producto. Se leyó el diff de implementación, pruebas e informe completo, sin truncamiento pendiente.
-- Se consultaron desde este SHA `AGENTS.md`, `docs/GUIA.md`, `docs/SISTEMA.md` y `docs/DECISIONES_V3_2.md`: sus blobs son los mismos ya leídos. Prevalecen v3.2 y los roles separados.
-- La revisión es incremental del código y evidencia disponibles. Las exportaciones y el SQLite de Node no acreditan un binario nativo ni pruebas físicas.
+- Repositorio privado: `marcosfeliz28/cuadre`. Rama predeterminada resuelta en GitHub: `master`.
+- **Commit consultado del informe nuevo: `f0f7ed14453414990a0f300fab5d36ee3e3c791b`.**
+- **Informe: `docs/informes/INFORME_ETAPA_1.md`, blob `744fe05acb0a9ef6205b728bdd62bc8fb86fc4b0`.**
+- **Código con aprobación técnica conservada: `839e2b33592507350155b6d23be6b451170d1de2`.**
+- Commit fuente del APK **declarado por PC**: `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`. GitHub permite comprobar que ese commit solo cambia tres documentos del revisor respecto a `839e2b3`; producto, pruebas, configuración y dependencias son idénticos. La asociación del archivo remoto con ese commit sigue declarada por PC, porque EAS respondió 403.
+- Base de esta entrega documental: `e24b2413bbae17ed1fe943b2db1434b5d5b0fa45`. El diff íntegro hasta el commit consultado cambia únicamente el informe: **12 inserciones y 10 eliminaciones**, examinadas completas. Se contrastaron además los árboles completos de código aprobado, fuente declarada del build y master: los cambios son exclusivamente documentación; 29 archivos críticos conservan su blob.
+- AGENTS, GUIA, SISTEMA y DECISIONES_V3_2 se consultaron desde el commit del informe. Conservan los blobs ya leídos: `cb9ed54766affac6dec78718d02150114a372af3`, `0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce`, `e4125c9e3776a33a395160b63ba0404300e71c68` y `0240977cb42df54b5b69530fbb0e5af5b56bbad0`. Prevalecen v3.2 y los roles separados.
+- [Evidencia de esta comprobación del APK](evidencias/etapa-1-apk-39dec9ea/VERIFICACION_APK.md), [resultados y manifiesto](evidencias/etapa-1-apk-39dec9ea/RESULTADOS.json) y [diff completo del informe](evidencias/etapa-1-apk-39dec9ea/DELTA_INFORME.patch).
+- No se repitieron tests, Doctor ni exportaciones ni se compiló, instaló o ejecutó un APK/IPA en esta actualización. La sección 3 conserva las ejecuciones anteriores sobre el código exacto `839e2b3`.
 
-Antecedentes: [rechazo de 07e63a9/1eff60f](https://github.com/marcosfeliz28/cuadre/blob/10d803f85681164f9e93dba9cf331bad3d0a0b63/docs/revisiones/REVISION_ETAPA_1.md), [rechazo de e51aeb9](https://github.com/marcosfeliz28/cuadre/blob/e1ac5880f405f5efdc31d8ee58c8d3b739fb929b/docs/revisiones/REVISION_ETAPA_1.md) y [aprobación con cambios de f47abf7](https://github.com/marcosfeliz28/cuadre/blob/4ab542732208c3a40105aca17640ee77bd8427e4/docs/revisiones/REVISION_ETAPA_1.md). Conservan validez para sus versiones respectivas.
+Antecedentes: [revisión técnica completa de 839e2b3](https://github.com/marcosfeliz28/cuadre/blob/4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba/docs/revisiones/REVISION_ETAPA_1.md), [rechazo de 07e63a9/1eff60f](https://github.com/marcosfeliz28/cuadre/blob/10d803f85681164f9e93dba9cf331bad3d0a0b63/docs/revisiones/REVISION_ETAPA_1.md), [rechazo de e51aeb9](https://github.com/marcosfeliz28/cuadre/blob/e1ac5880f405f5efdc31d8ee58c8d3b739fb929b/docs/revisiones/REVISION_ETAPA_1.md) y [aprobación con cambios de f47abf7](https://github.com/marcosfeliz28/cuadre/blob/4ab542732208c3a40105aca17640ee77bd8427e4/docs/revisiones/REVISION_ETAPA_1.md). El blob previo del informe era `13ff5eeddc13a8b024e0fcd563454e0bcdf708d4`; el vigente para este expediente es el identificado arriba.
 
 ## 1. Veredicto
 
-**APROBAR técnicamente el código revisado de Etapa 1 en `839e2b3`.**
+**APROBAR técnicamente el código revisado de Etapa 1 en `839e2b3` (aprobación conservada).**
 
-Se comprobó el cierre del caso legado restante de **R12** y la conservación de `batchId`, `recurringId`, `recurringMonth`, `rowHash` y `deletedAt` al editar. Pasaron independientemente **93 pruebas, TypeScript, Expo Doctor 21/21, exportaciones Android/iOS y el harness ampliado del revisor**. No se encontraron hallazgos CRÍTICOS, ALTOS o MEDIOS nuevos en este incremento; el MEDIO de R12 queda cerrado para este SHA.
+**Candidato APK registrado; verificación externa de sus metadatos y bytes pendiente por HTTP 403. Etapa 1 sigue abierta.** No se concede aprobación de funcionamiento del binario ni cierre de etapa por los datos declarados.
 
-PC puede preparar un nuevo candidato interno desde esta versión técnicamente revisada y registrar su procedencia. **No queda cerrada la Etapa 1 ni se autoriza avanzar a la Etapa 2.** Faltan el nuevo binario identificado, las pruebas físicas Android/iPhone y la auditoría externa aplicable sobre la versión final. La aprobación no se extiende a commits posteriores ni a ramas Claude.
+La revisión técnica anterior comprobó el cierre del caso legado restante de **R12** y la conservación de `batchId`, `recurringId`, `recurringMonth`, `rowHash` y `deletedAt` al editar. En aquella ejecución pasaron independientemente **93 pruebas, TypeScript, Expo Doctor 21/21, exportaciones Android/iOS y el harness ampliado del revisor**. El MEDIO de R12 permanece cerrado para ese SHA. En este incremento documental no se identifican defectos de producto CRÍTICOS, ALTOS o MEDIOS nuevos; el bloqueo de acceso externo es una limitación de comprobación, no un fallo reproducido de la app.
 
-## 2. Hallazgos y comprobaciones
+PC publicó un candidato identificado como `39dec9ea-2021-4b86-865a-6c2043d858d1`; sus datos constan en la sección 8 con su nivel de verificación. **No queda cerrada la Etapa 1 ni se autoriza avanzar a la Etapa 2.** Siguen pendientes la comprobación externa del artefacto accesible, las pruebas físicas Android/iPhone, TestFlight y la auditoría externa aplicable sobre la versión final. La aprobación técnica se aplica al producto idéntico cotejado por GitHub; no se extiende al comportamiento del APK, a cambios posteriores de producto ni a ramas Claude.
+
+## 2. Antecedentes técnicos conservados y comprobación de identidad
 
 ### R12 — MEDIO anterior, corregido en v7
 
@@ -70,10 +74,12 @@ Para comprobar `deletedAt`, el harness incluye deliberadamente una fila borrada 
 - Los avisos de dependencias ya documentados siguen pendientes de tratamiento compatible antes de tienda. No cambian dependencias ni lockfile en este incremento; no se repitió `npm audit`.
 - SQLCipher está habilitado en configuración, Android mantiene `allowBackup:false` y preview es interno con bypass explícito desactivado en producción. Esto no acredita el contenido ni comportamiento de un binario instalado.
 - Publicador/identificador de tiendas sigue provisional. Letra grande, modo oscuro, privacidad de la vista de aplicaciones recientes y backup/restauración del sistema necesitan comprobación física.
-- El informe registra el build anterior `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` de `f47abf7` como FINISHED y reemplazado. Estado, descarga y longitud son **evidencia declarada por PC**: Nube no verificó EAS ni descargó ese APK en esta revisión. No es un binario de `839e2b3`.
+- El build anterior `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` de `f47abf7` está reemplazado. El candidato actual es `39dec9ea-2021-4b86-865a-6c2043d858d1`; estado, procedencia remota, tamaño, huella y contenido ZIP siguen **declarados por PC**, según la sección 8. Los 403 observados por Nube no demuestran que el build haya fallado ni que el enlace falle desde el teléfono de Marcos.
 - No hay informe de otra etapa que permita declararla entregada. Se mantiene activa la Etapa 1.
 
-## 3. Ejecución independiente y evidencia reproducible
+## 3. Ejecución independiente anterior sobre 839e2b3 y evidencia reproducible
+
+**Histórico conservado. Ninguno de los comandos de esta sección se repitió en la comprobación del nuevo APK.**
 
 Entorno: Linux, Node `v24.19.0`, npm `11.9.0`; checkout separado fijado en el SHA evaluado. Instalación con `npm ci --ignore-scripts --no-audit --no-fund`: exit 0, 859 paquetes.
 
@@ -119,19 +125,19 @@ El harness transpila los archivos originales sin modificarlos; conserva una inst
 
 ## 4. Ramas Claude
 
-Se enumeraron las ramas por GitHub con paginación (`per_page=100`, páginas 1 y 2; segunda vacía). Las ocho cabeceras coinciden con [el seguimiento publicado](ramas/SEGUIMIENTO_CLAUDE.json); no hay nuevo SHA que justifique repetir el aviso de la misma versión. El merge-base de `claude/fix-compat` con el candidato sigue siendo `4ab542732208c3a40105aca17640ee77bd8427e4`.
+Se enumeraron mediante GitHub con per_page=100: página 1, nueve ramas (ocho claude/* y master); página 2 vacía. Las ocho cabeceras coinciden con [el seguimiento publicado](ramas/SEGUIMIENTO_CLAUDE.json); no hay nuevo SHA ni cambio de producto de la base que justifique repetir sus avisos. Los commits nuevos de master son documentación.
 
-**Todas conservan NO APROBADA y sus solicitudes de evidencia pendientes.** Esta revisión de master no completa las revisiones de rama que registran contenido sin examinar, ni sustituye sus logs, ni concede aprobación por autoría. La compatibilidad de cualquier integración futura debe comprobarse contra el esquema vigente v7; no se modificó ni fusionó una rama Claude.
+Todas conservan **NO APROBADA** para sus versiones exactas. La revisión más reciente de fix-compat corresponde a `bc27590bd53279b2ebfaeeb86870e6c98c2aca07`, base `4a2bfa1f2c227e2df8866e51c3ae267e4a190ba1`, con FC4 cerrado para los casos señalados y FC8 pendiente. Las demás conservan sus expedientes y limitaciones anteriores. Esta actualización no integra, aprueba ni modifica ramas Claude y no realiza su auditoría externa.
 
 ## 5. Instrucciones concretas para Codex PC
 
-1. Mantener la aprobación técnica vinculada a `839e2b33592507350155b6d23be6b451170d1de2`. Puede prepararse el APK interno desde ese código. Si el checkout incluye después solo documentación del revisor, registrar tanto su SHA de build como el SHA de producto revisado y demostrar que el producto es idéntico.
-2. Publicar el nuevo id EAS, perfil/entorno, commit exacto, estado real, enlace, tamaño y SHA-256 del APK descargado. Actualizar el informe para identificar el candidato nuevo; el build de `f47abf7` no valida v7.
-3. Ejecutar con Marcos las comprobaciones físicas de abajo, con datos sintéticos para fallos de clave/motor y migraciones. Registrar plataforma, versión instalada, resultado real y evidencia, separando los casos pendientes.
-4. Completar la auditoría externa de Etapa 1 sobre la versión final. No equiparar un módulo puro Claude, ni una auditoría de una versión anterior, con esa aceptación.
-5. Mantener la Etapa 1 activa hasta cumplir todas sus puertas. Cualquier cambio posterior de producto requiere revisión incremental. No fusionar módulos futuros ni aplicar actualizaciones incompatibles de dependencias para eliminar avisos.
+1. Conservar este candidato y su asociación declarada con `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`, cuyo producto es idéntico al código revisado `839e2b33592507350155b6d23be6b451170d1de2`. No hace falta repetir una compilación por esta revisión documental.
+2. Dejar evidencia persistente de metadatos EAS: comando y versión de CLI, salida real de `eas build:view 39dec9ea-2021-4b86-865a-6c2043d858d1 --json`, con id, estado, plataforma, buildProfile, distribution, gitCommitHash, completedAt y buildUrl. Omitir secretos/URLs temporales de logs si aparecen. El informe actual resume esos datos, pero no adjunta esa salida.
+3. Publicar o referenciar las salidas reales ya obtenidas de descarga, tamaño, SHA-256 y comprobación ZIP del mismo archivo, con comandos y entorno. No se pide a Marcos copiar datos ni autenticarse para resolver un 403 de Cloudflare. La coincidencia documental es comprobable; la comprobación independiente de bytes sigue pendiente mientras el enlace no sea accesible al revisor.
+4. Ejecutar con Marcos las pruebas físicas de la sección 7 sobre ese candidato, registrando build, plataforma y resultados reales. Mantener TestFlight y auditoría externa final de Claude como pendientes separados.
+5. Mantener la Etapa 1 activa hasta cumplir sus puertas. Cualquier nuevo cambio de producto requiere revisión incremental. No fusionar módulos futuros ni aplicar actualizaciones incompatibles de dependencias para eliminar avisos.
 
-Esta publicación contiene únicamente la revisión, su harness y las salidas del revisor. No modifica producto, LICENSE ni metadatos de licencia, no compila un APK/IPA, no publica en tiendas y no envía mensajes a terceros.
+Esta publicación modifica solo documentación de revisión y resultados. Conserva producto, informe del constructor, LICENSE y metadatos de licencia. No compila ni publica la app, no controla la sesión de PC y no envía mensajes a terceros.
 
 ## 6. Decisiones de Marcos
 
@@ -151,4 +157,33 @@ No hace falta una decisión adicional para cerrar las correcciones técnicas rev
 - iPhone: build firmado, instalación/TestFlight y repetición de los casos aplicables, incluidas las limitaciones de clave `THIS_DEVICE_ONLY` frente al respaldo/restauración del sistema.
 - Auditoría externa completa de Claude requerida para Etapa 1 sobre el código final. Los expedientes anteriores no acreditan la auditoría de `839e2b3`.
 
-El siguiente paso es obtener y probar el binario del código aprobado. La aprobación técnica por sí sola no acepta tiendas ni permite pasar de etapa.
+El candidato está identificado documentalmente; corresponde probarlo físicamente y completar la evidencia remota y auditoría final. La aprobación técnica conserva sus límites de versión y no permite pasar de etapa.
+
+
+## 8. Actualización del candidato Android — alcance exacto
+
+Informe consultado en `f0f7ed14453414990a0f300fab5d36ee3e3c791b`, blob `744fe05acb0a9ef6205b728bdd62bc8fb86fc4b0`. [Ficha EAS declarada](https://expo.dev/accounts/marcosfeliz28/projects/cuadre/builds/39dec9ea-2021-4b86-865a-6c2043d858d1) y [enlace de descarga declarado](https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk).
+
+| Dato | Valor publicado por PC | Resultado independiente de Nube |
+|---|---|---|
+| Build | `39dec9ea-2021-4b86-865a-6c2043d858d1` | Identificado en el informe; ficha/API inaccesibles (403). |
+| Estado/fin | FINISHED; 2026-10-15 09:02:07 UTC | Declarado, sin confirmación remota independiente. |
+| gitCommitHash | `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba` | Su árbol existe y tiene producto idéntico a 839e2b3. Que sea la fuente del APK sigue declarado por PC. |
+| Perfil/distribución | Configuración preview: internal, APK, bypass interno true | Verificado en eas.json idéntico. El perfil y entorno efectivos del build requieren la salida EAS; no se deducen del nombre o extensión. |
+| HTTP/tipo | 200; application/octet-stream | El GET de Nube respondió 403 antes de descargar; no se confirmó el 200 de PC. |
+| Tamaño/nombre | 131 948 267 bytes; application-39dec9ea-2021-4b86-865a-6c2043d858d1.apk | Declarado por PC; no se midió un APK completo. |
+| SHA-256 | `69D81045B423F65C3FD2ACFB4D779FA083E2823EE8A39E833E829E4FE966A585` | Declarado; Nube no calculó esta huella. |
+| ZIP/APK | 1 319 entradas, AndroidManifest.xml, classes.dex y 100 .so | Declarado; Nube no pudo abrir ni comprobar CRC, firma, paquete o bibliotecas del archivo remoto. |
+| Producto/configuración | Núcleo 839e2b3, configuración de 4bbb616 | Verificado por comparación completa de árboles GitHub; sin cambios fuera de documentación hasta master consultado. |
+
+Observaciones de acceso del 15 de octubre de 2026, 15:09:13 UTC (11:09:13 en America/La_Paz):
+
+- GET de ficha expo.dev: HTTP 403.
+- POST de consulta de solo lectura a api.expo.dev/graphql: HTTP 403, Cloudflare 1010 `browser_signature_banned`, respuesta retryable=false.
+- GET del APK siguiendo redirecciones: HTTP 403. No se obtuvo un archivo APK completo ni SHA/ZIP independientes.
+- El navegador conectado tampoco pudo abrir la ficha. GitHub no tiene check-runs ni estados individuales sobre 4bbb616 que aporten una confirmación alternativa de EAS; el agregado vacío «pending» no describe el estado del build.
+- El entorno de nube tenía red unrestricted/enforced; no se solicitaron más permisos, no se cambió la identidad del cliente para eludir el bloqueo y no se repitieron las consultas rechazadas.
+
+La corrección R1 del formulario, parser estricto, calendario, fail-closed/SecureStore, comprobación del motor y correcciones R7–R12 conservan sus blobs revisados; no se afirma que fallen de nuevo. El informe nuevo existe y su blob queda registrado. La aprobación del código sigue vigente; la verificación del artefacto y su funcionamiento en dispositivos permanece pendiente.
+
+Las cifras de módulos exportados del informe son resultados publicados por PC; no se repitió su exportación ni se equiparan a comprobación de un APK. No se declara prueba física, auditoría externa final ni cierre total.
