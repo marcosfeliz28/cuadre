@@ -7,6 +7,7 @@ import { DOP_RATE_MICROS, parseAmountToMinor, rateToMicros } from '@/src/domain/
 import { localAccountingDate } from '@/src/domain/date';
 import type { Currency, Flow, Transaction } from '@/src/domain/types';
 import { useAppData } from '@/src/context/AppDataContext';
+import { t } from '@/src/i18n';
 
 interface Props {
   visible: boolean;
@@ -56,7 +57,7 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
       });
       onClose();
     } catch (caught) {
-      Alert.alert('Revisa el movimiento', caught instanceof Error ? caught.message : 'No se pudo guardar');
+      Alert.alert(t('transaction.review'), caught instanceof Error ? caught.message : t('transaction.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -66,12 +67,12 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Text style={styles.title}>{initial ? 'Editar movimiento' : flow === 'expense' ? 'Nuevo gasto' : 'Nuevo ingreso'}</Text>
-          <Pressable onPress={onClose}><Text style={styles.close}>Cerrar</Text></Pressable>
+          <Text style={styles.title}>{initial ? t('transaction.edit') : flow === 'expense' ? t('transaction.newExpense') : t('transaction.newIncome')}</Text>
+          <Pressable onPress={onClose}><Text style={styles.close}>{t('common.close')}</Text></Pressable>
         </View>
-        <Text style={styles.label}>Monto</Text>
+        <Text style={styles.label}>{t('transaction.amount')}</Text>
         <TextInput style={styles.input} value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="0.00" />
-        <Text style={styles.label}>Moneda</Text>
+        <Text style={styles.label}>{t('transaction.currency')}</Text>
         <View style={styles.row}>
           {(['DOP', 'USD'] as Currency[]).map((item) => (
             <Pressable key={item} style={[styles.choice, currency === item && styles.choiceActive]} onPress={() => setCurrency(item)}>
@@ -80,12 +81,12 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
           ))}
         </View>
         {currency === 'USD' && <>
-          <Text style={styles.label}>Tasa DOP por USD</Text>
-          <TextInput style={styles.input} value={rate} onChangeText={setRate} keyboardType="decimal-pad" placeholder="Escribe la tasa usada" />
+          <Text style={styles.label}>{t('transaction.rate')}</Text>
+          <TextInput style={styles.input} value={rate} onChangeText={setRate} keyboardType="decimal-pad" placeholder={t('transaction.ratePlaceholder')} />
         </>}
-        <Text style={styles.label}>Fecha</Text>
-        <TextInput style={styles.input} value={date} onChangeText={setDate} placeholder="AAAA-MM-DD" />
-        <Text style={styles.label}>Categoría</Text>
+        <Text style={styles.label}>{t('transaction.date')}</Text>
+        <TextInput style={styles.input} value={date} onChangeText={setDate} placeholder={t('transaction.datePlaceholder')} />
+        <Text style={styles.label}>{t('transaction.category')}</Text>
         <View style={styles.wrapChoices}>
           {available.map((item) => (
             <Pressable
@@ -98,14 +99,14 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
             </Pressable>
           ))}
         </View>
-        <Text style={styles.label}>Descripción</Text>
-        <TextInput style={[styles.input, styles.multiline]} value={description} onChangeText={setDescription} multiline placeholder="Opcional" />
+        <Text style={styles.label}>{t('transaction.description')}</Text>
+        <TextInput style={[styles.input, styles.multiline]} value={description} onChangeText={setDescription} multiline placeholder={t('transaction.optional')} />
         <View style={styles.switchRow}>
-          <View style={{ flex: 1 }}><Text style={styles.label}>Es un reembolso</Text><Text style={styles.help}>Restará del total sin guardar un monto negativo.</Text></View>
+          <View style={{ flex: 1 }}><Text style={styles.label}>{t('transaction.refund')}</Text><Text style={styles.help}>{t('transaction.refundHelp')}</Text></View>
           <Switch value={isRefund} onValueChange={setIsRefund} />
         </View>
         <Pressable style={[styles.save, saving && { opacity: 0.6 }]} disabled={saving} onPress={submit}>
-          <Text style={styles.saveText}>{saving ? 'Guardando…' : 'Guardar movimiento'}</Text>
+          <Text style={styles.saveText}>{saving ? t('transaction.saving') : t('transaction.save')}</Text>
         </Pressable>
       </ScrollView>
     </Modal>

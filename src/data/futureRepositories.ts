@@ -1,7 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { assertMoneyMinor } from '@/src/domain/money';
-import type { Budget, ImportBatch, ImportRow, RecurringRule } from '@/src/domain/types';
+import type { AppSettings, Budget, ImportBatch, ImportRow, RecurringRule } from '@/src/domain/types';
 
 export async function saveImportBatch(db: SQLiteDatabase, item: ImportBatch): Promise<void> {
   assertMoneyMinor(item.totalBaseMinor);
@@ -61,4 +61,26 @@ export async function writeSetting(db: SQLiteDatabase, key: string, value: unkno
      ON CONFLICT(key) DO UPDATE SET value_json=excluded.value_json, updated_at=excluded.updated_at`,
     key, JSON.stringify(value), new Date().toISOString(),
   );
+}
+
+export async function readAppSettings(db: SQLiteDatabase): Promise<AppSettings> {
+  return {
+    baseCurrency: 'DOP',
+    locale: 'es-DO',
+    lockEnabled: await readSetting<boolean>(db, 'lockEnabled') ?? false,
+    aiConsent: await readSetting<boolean>(db, 'aiConsent') ?? false,
+    lastBackupAt: await readSetting<string | null>(db, 'lastBackupAt') ?? undefined,
+    schemaVersion: await readSetting<number>(db, 'schemaVersion') ?? 3,
+  };
+}
+
+export async function writeAppSettings(db: SQLiteDatabase, settings: AppSettings): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    await writeSetting(db, 'baseCurrency', settings.baseCurrency);
+    await writeSetting(db, 'locale', settings.locale);
+    await writeSetting(db, 'lockEnabled', settings.lockEnabled);
+    await writeSetting(db, 'aiConsent', settings.aiConsent);
+    await writeSetting(db, 'lastBackupAt', settings.lastBackupAt ?? null);
+    await writeSetting(db, 'schemaVersion', settings.schemaVersion);
+  });
 }

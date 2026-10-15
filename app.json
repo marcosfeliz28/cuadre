@@ -4,6 +4,7 @@
     "slug": "cuadre",
     "version": "1.0.0",
     "orientation": "portrait",
+    "platforms": ["ios", "android"],
     "icon": "./assets/icon.png",
     "scheme": "cuadre",
     "userInterfaceStyle": "automatic",
@@ -16,6 +17,7 @@
     },
     "android": {
       "package": "com.marcosfeliz.cuadre",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

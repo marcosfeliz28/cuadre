@@ -2,6 +2,7 @@ import Svg, { Circle } from 'react-native-svg';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { formatMoney } from '@/src/domain/money';
+import { t } from '@/src/i18n';
 
 interface Slice { color: string; value: number }
 
@@ -10,7 +11,7 @@ export function DonutChart({ slices, total }: { slices: Slice[]; total: number }
   const circumference = 2 * Math.PI * radius;
   let cumulative = 0;
   return (
-    <View style={styles.wrap} accessibilityLabel={`Total del mes ${formatMoney(total)}`}>
+    <View style={styles.wrap} accessibilityLabel={t('home.monthTotal', { amount: formatMoney(total) })}>
       <Svg width={132} height={132} viewBox="0 0 120 120">
         <Circle cx="60" cy="60" r={radius} stroke="#E5E7EB" strokeWidth="14" fill="none" />
         {total > 0 && slices.filter((item) => item.value > 0).map((slice, index) => {
@@ -29,7 +30,7 @@ export function DonutChart({ slices, total }: { slices: Slice[]; total: number }
         })}
       </Svg>
       <View style={styles.label} pointerEvents="none">
-        <Text style={styles.caption}>Total</Text>
+        <Text style={styles.caption}>{t('home.total')}</Text>
         <Text style={styles.total} numberOfLines={1} adjustsFontSizeToFit>{formatMoney(total)}</Text>
       </View>
     </View>

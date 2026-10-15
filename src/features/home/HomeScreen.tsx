@@ -11,6 +11,7 @@ import { isFeatureEnabled } from '@/src/domain/entitlements';
 import { formatMoney } from '@/src/domain/money';
 import type { Category, Flow } from '@/src/domain/types';
 import { TransactionModal } from '@/src/features/transactions/TransactionModal';
+import { t } from '@/src/i18n';
 
 type ViewMode = 'expense' | 'income' | 'balance';
 
@@ -47,12 +48,14 @@ export function HomeScreen(): React.JSX.Element {
     [transactions, activeLedgerId, activeMonth],
   );
   const activeFlow: Flow = view === 'income' ? 'income' : 'expense';
-  const flowCategories = categories.filter((item) => item.flow === activeFlow && !item.isArchived);
+  const flowCategories = categories.filter(
+    (item) => item.flow === activeFlow && (!item.isArchived || totals.has(item.id)),
+  );
   const selectedTotal = view === 'expense'
     ? summary.fixedExpenseBaseMinor + summary.variableExpenseBaseMinor
     : view === 'income' ? summary.incomeBaseMinor : 0;
 
-  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color="#0F766E" /><Text style={styles.loading}>Abriendo tu cuadre cifrado…</Text></View>;
+  if (loading) return <View style={styles.center}><ActivityIndicator size="large" color="#0F766E" /><Text style={styles.loading}>{t('home.loading')}</Text></View>;
   if (error) return <ErrorState message={error} />;
 
   const categorySection = (title: string, items: Category[]) => (
@@ -67,7 +70,7 @@ export function HomeScreen(): React.JSX.Element {
             <View style={[styles.categoryIcon, { backgroundColor: `${category.color}18` }]}><Text style={styles.categoryEmoji}>{category.icon}</Text></View>
             <View style={styles.cardBody}>
               <View style={styles.cardRow}><Text style={styles.cardTitle}>{category.name}</Text><Text style={styles.cardAmount}>{formatMoney(amount)}</Text></View>
-              <View style={styles.cardRow}><Text style={styles.movements}>{categoryTotal?.transactionCount ?? 0} movimientos</Text><Text style={styles.movements}>{Math.round(percentage * 100)}%</Text></View>
+              <View style={styles.cardRow}><Text style={styles.movements}>{t('home.movements', { count: categoryTotal?.transactionCount ?? 0 })}</Text><Text style={styles.movements}>{Math.round(percentage * 100)}%</Text></View>
               <View style={styles.progress}><View style={[styles.progressFill, { width: `${Math.min(percentage * 100, 100)}%`, backgroundColor: category.color }]} /></View>
             </View>
           </Pressable>
@@ -80,8 +83,8 @@ export function HomeScreen(): React.JSX.Element {
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topbar}>
-          <View><Text style={styles.brand}>Cuadre</Text><Text style={styles.subtitle}>Tus cuentas claras</Text></View>
-          <Pressable accessibilityLabel="Ajustes" style={styles.iconButton} onPress={() => router.push('/settings')}><Ionicons name="settings-outline" size={22} color="#334155" /></Pressable>
+          <View><Text style={styles.brand}>Cuadre</Text><Text style={styles.subtitle}>{t('home.tagline')}</Text></View>
+          <Pressable accessibilityLabel={t('nav.settings')} style={styles.iconButton} onPress={() => router.push('/settings')}><Ionicons name="settings-outline" size={22} color="#334155" /></Pressable>
         </View>
         <View style={styles.ledgerSwitch}>
           {ledgers.map((ledger) => (
@@ -96,7 +99,7 @@ export function HomeScreen(): React.JSX.Element {
           <Pressable style={styles.monthArrow} onPress={() => setActiveMonth(moveMonth(activeMonth, 1))}><Ionicons name="chevron-forward" size={20} /></Pressable>
         </View>
         <View style={styles.tabs}>
-          {([['expense', 'Gastos'], ['income', 'Ingresos'], ['balance', 'Balance']] as const).map(([key, label]) => (
+          {([['expense', t('home.expenses')], ['income', t('home.income')], ['balance', t('home.balance')]] as const).map(([key, label]) => (
             <Pressable key={key} style={[styles.tab, view === key && styles.tabActive]} onPress={() => setView(key)}><Text style={view === key ? styles.tabTextActive : styles.tabText}>{label}</Text></Pressable>
           ))}
         </View>
@@ -107,27 +110,27 @@ export function HomeScreen(): React.JSX.Element {
               total={Math.max(0, selectedTotal)}
               slices={flowCategories.map((category) => ({ color: category.color, value: Math.max(0, totals.get(category.id)?.amountBaseMinor ?? 0) }))}
             />
-            <View style={styles.chartCopy}><Text style={styles.chartTitle}>{view === 'expense' ? 'Distribución de gastos' : 'Distribución de ingresos'}</Text><Text style={styles.chartHelp}>Todos los valores consolidados están expresados en DOP.</Text></View>
+            <View style={styles.chartCopy}><Text style={styles.chartTitle}>{view === 'expense' ? t('home.expenseDistribution') : t('home.incomeDistribution')}</Text><Text style={styles.chartHelp}>{t('home.dopHelp')}</Text></View>
           </View>
-          {categorySection(view === 'expense' ? 'Fijos' : 'Ingresos fijos', flowCategories.filter((item) => item.kind === 'fixed'))}
-          {categorySection(view === 'expense' ? 'Variables' : 'Ingresos variables', flowCategories.filter((item) => item.kind === 'variable'))}
+          {categorySection(view === 'expense' ? t('home.fixedExpenses') : t('home.fixedIncome'), flowCategories.filter((item) => item.kind === 'fixed'))}
+          {categorySection(view === 'expense' ? t('home.variableExpenses') : t('home.variableIncome'), flowCategories.filter((item) => item.kind === 'variable'))}
         </> : <View style={styles.balanceCard}>
           {currencySummaries.map((item) => <View key={item.currency} style={styles.currencyBlock}>
             <Text style={styles.currencyTitle}>{item.currency}</Text>
-            <BalanceLine label="Ingresos" value={item.incomeMinor} currency={item.currency} color="#059669" />
-            <BalanceLine label="Gastos" value={item.expenseMinor} currency={item.currency} color="#EA580C" />
-            <BalanceLine label="Neto" value={item.netMinor} currency={item.currency} color={item.netMinor >= 0 ? '#0F766E' : '#DC2626'} />
+            <BalanceLine label={t('home.income')} value={item.incomeMinor} currency={item.currency} color="#059669" />
+            <BalanceLine label={t('home.expenses')} value={item.expenseMinor} currency={item.currency} color="#EA580C" />
+            <BalanceLine label={t('home.net')} value={item.netMinor} currency={item.currency} color={item.netMinor >= 0 ? '#0F766E' : '#DC2626'} />
           </View>)}
-          <Text style={styles.consolidatedTitle}>Consolidado en DOP</Text>
-          <BalanceLine label="Ingresos" value={summary.incomeBaseMinor} color="#059669" />
-          <BalanceLine label="Gastos fijos" value={summary.fixedExpenseBaseMinor} color="#4F46E5" />
-          <BalanceLine label="Gastos variables" value={summary.variableExpenseBaseMinor} color="#EA580C" />
+          <Text style={styles.consolidatedTitle}>{t('home.consolidated')}</Text>
+          <BalanceLine label={t('home.income')} value={summary.incomeBaseMinor} color="#059669" />
+          <BalanceLine label={t('home.fixedCosts')} value={summary.fixedExpenseBaseMinor} color="#4F46E5" />
+          <BalanceLine label={t('home.variableCosts')} value={summary.variableExpenseBaseMinor} color="#EA580C" />
           <View style={styles.divider} />
-          <BalanceLine label="Flujo neto" value={summary.netBaseMinor} color={summary.netBaseMinor >= 0 ? '#0F766E' : '#DC2626'} strong />
-          <Text style={styles.balanceNote}>El balance corresponde únicamente al libro {ledgers.find((item) => item.id === activeLedgerId)?.name}.</Text>
+          <BalanceLine label={t('home.netFlow')} value={summary.netBaseMinor} color={summary.netBaseMinor >= 0 ? '#0F766E' : '#DC2626'} strong />
+          <Text style={styles.balanceNote}>{t('home.ledgerOnly', { name: ledgers.find((item) => item.id === activeLedgerId)?.name ?? '' })}</Text>
         </View>}
       </ScrollView>
-      {view !== 'balance' && <Pressable style={styles.fab} onPress={() => setModalVisible(true)}><Ionicons name="add" size={28} color="#FFF" /><Text style={styles.fabText}>Movimiento</Text></Pressable>}
+      {view !== 'balance' && <Pressable style={styles.fab} onPress={() => setModalVisible(true)}><Ionicons name="add" size={28} color="#FFF" /><Text style={styles.fabText}>{t('home.movement')}</Text></Pressable>}
       <TransactionModal visible={modalVisible} flow={view === 'income' ? 'income' : 'expense'} onClose={() => setModalVisible(false)} />
     </View>
   );

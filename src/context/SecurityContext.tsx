@@ -2,6 +2,7 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import * as SecureStore from 'expo-secure-store';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { t } from '@/src/i18n';
 
 const LOCK_KEY = 'cuadre.lock.enabled';
 
@@ -37,9 +38,9 @@ export function SecurityProvider({ children }: React.PropsWithChildren): React.J
 
   const authenticate = useCallback(async () => {
     const result = await LocalAuthentication.authenticateAsync({
-      promptMessage: 'Desbloquear Cuadre',
-      cancelLabel: 'Cancelar',
-      fallbackLabel: 'Usar código del dispositivo',
+      promptMessage: t('security.prompt'),
+      cancelLabel: t('common.cancel'),
+      fallbackLabel: t('security.deviceFallback'),
       disableDeviceFallback: false,
     });
     if (result.success) setLocked(false);
@@ -52,9 +53,9 @@ export function SecurityProvider({ children }: React.PropsWithChildren): React.J
         LocalAuthentication.hasHardwareAsync(),
         LocalAuthentication.isEnrolledAsync(),
       ]);
-      if (!hardware || !enrolled) throw new Error('Configura Face ID, huella o código del dispositivo primero.');
+      if (!hardware || !enrolled) throw new Error(t('security.setupFirst'));
       const success = await authenticate();
-      if (!success) throw new Error('No se pudo confirmar tu identidad.');
+      if (!success) throw new Error(t('security.authFailed'));
     }
     await SecureStore.setItemAsync(LOCK_KEY, String(enabled));
     setLockEnabledState(enabled);
@@ -66,13 +67,12 @@ export function SecurityProvider({ children }: React.PropsWithChildren): React.J
 
   return (
     <SecurityContext.Provider value={value}>
-      {children}
-      {!loading && locked && <View style={styles.overlay}>
+      {loading ? <View style={styles.screen} /> : locked ? <View style={styles.screen}>
         <Text style={styles.logo}>🔒</Text>
-        <Text style={styles.title}>Cuadre está bloqueado</Text>
-        <Text style={styles.copy}>Tus datos permanecen cifrados en este dispositivo.</Text>
-        <Pressable style={styles.button} onPress={authenticate}><Text style={styles.buttonText}>Desbloquear</Text></Pressable>
-      </View>}
+        <Text style={styles.title}>{t('security.locked')}</Text>
+        <Text style={styles.copy}>{t('security.protected')}</Text>
+        <Pressable style={styles.button} onPress={authenticate}><Text style={styles.buttonText}>{t('security.unlock')}</Text></Pressable>
+      </View> : children}
     </SecurityContext.Provider>
   );
 }
@@ -84,7 +84,7 @@ export function useSecurity(): SecurityValue {
 }
 
 const styles = StyleSheet.create({
-  overlay: { position: 'absolute', inset: 0, zIndex: 1000, backgroundColor: '#F8FAFC', alignItems: 'center', justifyContent: 'center', padding: 28 },
+  screen: { flex: 1, backgroundColor: '#F8FAFC', alignItems: 'center', justifyContent: 'center', padding: 28 },
   logo: { fontSize: 48 }, title: { marginTop: 16, fontSize: 24, fontWeight: '900', color: '#0F172A' },
   copy: { marginTop: 8, color: '#64748B', textAlign: 'center' },
   button: { marginTop: 24, backgroundColor: '#0F766E', paddingHorizontal: 28, paddingVertical: 14, borderRadius: 14 },

@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { t } from '@/src/i18n';
 
 export function ErrorState({ message }: { message: string }): React.JSX.Element {
   return (
     <View style={styles.container}>
       <Text style={styles.icon}>⚠️</Text>
-      <Text style={styles.title}>Cuadre no puede abrir tus datos</Text>
+      <Text style={styles.title}>{t('error.title')}</Text>
       <Text style={styles.message}>{message}</Text>
-      <Text style={styles.note}>La aplicación se detuvo para evitar guardar información sin protección.</Text>
+      <Text style={styles.note}>{t('error.protection')}</Text>
     </View>
   );
 }

@@ -7,6 +7,7 @@ import { useAppData } from '@/src/context/AppDataContext';
 import { formatMoney } from '@/src/domain/money';
 import type { Transaction } from '@/src/domain/types';
 import { TransactionModal } from '@/src/features/transactions/TransactionModal';
+import { t } from '@/src/i18n';
 
 export default function CategoryRoute(): React.JSX.Element {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -16,16 +17,16 @@ export default function CategoryRoute(): React.JSX.Element {
   const [modalVisible, setModalVisible] = useState(false);
   const [editing, setEditing] = useState<Transaction>();
 
-  if (!category) return <View style={styles.empty}><Text style={styles.emptyTitle}>Categoría no encontrada</Text></View>;
+  if (!category) return <View style={styles.empty}><Text style={styles.emptyTitle}>{t('category.missing')}</Text></View>;
 
   const requestDelete = (item: Transaction) => {
-    Alert.alert('Eliminar movimiento', 'Se ocultará del balance y podrás deshacerlo ahora.', [
-      { text: 'Cancelar', style: 'cancel' },
-      { text: 'Eliminar', style: 'destructive', onPress: async () => {
+    Alert.alert(t('category.deleteTitle'), t('category.deleteMessage'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      { text: t('common.remove'), style: 'destructive', onPress: async () => {
         await deleteTransaction(item.id);
-        Alert.alert('Movimiento eliminado', '¿Deseas recuperarlo?', [
-          { text: 'Cerrar' },
-          { text: 'Deshacer', onPress: () => restoreTransaction(item.id) },
+        Alert.alert(t('category.deleted'), t('category.undoQuestion'), [
+          { text: t('common.close') },
+          { text: t('category.undo'), onPress: () => restoreTransaction(item.id) },
         ]);
       } },
     ]);
@@ -35,17 +36,17 @@ export default function CategoryRoute(): React.JSX.Element {
     <View style={styles.screen}>
       <Stack.Screen options={{ title: `${category.icon} ${category.name}` }} />
       <ScrollView contentContainerStyle={styles.content}>
-        {items.length === 0 ? <View style={styles.emptyCard}><Text style={styles.emptyTitle}>Todavía no hay movimientos</Text><Text style={styles.emptyCopy}>Agrega el primero para este mes.</Text></View> : items.map((item) => (
+        {items.length === 0 ? <View style={styles.emptyCard}><Text style={styles.emptyTitle}>{t('category.empty')}</Text><Text style={styles.emptyCopy}>{t('category.emptyHelp')}</Text></View> : items.map((item) => (
           <View key={item.id} style={styles.card}>
             <View style={styles.cardMain}>
               <Text style={styles.amount}>{item.isRefund ? '− ' : ''}{formatMoney(item.amountMinor, item.currency)}</Text>
-              {item.currency === 'USD' && <Text style={styles.base}>Equivale a {formatMoney(item.amountBaseMinor)}</Text>}
-              <Text style={styles.description}>{item.description || 'Sin descripción'}</Text>
-              <Text style={styles.date}>{item.date}{item.isRefund ? ' · Reembolso' : ''}</Text>
+              {item.currency === 'USD' && <Text style={styles.base}>{t('category.equivalent', { amount: formatMoney(item.amountBaseMinor) })}</Text>}
+              <Text style={styles.description}>{item.description || t('category.noDescription')}</Text>
+              <Text style={styles.date}>{item.date}{item.isRefund ? ` · ${t('category.refund')}` : ''}</Text>
             </View>
             <View style={styles.actions}>
-              <Pressable accessibilityLabel="Editar" onPress={() => { setEditing(item); setModalVisible(true); }}><Ionicons name="create-outline" size={23} color="#2563EB" /></Pressable>
-              <Pressable accessibilityLabel="Eliminar" onPress={() => requestDelete(item)}><Ionicons name="trash-outline" size={22} color="#DC2626" /></Pressable>
+              <Pressable accessibilityLabel={t('common.edit')} onPress={() => { setEditing(item); setModalVisible(true); }}><Ionicons name="create-outline" size={23} color="#2563EB" /></Pressable>
+              <Pressable accessibilityLabel={t('common.remove')} onPress={() => requestDelete(item)}><Ionicons name="trash-outline" size={22} color="#DC2626" /></Pressable>
             </View>
           </View>
         ))}

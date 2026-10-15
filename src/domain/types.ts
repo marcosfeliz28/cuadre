@@ -85,3 +85,12 @@ export interface Budget {
   id: string; ledgerId: string; categoryId: string; monthlyLimitBaseMinor: number;
 }
 
+export interface AppSettings {
+  baseCurrency: 'DOP';
+  locale: 'es-DO';
+  lockEnabled: boolean;
+  aiConsent: boolean;
+  lastBackupAt?: string;
+  schemaVersion: number;
+}
+

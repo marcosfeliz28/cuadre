@@ -4,6 +4,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View
 import { useAppData } from '@/src/context/AppDataContext';
 import { useSecurity } from '@/src/context/SecurityContext';
 import type { CategoryKind, Flow } from '@/src/domain/types';
+import { t } from '@/src/i18n';
 
 export default function SettingsRoute(): React.JSX.Element {
   const { categories, activeLedgerId, addCategory, archiveCategory } = useAppData();
@@ -17,7 +18,7 @@ export default function SettingsRoute(): React.JSX.Element {
 
   const toggleLock = async (enabled: boolean) => {
     try { await setLockEnabled(enabled); }
-    catch (caught) { Alert.alert('No se cambió el bloqueo', caught instanceof Error ? caught.message : 'No se pudo verificar'); }
+    catch (caught) { Alert.alert(t('settings.lockUnchanged'), caught instanceof Error ? caught.message : t('settings.verifyFailed')); }
   };
 
   const submitCategory = async () => {
@@ -30,45 +31,45 @@ export default function SettingsRoute(): React.JSX.Element {
       setName('');
       setKeywords('');
     } catch (caught) {
-      Alert.alert('No se creó la categoría', caught instanceof Error ? caught.message : 'Intenta de nuevo');
+      Alert.alert(t('settings.categoryFailed'), caught instanceof Error ? caught.message : t('settings.retry'));
     } finally { setSaving(false); }
   };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <Section title="Seguridad">
+      <Section title={t('settings.security')}>
         <View style={styles.switchRow}>
-          <View style={styles.flex}><Text style={styles.text}>Bloquear al salir de Cuadre</Text><Text style={styles.muted}>Usa Face ID, huella o el código seguro del dispositivo.</Text></View>
+          <View style={styles.flex}><Text style={styles.text}>{t('settings.lock')}</Text><Text style={styles.muted}>{t('settings.lockHelp')}</Text></View>
           <Switch value={lockEnabled} onValueChange={toggleLock} />
         </View>
-        {lockEnabled && <Pressable style={styles.secondaryButton} onPress={authenticate}><Text style={styles.secondaryText}>Probar desbloqueo</Text></Pressable>}
-        <Text style={styles.muted}>La base local usa SQLCipher y su clave se guarda en el almacén seguro del dispositivo.</Text>
+        {lockEnabled && <Pressable style={styles.secondaryButton} onPress={authenticate}><Text style={styles.secondaryText}>{t('settings.testUnlock')}</Text></Pressable>}
+        <Text style={styles.muted}>{t('settings.encryptionHelp')}</Text>
       </Section>
 
-      <Section title={`Categorías · ${activeLedgerId === 'personal' ? 'Personal' : 'Negocio'}`}>
-        <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Nombre de la categoría" />
+      <Section title={t('settings.categories', { ledger: activeLedgerId === 'personal' ? 'Personal' : 'Negocio' })}>
+        <TextInput style={styles.input} value={name} onChangeText={setName} placeholder={t('settings.categoryName')} />
         <View style={styles.formRow}>
-          <TextInput style={[styles.input, styles.iconInput]} value={icon} onChangeText={setIcon} maxLength={4} placeholder="Ícono" />
-          <Choice value={flow} options={[['expense', 'Gasto'], ['income', 'Ingreso']]} onChange={setFlow} />
+          <TextInput style={[styles.input, styles.iconInput]} value={icon} onChangeText={setIcon} maxLength={4} placeholder={t('settings.icon')} />
+          <Choice value={flow} options={[['expense', t('settings.expense')], ['income', t('settings.income')]]} onChange={setFlow} />
         </View>
-        <Choice value={kind} options={[['fixed', 'Fija'], ['variable', 'Variable']]} onChange={setKind} />
-        <TextInput style={styles.input} value={keywords} onChangeText={setKeywords} placeholder="Palabras clave, separadas por comas" />
-        <Pressable style={[styles.button, saving && styles.disabled]} disabled={saving} onPress={submitCategory}><Text style={styles.buttonText}>{saving ? 'Creando…' : 'Crear categoría'}</Text></Pressable>
+        <Choice value={kind} options={[['fixed', t('settings.fixed')], ['variable', t('settings.variable')]]} onChange={setKind} />
+        <TextInput style={styles.input} value={keywords} onChangeText={setKeywords} placeholder={t('settings.keywords')} />
+        <Pressable style={[styles.button, saving && styles.disabled]} disabled={saving} onPress={submitCategory}><Text style={styles.buttonText}>{saving ? t('settings.creating') : t('settings.create')}</Text></Pressable>
         <View style={styles.categoryList}>
           {categories.map((category) => <View key={category.id} style={styles.categoryRow}>
             <Text style={[styles.categoryName, category.isArchived && styles.archived]}>{category.icon} {category.name}</Text>
-            <Pressable onPress={() => archiveCategory(category.id, !category.isArchived)}><Text style={styles.link}>{category.isArchived ? 'Restaurar' : 'Archivar'}</Text></Pressable>
+            <Pressable onPress={() => archiveCategory(category.id, !category.isArchived)}><Text style={styles.link}>{category.isArchived ? t('common.restore') : t('common.archive')}</Text></Pressable>
           </View>)}
         </View>
       </Section>
 
-      <Section title="Moneda y privacidad">
-        <Text style={styles.text}>Moneda base: DOP · Región: República Dominicana</Text>
-        <Text style={styles.muted}>La tasa USD/DOP se introduce manualmente. Cuadre no envía movimientos ni descripciones a servidores.</Text>
+      <Section title={t('settings.currencyPrivacy')}>
+        <Text style={styles.text}>{t('settings.currencyRegion')}</Text>
+        <Text style={styles.muted}>{t('settings.privacy')}</Text>
       </Section>
-      <Section title="Estado del producto">
-        <Text style={styles.text}>Esquema de datos v3 · Identificador provisional com.marcosfeliz.cuadre</Text>
-        <Text style={styles.muted}>Debe confirmarse el publicador antes del primer build firmado de tienda.</Text>
+      <Section title={t('settings.state')}>
+        <Text style={styles.text}>{t('settings.schema')}</Text>
+        <Text style={styles.muted}>{t('settings.publisher')}</Text>
       </Section>
     </ScrollView>
   );
