@@ -1,0 +1,120 @@
+[
+  {
+    "input": "Di 200 pesos de propina a alguien en la calle",
+    "activeFlow": "income",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "expense", "flowReason": "verbo", "amountMinor": 20000, "currency": "DOP", "date": "2026-10-15", "isRefund": false, "categoryId": "exp-propinas", "description": "Propina a alguien en la calle" }] }
+  },
+  {
+    "input": "Gasté 850 en Uber Eats",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "expense", "amountMinor": 85000, "currency": "DOP", "categoryId": "exp-comida", "warnings": [] }] }
+  },
+  {
+    "input": "Gasté 1,250 en PedidosYa",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "expense", "amountMinor": 125000, "categoryId": "exp-comida" }] }
+  },
+  {
+    "input": "Gasté 18,000 en la universidad",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "expense", "amountMinor": 1800000, "categoryId": "exp-educacion" }] }
+  },
+  {
+    "input": "Me pagaron 45,000 de nómina",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "income", "flowReason": "verbo", "amountMinor": 4500000, "categoryId": "inc-nomina" }] }
+  },
+  {
+    "input": "45000 de nómina",
+    "activeFlow": "income",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "income", "flowReason": "pestaña activa", "amountMinor": 4500000, "categoryId": "inc-nomina" }] }
+  },
+  {
+    "input": "Pagué 50 dólares de netflix ayer",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "expense", "amountMinor": 5000, "currency": "USD", "date": "2026-10-14", "categoryId": "exp-entretenimiento" }] }
+  },
+  {
+    "input": "Gasté mil doscientos cincuenta en la farmacia el lunes",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "amountMinor": 125000, "date": "2026-10-12", "categoryId": "exp-farmacia" }] }
+  },
+  {
+    "input": "Gasté 1.200 en comida",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "amountMinor": 120000, "categoryId": "exp-comida", "warnings": ["separator_ambiguous"] }] }
+  },
+  {
+    "input": "Gasté $50 en taxi",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "amountMinor": 5000, "currency": "DOP", "warnings": ["currency_ambiguous"] }] }
+  },
+  {
+    "input": "Gasté 500 en comida y 200 en taxi",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": {
+      "items": [
+        { "amountMinor": 50000, "categoryId": "exp-comida", "warnings": ["multiple_amounts"] },
+        { "amountMinor": 20000, "categoryId": "exp-transporte", "warnings": ["multiple_amounts"] }
+      ]
+    }
+  },
+  {
+    "input": "Recibí 5000 de nómina y gasté 300 en luz",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": {
+      "items": [
+        { "flow": "income", "amountMinor": 500000, "categoryId": "inc-nomina" },
+        { "flow": "expense", "amountMinor": 30000, "categoryId": "exp-servicios" }
+      ]
+    }
+  },
+  {
+    "input": "Me devolvieron 500 de la compra del cargador",
+    "activeFlow": "income",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "flow": "expense", "isRefund": true, "amountMinor": 50000 }] }
+  },
+  {
+    "input": "Gasté 300 en cafetería",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "amountMinor": 30000, "categoryId": null, "unmatchedConcept": "cafetería" }] }
+  },
+  {
+    "input": "Pagué 100 de luz el 28 de diciembre",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "date": "2026-12-28", "categoryId": "exp-servicios", "warnings": ["future_date"] }] }
+  },
+  {
+    "input": "gasté 2 mil 500 en gasolina hace 3 días",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [{ "amountMinor": 250000, "date": "2026-10-12", "categoryId": "exp-combustible" }] }
+  },
+  {
+    "input": "gasté 100 en taxi ayer",
+    "activeFlow": "expense",
+    "today": "2028-03-01",
+    "expected": { "items": [{ "amountMinor": 10000, "date": "2028-02-29", "categoryId": "exp-transporte" }] }
+  },
+  {
+    "input": "fui a la farmacia",
+    "activeFlow": "expense",
+    "today": "2026-10-15",
+    "expected": { "items": [], "warnings": ["no_amount"] }
+  }
+]

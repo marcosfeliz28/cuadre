@@ -1,0 +1,15 @@
+[
+  { "id": "exp-propinas", "name": "Propinas", "flow": "expense", "kind": "variable", "keywords": ["propina"] },
+  { "id": "exp-comida", "name": "Comida", "flow": "expense", "kind": "variable", "keywords": ["comida", "restaurante", "almuerzo", "cena", "desayuno", "pedidosya", "uber eats", "pizza", "pollo"] },
+  { "id": "exp-transporte", "name": "Transporte", "flow": "expense", "kind": "variable", "keywords": ["taxi", "uber", "guagua", "pasaje"] },
+  { "id": "exp-combustible", "name": "Combustible", "flow": "expense", "kind": "variable", "keywords": ["gasolina", "gasoil", "combustible"] },
+  { "id": "exp-farmacia", "name": "Farmacia", "flow": "expense", "kind": "variable", "keywords": ["farmacia", "medicina", "medicamento"] },
+  { "id": "exp-educacion", "name": "Educación", "flow": "expense", "kind": "fixed", "keywords": ["universidad", "colegio", "matrícula", "escuela"] },
+  { "id": "exp-servicios", "name": "Servicios", "flow": "expense", "kind": "fixed", "keywords": ["luz", "agua", "internet", "cable", "teléfono"] },
+  { "id": "exp-supermercado", "name": "Supermercado", "flow": "expense", "kind": "variable", "keywords": ["supermercado", "colmado", "mercado"] },
+  { "id": "exp-entretenimiento", "name": "Entretenimiento", "flow": "expense", "kind": "variable", "keywords": ["cine", "netflix", "spotify"] },
+  { "id": "inc-nomina", "name": "Nómina", "flow": "income", "kind": "fixed", "keywords": ["nómina", "salario", "sueldo", "quincena"] },
+  { "id": "inc-ventas", "name": "Ventas", "flow": "income", "kind": "variable", "keywords": ["venta", "cliente", "cuadre"] },
+  { "id": "inc-propinas", "name": "Propinas", "flow": "income", "kind": "variable", "keywords": ["propina"] },
+  { "id": "inc-comisiones", "name": "Comisiones", "flow": "income", "kind": "variable", "keywords": ["comisión", "bono"] }
+]
