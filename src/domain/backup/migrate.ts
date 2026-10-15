@@ -17,9 +17,8 @@ export interface SnapshotMigration {
  * - v1 solo tenía ledgers, categories y transactions; v2 añadió importBatches,
  *   importRows, recurringRules, budgets y settings.
  * - v3 solo añadió índices (no cambia la forma de los datos).
- * - v4 endurece la unicidad recurrente: (recurringId, recurringMonth) es único INCLUSO entre movimientos
- *   borrados. Un respaldo v3 pudo tener un borrado y uno vivo con la misma clave; la migración conserva
- *   el vivo y descarta solo el borrado duplicado (si todos están borrados, conserva el más reciente).
+ * - v4 a v7 solo cambian índices y triggers de la base (reserva del mes recurrente, upsert idempotente):
+ *   los datos del respaldo no cambian y NINGUNA migración descarta filas ni tombstones.
  * Cuando el esquema SQL cambie la forma de los datos, añade aquí la migración
  * vN→vN+1 y sube SNAPSHOT_SCHEMA_VERSION.
  */
@@ -47,12 +46,10 @@ export const SNAPSHOT_MIGRATIONS: readonly SnapshotMigration[] = [
   {
     from: 3,
     to: 4,
-    name: 'v3-a-v4-unicidad-recurrente-incluye-borrados',
-    migrate: (snapshot) => ({
-      ...snapshot,
-      transactions: dedupeRecurringTombstones(snapshot.transactions),
-      schemaVersion: 4,
-    }),
+    name: 'v3-a-v4-reserva-de-mes-recurrente-sin-perdida-de-historial',
+    // Nunca se descartan filas: un borrado lógico y una fila viva con la misma regla/mes son un estado
+    // legado válido que la base de datos conserva (el índice único solo cubre filas vivas).
+    migrate: (snapshot) => ({ ...snapshot, schemaVersion: 4 }),
   },
   {
     // v5 solo repara el índice parcial en la base de datos y reserva el mes por trigger (incluye borrados);
@@ -69,45 +66,14 @@ export const SNAPSHOT_MIGRATIONS: readonly SnapshotMigration[] = [
     name: 'v5-a-v6-reparacion-trigger-upsert-sin-cambio-de-datos',
     migrate: (snapshot) => ({ ...snapshot, schemaVersion: 6 }),
   },
+  {
+    // v7 permite el upsert idempotente con una pareja recurrente legada; los datos no cambian.
+    from: 6,
+    to: 7,
+    name: 'v6-a-v7-upsert-idempotente-pareja-legada-sin-cambio-de-datos',
+    migrate: (snapshot) => ({ ...snapshot, schemaVersion: 7 }),
+  },
 ];
-
-interface MaybeRecurringRow {
-  id?: unknown;
-  recurringId?: unknown;
-  recurringMonth?: unknown;
-  deletedAt?: unknown;
-  updatedAt?: unknown;
-}
-
-/**
- * Para cada clave (recurringId, recurringMonth) con más de una fila, conserva una sola:
- * la viva; si no hay viva, la de updatedAt más reciente. Las demás eran borrados lógicos duplicados.
- * Filas sin clave recurrente y entradas que no son objetos se dejan intactas (la validación posterior decide).
- */
-function dedupeRecurringTombstones(transactions: unknown): unknown {
-  if (!Array.isArray(transactions)) return transactions;
-  const groups = new Map<string, number[]>();
-  transactions.forEach((row: unknown, index: number) => {
-    if (typeof row !== 'object' || row === null) return;
-    const item = row as MaybeRecurringRow;
-    if (typeof item.recurringId !== 'string' || typeof item.recurringMonth !== 'string') return;
-    const key = JSON.stringify([item.recurringId, item.recurringMonth]);
-    groups.set(key, [...(groups.get(key) ?? []), index]);
-  });
-  const drop = new Set<number>();
-  for (const indexes of groups.values()) {
-    if (indexes.length < 2) continue;
-    const rows = indexes.map((index) => ({ index, row: transactions[index] as MaybeRecurringRow }));
-    const live = rows.filter(({ row }) => row.deletedAt === undefined || row.deletedAt === null);
-    // Si hay más de una viva es corrupción real: no se toca, la validación la rechazará.
-    if (live.length > 1) continue;
-    const keep =
-      live[0] ??
-      [...rows].sort((a, b) => String(b.row.updatedAt ?? '').localeCompare(String(a.row.updatedAt ?? '')))[0];
-    for (const { index } of rows) if (index !== keep?.index) drop.add(index);
-  }
-  return drop.size === 0 ? transactions : transactions.filter((_row: unknown, index: number) => !drop.has(index));
-}
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

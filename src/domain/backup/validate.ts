@@ -396,11 +396,15 @@ export function validateSnapshot(input: unknown): ValidationReport {
   checkUniqueKeys(c, 'importRows', importRows, 'DUPLICATE_KEY', (r) => key(r.batchId, r.rowIndex));
   checkUniqueKeys(c, 'importRows', importRows, 'DUPLICATE_KEY', (r) => key(r.ledgerId, r.rowHash, r.rowIndex));
   checkUniqueKeys(c, 'budgets', budgets, 'DUPLICATE_KEY', (r) => key(r.ledgerId, r.categoryId));
-  // Esquema v4: la unicidad (recurringId, recurringMonth) incluye los movimientos borrados.
+  // El índice único de la base solo cubre filas vivas: un borrado lógico y una fila viva con la misma regla/mes
+  // (o varios borrados) son un estado legado válido que el respaldo debe conservar. Solo dos o más filas VIVAS
+  // con la misma clave son corrupción.
   checkUniqueKeys(c, 'transactions', transactions, 'DUPLICATE_RECURRING', (r) =>
-    r.recurringId !== undefined && r.recurringMonth !== undefined ? key(r.recurringId, r.recurringMonth) : undefined,
+    r.recurringId !== undefined && r.recurringMonth !== undefined && r.deletedAt === undefined
+      ? key(r.recurringId, r.recurringMonth)
+      : undefined,
   );
-  // Esquema v4: regla y mes recurrentes van juntos o ninguno (triggers de la base de datos).
+  // Regla y mes recurrentes van juntos o ninguno (triggers de la base de datos).
   eachRow(transactions, (row, index) => {
     if ((row.recurringId === undefined) !== (row.recurringMonth === undefined)) {
       c.add('INVALID_FIELD', 'transactions', 'recurringId y recurringMonth deben venir juntos.', index, 'recurringMonth');
