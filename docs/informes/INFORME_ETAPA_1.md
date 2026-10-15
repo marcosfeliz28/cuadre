@@ -133,7 +133,10 @@ Running 21 checks on your project...
 - Build corregido anterior: `8319923b-8918-4e7a-b885-d0e75cb32f62` (`4b286d0`), finalizado pero reemplazado tras la auditoría de Claude.
 - Build `04b1400a-2c5a-4ad5-8a16-6bbe539a0b8b` (`1eff60f`): **RECHAZADO** tras descubrirse R7, porque las transacciones exclusivas abrían una conexión SQLCipher sin clave.
 - Build `90485463-a4c9-41d2-8be6-051a18d65eb8` (`e51aeb9`): **CANCELADO Y RECHAZADO** después de la revisión incremental que detectó R7/R8 incompletos y R12.
-- Nuevo build candidato: pendiente de generarse desde el commit que corrige R7–R12; el enlace se añadirá después de finalizar y verificarse la descarga.
+- Nuevo build candidato: `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` (`f47abf794bdc43ba0afe04cba4a341ae1567c3a6`).
+- Estado: **FINISHED**, completado el 15 de octubre de 2026 a las 08:35:44 UTC.
+- APK candidato: `https://expo.dev/artifacts/eas/Di-FpshzdUzrgY0eNOI3qMrtEyIxLgnHf5nTw1phNbs.apk`.
+- Verificación desde PC: redirecciones seguidas hasta HTTP `200`, tipo `application/octet-stream`, longitud `131946391` bytes.
 
 ## 6. Qué NO se hizo o quedó pendiente
 
@@ -164,7 +167,7 @@ Running 21 checks on your project...
 
 ### Android
 
-1. Esperar el enlace del nuevo APK candidato; el APK de `1eff60f` fue rechazado y no debe usarse para aprobación.
+1. Abrir el [APK candidato de `f47abf7`](https://expo.dev/artifacts/eas/Di-FpshzdUzrgY0eNOI3qMrtEyIxLgnHf5nTw1phNbs.apk). Los APK de `1eff60f` y `e51aeb9` fueron rechazados y no deben usarse para aprobación.
 2. Descargar el archivo y confirmar que Android identifica el paquete `com.marcosfeliz.cuadre`.
 3. En Android, autorizar temporalmente la instalación desde el navegador si el sistema lo solicita.
 4. Instalar Cuadre. No usar Expo Go: SQLCipher y la autenticación nativa requieren este build.
@@ -206,6 +209,7 @@ Marcos debe completar cualquier autenticación de Apple, aceptar acuerdos pendie
 
 - Commit de implementación corregida inicial: `e6eb0ce`.
 - Commit de correcciones tras auditoría de Claude: `1eff60fbecdba4ff0a5411c6eb9862ddc4142763`.
+- Commit candidato tras revisión incremental de Nube: `f47abf794bdc43ba0afe04cba4a341ae1567c3a6`.
 - Commit base corregido del primer build EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac` (APK ya reemplazado).
 - Revisión independiente actual: `docs/revisiones/REVISION_ETAPA_1.md`; su veredicto sobre `1eff60f` fue RECHAZAR por R7–R11.
 - Correcciones: R1 tasa exacta; R2 parser estricto; R3 bloqueo fail-closed; R5 calendario real; R6 comprobación de SQLCipher.
