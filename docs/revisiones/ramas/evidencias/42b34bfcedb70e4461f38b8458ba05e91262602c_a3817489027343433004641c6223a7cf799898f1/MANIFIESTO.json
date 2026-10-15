@@ -1,0 +1,85 @@
+{
+  "review_date": "2026-10-15",
+  "repository": "marcosfeliz28/cuadre",
+  "branch": "claude/audit-etapa1",
+  "head_sha": "42b34bfcedb70e4461f38b8458ba05e91262602c",
+  "merge_base_sha": "a3817489027343433004641c6223a7cf799898f1",
+  "predecessor_sha": "230b595c148e32e56ff1f79e2697127ec14d480b",
+  "default_branch_sha_consulted": "3dfb8eeb33f0140d4e76f3468c2e48497b043f0e",
+  "product_master_sha": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+  "instruction_blobs": {
+    "AGENTS.md": "e0bfc708d42164db1c0fdbab65f2b87c96a8d75b",
+    "docs/GUIA.md": "0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce",
+    "docs/SISTEMA.md": "e4125c9e3776a33a395160b63ba0404300e71c68",
+    "docs/DECISIONES_V3_2.md": "0240977cb42df54b5b69530fbb0e5af5b56bbad0"
+  },
+  "stage_report": {
+    "path": "docs/informes/INFORME_ETAPA_1.md",
+    "blob_sha": "efd34d9561541702af1fc3e4e1cb4b131c190c3a",
+    "changed": false
+  },
+  "verdict": "APROBAR",
+  "approval_scope": "exact documentation only; no current product, binary, stage or integration approval",
+  "files": [
+    {
+      "path": "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+      "sha": "646e7176a80e2709e9caebe7c0af263dd110f3b9",
+      "additions": 59,
+      "deletions": 0,
+      "status": "added",
+      "patch_matches_complete_content": true,
+      "base_absent": true
+    },
+    {
+      "path": "docs/auditorias/evidencias/etapa1-a381748/SALIDAS.md",
+      "sha": "da83b376c916f35562246036e8b93f4bba975933",
+      "additions": 84,
+      "deletions": 0,
+      "status": "added",
+      "patch_matches_complete_content": true,
+      "base_absent": true
+    },
+    {
+      "path": "docs/auditorias/evidencias/etapa1-a381748/npm-audit.json",
+      "sha": "da6de2bf5beebdddecb297e65776bf18a2b900d5",
+      "additions": 921,
+      "deletions": 0,
+      "status": "added",
+      "patch_matches_complete_content": true,
+      "base_absent": true
+    }
+  ],
+  "diff": {
+    "path": "DIFF_COMPLETO.patch",
+    "files": 3,
+    "additions": 1064,
+    "deletions": 0,
+    "complete": true
+  },
+  "incremental_diff": {
+    "path": "DIFF_INCREMENTAL.patch",
+    "files": 1,
+    "additions": 1,
+    "deletions": 1
+  },
+  "author_evidence": {
+    "source_checkout_sha": "404d47e0f379f0632bb1cb3e24359288b82ad14e",
+    "source_product_sha": "a3817489027343433004641c6223a7cf799898f1",
+    "product_changes_to_head": false,
+    "logs_path": "docs/auditorias/evidencias/etapa1-a381748/SALIDAS.md",
+    "logs_blob_sha": "da83b376c916f35562246036e8b93f4bba975933",
+    "audit_json_blob_sha": "da6de2bf5beebdddecb297e65776bf18a2b900d5",
+    "node": "v22.22.0",
+    "npm": "10.9.4",
+    "test_suites": 8,
+    "tests_passed": 93,
+    "jest_exit": 0,
+    "typecheck_exit": 0,
+    "npm_audit_exit": 1,
+    "rerun_by_cloud": false
+  },
+  "cloud_checks": "COMPROBACIONES_DOCUMENTALES.json",
+  "integration_authorized": false,
+  "physical_tests_performed": false,
+  "stage_closed": false
+}

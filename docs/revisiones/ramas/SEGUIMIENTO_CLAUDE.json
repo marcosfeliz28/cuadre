@@ -1593,7 +1593,7 @@
       "documentary_pending": [
         "Summary says 2 format matches; full output has 3 including permitted rate Math.floor."
       ],
-      "current": true
+      "current": false
     },
     {
       "branch": "claude/plan-etapas-2-3",
@@ -1625,8 +1625,57 @@
         "Preserve all stage gates."
       ],
       "current": true
+    },
+    {
+      "branch": "claude/audit-etapa1",
+      "head_sha": "42b34bfcedb70e4461f38b8458ba05e91262602c",
+      "base_sha": "a3817489027343433004641c6223a7cf799898f1",
+      "comparison_target_code_sha": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+      "default_branch_sha_consulted": "3dfb8eeb33f0140d4e76f3468c2e48497b043f0e",
+      "status": "APROBAR_DOCUMENTACION",
+      "verdict": "APROBAR",
+      "approval_scope": "exact_documentary_change_only_not_current_product_or_stage",
+      "integration_authorized": false,
+      "diff_obtained_complete": true,
+      "static_review_complete": true,
+      "full_acceptance_review_complete": true,
+      "workflow_runs": 0,
+      "check_runs": 0,
+      "execution_evidence_complete": true,
+      "execution_evidence_origin": "unchanged_author_logs_on_identical_a381748_product_plus_cloud_documentary_checks",
+      "executed_checkout_sha": "404d47e0f379f0632bb1cb3e24359288b82ad14e",
+      "executed_code_sha": "a3817489027343433004641c6223a7cf799898f1",
+      "test_suites": 8,
+      "tests_passed": 93,
+      "jest_exit_code": 0,
+      "typecheck_exit_code": 0,
+      "npm_audit_exit_code": 1,
+      "npm_audit_vulnerabilities": {
+        "moderate": 15,
+        "high": 26,
+        "critical": 0,
+        "total": 41
+      },
+      "review_path": "docs/revisiones/ramas/REVISION_42b34bfcedb70e4461f38b8458ba05e91262602c_a3817489027343433004641c6223a7cf799898f1.md",
+      "remaining_full_read_files": [],
+      "inspected_blob_files": [
+        "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+        "docs/auditorias/evidencias/etapa1-a381748/SALIDAS.md",
+        "docs/auditorias/evidencias/etapa1-a381748/npm-audit.json"
+      ],
+      "closed_findings": [
+        "AE1",
+        "AE2",
+        "format_match_count"
+      ],
+      "open_findings": [],
+      "documentary_pending": [],
+      "current": true,
+      "product_acceptance_review_complete": false,
+      "predecessor_sha": "230b595c148e32e56ff1f79e2697127ec14d480b",
+      "stage_closed": false
     }
   ],
   "current_branches_count": 10,
-  "default_branch_sha_consulted": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb"
+  "default_branch_sha_consulted": "3dfb8eeb33f0140d4e76f3468c2e48497b043f0e"
 }

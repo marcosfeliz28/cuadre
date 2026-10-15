@@ -1,0 +1,70 @@
+{
+  "method": "Comprobaciones documentales ejecutadas en functions.exec; sin app, Jest, tsc, Doctor, npm audit ni compilación.",
+  "head_sha": "42b34bfcedb70e4461f38b8458ba05e91262602c",
+  "base_sha": "a3817489027343433004641c6223a7cf799898f1",
+  "predecessor_sha": "230b595c148e32e56ff1f79e2697127ec14d480b",
+  "incremental_files": [
+    {
+      "path": "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+      "additions": 1,
+      "deletions": 1
+    }
+  ],
+  "complete_base_diff_files": [
+    {
+      "path": "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+      "sha": "646e7176a80e2709e9caebe7c0af263dd110f3b9",
+      "additions": 59,
+      "deletions": 0,
+      "status": "added",
+      "patch_matches_complete_content": true,
+      "base_absent": true
+    },
+    {
+      "path": "docs/auditorias/evidencias/etapa1-a381748/SALIDAS.md",
+      "sha": "da83b376c916f35562246036e8b93f4bba975933",
+      "additions": 84,
+      "deletions": 0,
+      "status": "added",
+      "patch_matches_complete_content": true,
+      "base_absent": true
+    },
+    {
+      "path": "docs/auditorias/evidencias/etapa1-a381748/npm-audit.json",
+      "sha": "da6de2bf5beebdddecb297e65776bf18a2b900d5",
+      "additions": 921,
+      "deletions": 0,
+      "status": "added",
+      "patch_matches_complete_content": true,
+      "base_absent": true
+    }
+  ],
+  "all_diff_files_documentation": true,
+  "format_search_real_output": [
+    "src/features/transactions/TransactionModal.tsx:37:    setAmount(initial ? (initial.amountMinor / 100).toFixed(2) : '');",
+    "src/features/home/HomeScreen.tsx:74:              <View style={styles.cardRow}><Text style={styles.movements}>{t('home.movements', { count: categoryTotal?.transactionCount ?? 0 })}</Text><Text style={styles.movements}>{Math.round(percentage * 100)}%</Text></View>",
+    "src/domain/money.ts:79:  const whole = Math.floor(fxRateMicros / RATE_SCALE);"
+  ],
+  "format_search_count": 3,
+  "summary_now_says_three": true,
+  "jest_pass_lines": 8,
+  "audit_record_count": 41,
+  "audit_severity_counts": {
+    "high": 26,
+    "moderate": 15
+  },
+  "audit_metadata": {
+    "info": 0,
+    "low": 0,
+    "moderate": 15,
+    "high": 26,
+    "critical": 0,
+    "total": 41
+  },
+  "author_source_checkout_sha": "404d47e0f379f0632bb1cb3e24359288b82ad14e",
+  "author_source_product_sha": "a3817489027343433004641c6223a7cf799898f1",
+  "author_logs_unchanged_from_230b595": true,
+  "stage_report_unchanged": true,
+  "github_check_runs": 0,
+  "github_workflow_runs": 0
+}
