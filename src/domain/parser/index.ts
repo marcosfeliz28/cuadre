@@ -88,7 +88,7 @@ const CURRENCY_TOKEN = '(?:rd\\$|us\\$|usd|dop|rd|\\$)';
 // Signo menos adyacente al monto: "-100", "−100", "-$100", "-USD100", "-US$ 100", "$-100", "USD -100".
 // El guion con espacios ("Taxi - 100") no es signo; el menos Unicode (−) sí admite un espacio.
 const NEGATIVE_AMOUNT = new RegExp(
-  `(?:(?<=^|[\\s(:;,])(?:${CURRENCY_TOKEN}\\s?)?|(?<=${CURRENCY_TOKEN}\\s?))(?:-|\\u2212\\s?)(?:${CURRENCY_TOKEN}\\s?)?\\d[\\d.,]*`,
+  `(?:(?<=^|[\\s(:;,])(?:${CURRENCY_TOKEN}\\s*)?|(?<=${CURRENCY_TOKEN}\\s*))(?:-|\\u2212\\s*)(?:${CURRENCY_TOKEN}\\s*)?\\d[\\d.,]*`,
   'giu',
 );
 

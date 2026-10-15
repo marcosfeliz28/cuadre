@@ -767,3 +767,68 @@ describe('negativos con moneda y fechas habladas (revisión f9fdaae)', () => {
     expect(result.items[0]?.warnings.map((w) => w.code) ?? []).not.toContain('date_invalid');
   });
 });
+
+describe('negativos con espaciado múltiple (revisión b8819e1)', () => {
+  const ctx = { today: '2026-10-15', activeFlow: 'expense' as const, categories: [] };
+  const spaces = ['', ' ', '  ', '   ', '\t', '\t\t', ' \t ', ' ', '  '];
+  const currencies = ['', 'US$', 'USD', 'RD$', 'DOP', '$'];
+
+  test('menos pegado + moneda + cualquier espaciado antes de la cifra: siempre se rechaza', () => {
+    for (const cur of currencies) {
+      for (const sp of spaces) {
+        if (cur === '' && sp !== '') continue; // "- 100" sin moneda es un guion separador
+        const input = `Gasté -${cur}${sp}100 en taxi`;
+        const result = parseNaturalInput(input, ctx);
+        expect({ input, items: result.items.length, neg: result.warnings.some((w) => w.code === 'amount_negative') })
+          .toEqual({ input, items: 0, neg: true });
+      }
+    }
+  });
+
+  test('menos Unicode (−) con cualquier espaciado, con y sin moneda', () => {
+    for (const cur of currencies) {
+      for (const sp of spaces) {
+        for (const sp2 of spaces) {
+          const input = `Gasté −${sp}${cur}${sp2}100 en taxi`;
+          const result = parseNaturalInput(input, ctx);
+          expect({ input, items: result.items.length, neg: result.warnings.some((w) => w.code === 'amount_negative') })
+            .toEqual({ input, items: 0, neg: true });
+        }
+      }
+    }
+  });
+
+  test('moneda antes del signo con cualquier espaciado', () => {
+    for (const cur of ['US$', 'USD', 'RD$', 'DOP', '$']) {
+      for (const sp of spaces) {
+        const input = `Gasté ${cur}${sp}-100 en taxi`;
+        const result = parseNaturalInput(input, ctx);
+        expect({ input, items: result.items.length, neg: result.warnings.some((w) => w.code === 'amount_negative') })
+          .toEqual({ input, items: 0, neg: true });
+      }
+    }
+  });
+
+  test('los cuatro casos de la revisión', () => {
+    for (const input of ['Gasté -US$  100 en taxi', 'Gasté -US$\t\t100 en taxi', 'Gasté -RD$  100 en taxi', 'Gasté −  US$100 en taxi']) {
+      const result = parseNaturalInput(input, ctx);
+      expect(result.items).toEqual([]);
+      expect(result.warnings.map((w) => w.code)).toContain('amount_negative');
+    }
+  });
+
+  test('varios montos: se rechaza solo el negativo con espacios y se conserva el otro con moneda y reembolso', () => {
+    const result = parseNaturalInput('Gasté -US$  100 en taxi y me devolvieron 50 de comida', ctx);
+    expect(result.warnings.map((w) => w.code)).toContain('amount_negative');
+    expect(result.items).toHaveLength(1);
+    expect(result.items[0]).toMatchObject({ amountMinor: 5_000, isRefund: true });
+  });
+
+  test('un guion separador con espacios, fechas y teléfonos no se confunde con signo', () => {
+    for (const input of ['Taxi - US$  100', 'Taxi -  USD100', 'Taxi \t- \t100', 'Taxi 2026-10-15 US$  100', 'Llamé al 809-555-1234 US$  100']) {
+      const result = parseNaturalInput(input, ctx);
+      expect({ input, neg: result.warnings.some((w) => w.code === 'amount_negative') }).toEqual({ input, neg: false });
+      expect(result.items.some((i) => i.amountMinor === 10_000)).toBe(true);
+    }
+  });
+});
