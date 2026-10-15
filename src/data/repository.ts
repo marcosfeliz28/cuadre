@@ -18,6 +18,14 @@ interface TransactionRow {
   created_at: string; updated_at: string; deleted_at: string | null;
 }
 
+let writeQueue: Promise<void> = Promise.resolve();
+
+function serializedWrite<T>(task: () => Promise<T>): Promise<T> {
+  const result = writeQueue.then(() => task(), () => task());
+  writeQueue = result.then(() => undefined, () => undefined);
+  return result;
+}
+
 const mapCategory = (row: CategoryRow): Category => ({
   id: row.id,
   ledgerId: row.ledger_id,
@@ -69,7 +77,7 @@ export async function listCategories(db: SQLiteDatabase, ledgerId: string): Prom
 
 export async function createCategory(db: SQLiteDatabase, category: Category): Promise<void> {
   if (!category.name.trim()) throw new Error('La categoría necesita un nombre');
-  await db.runAsync(
+  await serializedWrite(() => db.runAsync(
     `INSERT INTO categories
       (id, ledger_id, flow, kind, name, icon, color, keywords_json, is_archived)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)`,
@@ -81,7 +89,7 @@ export async function createCategory(db: SQLiteDatabase, category: Category): Pr
     category.icon || '📦',
     category.color,
     JSON.stringify(category.keywords),
-  );
+  ).then(() => undefined));
 }
 
 export async function setCategoryArchived(
@@ -90,13 +98,15 @@ export async function setCategoryArchived(
   categoryId: string,
   archived: boolean,
 ): Promise<void> {
-  const result = await db.runAsync(
-    'UPDATE categories SET is_archived = ? WHERE id = ? AND ledger_id = ?',
-    archived ? 1 : 0,
-    categoryId,
-    ledgerId,
-  );
-  if (result.changes !== 1) throw new Error('Categoría no encontrada');
+  await serializedWrite(async () => {
+    const result = await db.runAsync(
+      'UPDATE categories SET is_archived = ? WHERE id = ? AND ledger_id = ?',
+      archived ? 1 : 0,
+      categoryId,
+      ledgerId,
+    );
+    if (result.changes !== 1) throw new Error('Categoría no encontrada');
+  });
 }
 
 export async function listTransactions(
@@ -120,15 +130,15 @@ export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): 
   assertMoneyMinor(item.amountMinor);
   assertMoneyMinor(item.amountBaseMinor);
   assertAccountingDate(item.date);
-  await db.withExclusiveTransactionAsync(async (txn) => {
-    const existing = await txn.getFirstAsync<{ ledger_id: string; category_id: string }>(
+  await serializedWrite(() => db.withTransactionAsync(async () => {
+    const existing = await db.getFirstAsync<{ ledger_id: string; category_id: string }>(
       'SELECT ledger_id, category_id FROM transactions WHERE id = ?',
       item.id,
     );
     if (existing && existing.ledger_id !== item.ledgerId) {
       throw new Error('No se puede mover un movimiento a otro libro');
     }
-    const category = await txn.getFirstAsync<{ ledger_id: string; flow: string; is_archived: number }>(
+    const category = await db.getFirstAsync<{ ledger_id: string; flow: string; is_archived: number }>(
       'SELECT ledger_id, flow, is_archived FROM categories WHERE id = ?',
       item.categoryId,
     );
@@ -137,7 +147,7 @@ export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): 
       (category.is_archived === 1 && !keepsArchivedCategory)) {
       throw new Error('La categoría no está disponible para el libro y flujo seleccionados');
     }
-    await txn.runAsync(
+    await db.runAsync(
       `INSERT INTO transactions (
         id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
         amount_base_minor, category_id, description, source, is_refund,
@@ -157,7 +167,7 @@ export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): 
       item.recurringMonth ?? null, item.rowHash ?? null, item.createdAt, item.updatedAt,
       item.deletedAt ?? null,
     );
-  });
+  }));
 }
 
 export async function setTransactionDeleted(
@@ -166,14 +176,16 @@ export async function setTransactionDeleted(
   transactionId: string,
   deleted: boolean,
 ): Promise<void> {
-  const now = new Date().toISOString();
-  const result = await db.runAsync(
-    'UPDATE transactions SET deleted_at = ?, updated_at = ? WHERE id = ? AND ledger_id = ?',
-    deleted ? now : null,
-    now,
-    transactionId,
-    ledgerId,
-  );
-  if (result.changes !== 1) throw new Error('Movimiento no encontrado');
+  await serializedWrite(async () => {
+    const now = new Date().toISOString();
+    const result = await db.runAsync(
+      'UPDATE transactions SET deleted_at = ?, updated_at = ? WHERE id = ? AND ledger_id = ?',
+      deleted ? now : null,
+      now,
+      transactionId,
+      ledgerId,
+    );
+    if (result.changes !== 1) throw new Error('Movimiento no encontrado');
+  });
 }
 

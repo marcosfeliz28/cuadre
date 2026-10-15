@@ -7,7 +7,7 @@ import { DonutChart } from '@/src/components/DonutChart';
 import { ErrorState } from '@/src/components/ErrorState';
 import { useAppData } from '@/src/context/AppDataContext';
 import { monthlySummary, monthlySummaryByCurrency, totalsByCategory } from '@/src/domain/aggregates';
-import { isFeatureEnabled } from '@/src/domain/entitlements';
+import { canWriteLedger } from '@/src/domain/entitlements';
 import { formatMoney } from '@/src/domain/money';
 import type { Category, Flow } from '@/src/domain/types';
 import { TransactionModal } from '@/src/features/transactions/TransactionModal';
@@ -34,6 +34,7 @@ export function HomeScreen(): React.JSX.Element {
   } = useAppData();
   const [view, setView] = useState<ViewMode>('expense');
   const [modalVisible, setModalVisible] = useState(false);
+  const mayWrite = canWriteLedger(activeLedgerId);
 
   const totals = useMemo(
     () => new Map(totalsByCategory(transactions, activeLedgerId, activeMonth).map((item) => [item.categoryId, item])),
@@ -88,7 +89,7 @@ export function HomeScreen(): React.JSX.Element {
         </View>
         <View style={styles.ledgerSwitch}>
           {ledgers.map((ledger) => (
-            <Pressable key={ledger.id} disabled={ledger.id === 'business' && !isFeatureEnabled('businessLedger')} style={[styles.ledgerButton, activeLedgerId === ledger.id && styles.ledgerActive]} onPress={() => setActiveLedgerId(ledger.id)}>
+            <Pressable key={ledger.id} style={[styles.ledgerButton, activeLedgerId === ledger.id && styles.ledgerActive]} onPress={() => setActiveLedgerId(ledger.id)}>
               <Text style={activeLedgerId === ledger.id ? styles.ledgerTextActive : styles.ledgerText}>{ledger.name}</Text>
             </Pressable>
           ))}
@@ -130,7 +131,7 @@ export function HomeScreen(): React.JSX.Element {
           <Text style={styles.balanceNote}>{t('home.ledgerOnly', { name: ledgers.find((item) => item.id === activeLedgerId)?.name ?? '' })}</Text>
         </View>}
       </ScrollView>
-      {view !== 'balance' && <Pressable style={styles.fab} onPress={() => setModalVisible(true)}><Ionicons name="add" size={28} color="#FFF" /><Text style={styles.fabText}>{t('home.movement')}</Text></Pressable>}
+      {view !== 'balance' && mayWrite && <Pressable style={styles.fab} onPress={() => setModalVisible(true)}><Ionicons name="add" size={28} color="#FFF" /><Text style={styles.fabText}>{t('home.movement')}</Text></Pressable>}
       <TransactionModal visible={modalVisible} flow={view === 'income' ? 'income' : 'expense'} onClose={() => setModalVisible(false)} />
     </View>
   );

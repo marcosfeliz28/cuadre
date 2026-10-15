@@ -15,6 +15,7 @@ import {
   upsertTransaction,
 } from '@/src/data/repository';
 import { seedInitialData } from '@/src/data/seed';
+import { RefreshSelectionGuard } from '@/src/context/refreshSelection';
 
 export interface TransactionDraft {
   id?: string;
@@ -55,35 +56,46 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
   const [ledgers, setLedgers] = useState<Ledger[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [activeLedgerId, setActiveLedgerId] = useState('personal');
-  const [activeMonth, setActiveMonth] = useState(localAccountingDate().slice(0, 7));
+  const initialMonth = localAccountingDate().slice(0, 7);
+  const [activeLedgerId, setActiveLedgerIdState] = useState('personal');
+  const [activeMonth, setActiveMonthState] = useState(initialMonth);
   const [initialized, setInitialized] = useState(false);
-  const refreshSequence = useRef(0);
+  const selection = useRef(new RefreshSelectionGuard({ ledgerId: 'personal', month: initialMonth }));
+
+  const setActiveLedgerId = useCallback((value: string) => {
+    selection.current.setLedger(value);
+    setActiveLedgerIdState(value);
+  }, []);
+
+  const setActiveMonth = useCallback((value: string) => {
+    selection.current.setMonth(value);
+    setActiveMonthState(value);
+  }, []);
 
   const refresh = useCallback(async () => {
-    const sequence = ++refreshSequence.current;
+    const requested = selection.current.begin();
     setLoading(true);
     try {
       const db = await getDatabase();
       const [nextLedgers, nextCategories, nextTransactions] = await Promise.all([
         listLedgers(db),
-        listCategories(db, activeLedgerId),
-        listTransactions(db, activeLedgerId, activeMonth),
+        listCategories(db, requested.ledgerId),
+        listTransactions(db, requested.ledgerId, requested.month),
       ]);
-      if (sequence === refreshSequence.current) {
+      if (selection.current.isCurrent(requested)) {
         setLedgers(nextLedgers);
         setCategories(nextCategories);
         setTransactions(nextTransactions);
         setError(undefined);
       }
     } catch (caught) {
-      if (sequence === refreshSequence.current) {
+      if (selection.current.isCurrent(requested)) {
         setError(caught instanceof Error ? caught.message : 'No se pudo abrir la base de datos');
       }
     } finally {
-      if (sequence === refreshSequence.current) setLoading(false);
+      if (selection.current.isCurrent(requested)) setLoading(false);
     }
-  }, [activeLedgerId, activeMonth]);
+  }, []);
 
   useEffect(() => {
     let active = true;

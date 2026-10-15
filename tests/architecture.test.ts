@@ -1,16 +1,17 @@
-import { can } from '../src/domain/entitlements';
+import { can, canReadLedger } from '../src/domain/entitlements';
 import { LATEST_SCHEMA_VERSION, MIGRATIONS } from '../src/data/migrations';
 
 describe('arquitectura', () => {
-  test('esquema actual es v4', () => expect(LATEST_SCHEMA_VERSION).toBe(4));
-  test('migraciones están ordenadas', () => expect(MIGRATIONS.map((item) => item.version)).toEqual([1, 2, 3, 4]));
+  test('esquema actual es v5', () => expect(LATEST_SCHEMA_VERSION).toBe(5));
+  test('migraciones están ordenadas', () => expect(MIGRATIONS.map((item) => item.version)).toEqual([1, 2, 3, 4, 5]));
   test('crea libros', () => expect(MIGRATIONS[0]?.sql).toContain('CREATE TABLE IF NOT EXISTS ledgers'));
   test('crea transacciones con checks monetarios', () => expect(MIGRATIONS[0]?.sql).toContain('amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0)'));
   test('crea ImportRow', () => expect(MIGRATIONS[1]?.sql).toContain('CREATE TABLE IF NOT EXISTS import_rows'));
   test('protege recurrentes por mes incluso borrados', () => {
     expect(MIGRATIONS[3]?.sql).toContain('idx_recurring_one_per_month');
-    expect(MIGRATIONS[3]?.sql).not.toContain('deleted_at IS NULL');
+    expect(MIGRATIONS[3]?.sql).toContain('trg_transactions_recurring_reservation_insert');
   });
+  test('el historial de cualquier libro siempre se puede leer', () => expect(canReadLedger()).toBe(true));
   test('free incluye respaldo', () => expect(can('FREE', 'backup')).toBe(true));
   test('free no incluye negocio', () => expect(can('FREE', 'businessLedger')).toBe(false));
   test('free no incluye OCR', () => expect(can('FREE', 'receiptOcr')).toBe(false));

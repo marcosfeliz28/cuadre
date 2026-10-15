@@ -3,6 +3,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View
 
 import { useAppData } from '@/src/context/AppDataContext';
 import { useSecurity } from '@/src/context/SecurityContext';
+import { canWriteLedger } from '@/src/domain/entitlements';
 import type { CategoryKind, Flow } from '@/src/domain/types';
 import { t } from '@/src/i18n';
 
@@ -15,6 +16,7 @@ export default function SettingsRoute(): React.JSX.Element {
   const [flow, setFlow] = useState<Flow>('expense');
   const [kind, setKind] = useState<CategoryKind>('variable');
   const [saving, setSaving] = useState(false);
+  const mayWrite = canWriteLedger(activeLedgerId);
 
   const toggleLock = async (enabled: boolean) => {
     try { await setLockEnabled(enabled); }
@@ -52,18 +54,18 @@ export default function SettingsRoute(): React.JSX.Element {
       </Section>
 
       <Section title={t('settings.categories', { ledger: activeLedgerId === 'personal' ? 'Personal' : 'Negocio' })}>
-        <TextInput style={styles.input} value={name} onChangeText={setName} placeholder={t('settings.categoryName')} />
+        {mayWrite && <><TextInput style={styles.input} value={name} onChangeText={setName} placeholder={t('settings.categoryName')} />
         <View style={styles.formRow}>
           <TextInput style={[styles.input, styles.iconInput]} value={icon} onChangeText={setIcon} maxLength={4} placeholder={t('settings.icon')} />
           <Choice value={flow} options={[['expense', t('settings.expense')], ['income', t('settings.income')]]} onChange={setFlow} />
         </View>
         <Choice value={kind} options={[['fixed', t('settings.fixed')], ['variable', t('settings.variable')]]} onChange={setKind} />
         <TextInput style={styles.input} value={keywords} onChangeText={setKeywords} placeholder={t('settings.keywords')} />
-        <Pressable style={[styles.button, saving && styles.disabled]} disabled={saving} onPress={submitCategory}><Text style={styles.buttonText}>{saving ? t('settings.creating') : t('settings.create')}</Text></Pressable>
+        <Pressable style={[styles.button, saving && styles.disabled]} disabled={saving} onPress={submitCategory}><Text style={styles.buttonText}>{saving ? t('settings.creating') : t('settings.create')}</Text></Pressable></>}
         <View style={styles.categoryList}>
           {categories.map((category) => <View key={category.id} style={styles.categoryRow}>
             <Text style={[styles.categoryName, category.isArchived && styles.archived]}>{category.icon} {category.name}</Text>
-            <Pressable onPress={() => { void toggleCategory(category.id, !category.isArchived); }}><Text style={styles.link}>{category.isArchived ? t('common.restore') : t('common.archive')}</Text></Pressable>
+            {mayWrite && <Pressable onPress={() => { void toggleCategory(category.id, !category.isArchived); }}><Text style={styles.link}>{category.isArchived ? t('common.restore') : t('common.archive')}</Text></Pressable>}
           </View>)}
         </View>
       </Section>
