@@ -1,4 +1,4 @@
-import { MAX_SAFE_MINOR, parseAmountToMinor } from '../money';
+import { MAX_SAFE_MINOR, decimalDigitsToMinor, parseAmountToMinor } from '../money';
 import type { Cell } from './types';
 import { isBlank } from './text';
 
@@ -18,16 +18,8 @@ export type AmountParse =
 
 const MAX_UNITS = MAX_SAFE_MINOR / 100;
 
-/** Convierte parte entera + fracción (solo dígitos) a centavos, mitad hacia arriba, con BigInt. */
-function digitsToMinor(intDigits: string, fracDigits: string): { minor: number; extra: boolean } | null {
-  const frac = fracDigits.replace(/0+$/, '');
-  const whole = BigInt(intDigits === '' ? '0' : intDigits);
-  const cents = BigInt((frac + '00').slice(0, 2));
-  let total = whole * 100n + cents;
-  if (frac.length > 2 && frac.charCodeAt(2) - 48 >= 5) total += 1n;
-  if (total > BigInt(MAX_SAFE_MINOR)) return null;
-  return { minor: Number(total), extra: frac.length > 2 };
-}
+/** La conversión decimal→centavos y su redondeo viven en money.ts (regla dura 1). */
+const digitsToMinor = decimalDigitsToMinor;
 
 /**
  * ÚNICA conversión de celdas numéricas JS a centavos.

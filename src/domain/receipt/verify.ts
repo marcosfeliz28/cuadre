@@ -1,3 +1,4 @@
+import { ratioBasisPoints } from '../money';
 import { computeComponents, percentOf } from './sums';
 import type { ReceiptInput, ReceiptLine, ReceiptRole } from './types';
 
@@ -62,7 +63,7 @@ function amounted(lines: ReadonlyArray<ReceiptLine>, roles: ReceiptRole[]): Amou
 
 function rateBp(partMinor: number, baseMinor: number): number | null {
   if (baseMinor <= 0 || partMinor <= 0) return null;
-  return Math.floor((partMinor * 10_000 + Math.floor(baseMinor / 2)) / baseMinor);
+  return ratioBasisPoints(partMinor, baseMinor);
 }
 
 function explainExcess(

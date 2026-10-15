@@ -1,4 +1,13 @@
-import { convertToBaseMinor, formatRateMicros, parseAmountToMinor, rateToMicros } from '../src/domain/money';
+import {
+  MAX_SAFE_MINOR,
+  convertToBaseMinor,
+  decimalDigitsToMinor,
+  formatRateMicros,
+  parseAmountToMinor,
+  percentOfMinor,
+  ratioBasisPoints,
+  rateToMicros,
+} from '../src/domain/money';
 import { assertAccountingDate } from '../src/domain/date';
 
 describe('parseAmountToMinor estricto', () => {
@@ -54,4 +63,34 @@ describe('assertAccountingDate', () => {
   test.each(['2026-13-45', '2026-02-31', '2025-02-29', '2100-02-29', '2026-04-31', '2026-00-10', '2026-10-00',
     '2026-1-5', '26-10-15', '2026/10/15', '', 'hoy', '2026-10-15T00:00'])('rechaza %j',
     (d) => expect(() => assertAccountingDate(d)).toThrow());
+});
+
+describe('redondeo centralizado en money.ts (FC8)', () => {
+  test('decimalDigitsToMinor: mitad hacia arriba, extra y tope', () => {
+    expect(decimalDigitsToMinor('1', '005')).toEqual({ minor: 101, extra: true });
+    expect(decimalDigitsToMinor('1', '004')).toEqual({ minor: 100, extra: true });
+    expect(decimalDigitsToMinor('', '5')).toEqual({ minor: 50, extra: false });
+    expect(decimalDigitsToMinor('12', '30')).toEqual({ minor: 1230, extra: false });
+    expect(decimalDigitsToMinor('90000000001', '')).toBeNull();
+    expect(decimalDigitsToMinor(String(MAX_SAFE_MINOR / 100), '')).toEqual({ minor: MAX_SAFE_MINOR, extra: false });
+    expect(() => decimalDigitsToMinor('1a', '')).toThrow();
+  });
+  test('percentOfMinor: mitad hacia arriba, enteros y base negativa con floor', () => {
+    expect(percentOfMinor(10_000, 18)).toBe(1_800);
+    expect(percentOfMinor(5, 10)).toBe(1);
+    expect(percentOfMinor(4, 10)).toBe(0);
+    expect(percentOfMinor(0, 18)).toBe(0);
+    expect(percentOfMinor(MAX_SAFE_MINOR, 18)).toBe(1_620_000_000_000);
+    expect(percentOfMinor(-100, 18)).toBe(Math.floor((-100 * 18 + 50) / 100));
+    expect(() => percentOfMinor(100, -1)).toThrow();
+    expect(() => percentOfMinor(100, 1.5)).toThrow();
+    expect(() => percentOfMinor(MAX_SAFE_MINOR + 1, 10)).toThrow();
+  });
+  test('ratioBasisPoints: puntos básicos con redondeo mitad hacia arriba', () => {
+    expect(ratioBasisPoints(18, 100)).toBe(1_800);
+    expect(ratioBasisPoints(1, 3)).toBe(3_333);
+    expect(ratioBasisPoints(2, 3)).toBe(6_667);
+    expect(ratioBasisPoints(100, 100)).toBe(10_000);
+    expect(() => ratioBasisPoints(1, 0)).toThrow();
+  });
 });

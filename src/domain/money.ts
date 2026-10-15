@@ -94,3 +94,43 @@ export function formatMoney(amountMinor: number, currency: Currency = 'DOP'): st
   }).format(amountMinor / 100);
 }
 
+/**
+ * Convierte parte entera + fracción (solo dígitos ASCII) a centavos con aritmética entera (BigInt).
+ * Redondeo mitad hacia arriba sobre el tercer decimal; `extra` indica más de 2 decimales reales.
+ * Devuelve null si el resultado supera MAX_SAFE_MINOR.
+ */
+export function decimalDigitsToMinor(
+  intDigits: string,
+  fracDigits: string,
+): { minor: number; extra: boolean } | null {
+  if (!/^\d*$/.test(intDigits) || !/^\d*$/.test(fracDigits)) throw new Error('Dígitos inválidos');
+  const frac = fracDigits.replace(/0+$/, '');
+  const whole = BigInt(intDigits === '' ? '0' : intDigits);
+  const cents = BigInt((frac + '00').slice(0, 2));
+  let total = whole * 100n + cents;
+  if (frac.length > 2 && frac.charCodeAt(2) - 48 >= 5) total += 1n;
+  if (total > BigInt(MAX_SAFE_MINOR)) return null;
+  return { minor: Number(total), extra: frac.length > 2 };
+}
+
+/** Porcentaje entero de un monto en centavos, redondeo mitad hacia arriba, aritmética entera. */
+export function percentOfMinor(baseMinor: number, percent: number): number {
+  assertSafeInteger(baseMinor, 'baseMinor');
+  if (Math.abs(baseMinor) > MAX_SAFE_MINOR) throw new Error('baseMinor fuera de rango');
+  assertSafeInteger(percent, 'percent');
+  if (percent < 0) throw new Error('percent no puede ser negativo');
+  // Base con signo posible (p. ej. subtotal tras un descuento mayor): división hacia abajo (floor).
+  const numerator = BigInt(baseMinor) * BigInt(percent) + 50n;
+  let result = numerator / 100n;
+  if (numerator < 0n && numerator % 100n !== 0n) result -= 1n;
+  return Number(result);
+}
+
+/** Razón parte/base en puntos básicos (10 000 = 100 %), mitad hacia arriba, aritmética entera. */
+export function ratioBasisPoints(partMinor: number, baseMinor: number): number {
+  assertMoneyMinor(partMinor);
+  assertMoneyMinor(baseMinor);
+  if (baseMinor === 0) throw new Error('La base no puede ser cero');
+  return Number((BigInt(partMinor) * 10_000n + BigInt(Math.floor(baseMinor / 2))) / BigInt(baseMinor));
+}
+

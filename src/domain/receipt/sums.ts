@@ -1,3 +1,4 @@
+import { percentOfMinor } from '../money';
 import type { ReceiptLine } from './types';
 
 export interface Components {
@@ -44,7 +45,5 @@ export function computeComponents(lines: ReadonlyArray<ReceiptLine>): Components
   return result;
 }
 
-/** Porcentaje entero con redondeo mitad hacia arriba. */
-export function percentOf(baseMinor: number, percent: number): number {
-  return Math.floor((baseMinor * percent + 50) / 100);
-}
+/** Porcentaje entero con redondeo mitad hacia arriba (la aritmética vive en money.ts). */
+export const percentOf = percentOfMinor;
