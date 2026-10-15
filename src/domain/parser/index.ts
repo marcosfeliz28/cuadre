@@ -84,7 +84,13 @@ function buildDescription(norm: NormalizedText, seg: Span, masks: readonly Span[
   return text.length > 0 ? text.charAt(0).toUpperCase() + text.slice(1) : '';
 }
 
-const NEGATIVE_AMOUNT = /(?<=^|[\s(\$:;,])(?:-(?:rd\$|us\$|\$)?|\u2212\s?(?:rd\$|us\$|\$)?)\d[\d.,]*|(?<=\$)[-\u2212]\d[\d.,]*/giu;
+const CURRENCY_TOKEN = '(?:rd\\$|us\\$|usd|dop|rd|\\$)';
+// Signo menos adyacente al monto: "-100", "−100", "-$100", "-USD100", "-US$ 100", "$-100", "USD -100".
+// El guion con espacios ("Taxi - 100") no es signo; el menos Unicode (−) sí admite un espacio.
+const NEGATIVE_AMOUNT = new RegExp(
+  `(?:(?<=^|[\\s(:;,])(?:${CURRENCY_TOKEN}\\s?)?|(?<=${CURRENCY_TOKEN}\\s?))(?:-|\\u2212\\s?)(?:${CURRENCY_TOKEN}\\s?)?\\d[\\d.,]*`,
+  'giu',
+);
 
 /** Rangos [start,end) del texto ORIGINAL con un monto precedido por signo menos adyacente (- o −). */
 function findNegativeAmountSpans(original: string): Array<{ start: number; end: number }> {

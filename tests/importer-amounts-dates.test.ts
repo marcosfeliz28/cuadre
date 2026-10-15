@@ -204,3 +204,14 @@ describe('parseAmountCell: moneda y espacios solo en posiciones admitidas', () =
     expect(parseAmountCell(input)).toMatchObject({ ok: true, minor, negative, currencyHint: hint });
   });
 });
+
+describe('parseAmountCell: un solo signo', () => {
+  test.each(['++75', '+++75', '+-75', '-+75', '+75-', '--75', '-75-', '+ +75'])('rechaza "%s"', (input) => {
+    expect(parseAmountCell(input).ok).toBe(false);
+  });
+  test.each([['+75', 7_500, false], ['-75', 7_500, true], ['75-', 7_500, true], ['(75)', 7_500, true], ['(-75)', 7_500, true]])(
+    'acepta "%s"', (input, minor, negative) => {
+      expect(parseAmountCell(input)).toMatchObject({ ok: true, minor, negative });
+    },
+  );
+});

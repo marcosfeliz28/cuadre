@@ -721,3 +721,49 @@ describe('calendario del parser alineado con el dominio', () => {
     expect(parseIso('2000-02-29')).not.toBeNull();
   });
 });
+
+describe('negativos con moneda y fechas habladas (revisión f9fdaae)', () => {
+  const ctx = { today: '2026-10-15', activeFlow: 'expense' as const, categories: [] };
+  test.each([
+    'Gasté -USD100 en taxi', 'Gasté -US$ 100 en taxi', 'Gasté -US$100 en taxi', 'Gasté -RD$ 100 en taxi',
+    'Gasté -DOP100 en taxi', 'Gasté USD -100 en taxi', 'Gasté US$ -100 en taxi', 'Gasté − US$100 en taxi',
+    'Gasté − 100 en taxi',
+  ])('rechaza "%s"', (input) => {
+    const result = parseNaturalInput(input, ctx);
+    expect(result.items).toEqual([]);
+    expect(result.warnings.map((w) => w.code)).toContain('amount_negative');
+  });
+
+  test('varios montos: solo el negativo con moneda se rechaza; el otro conserva moneda y monto', () => {
+    const result = parseNaturalInput('Gasté -USD100 en taxi y 200 en comida', ctx);
+    expect(result.warnings.map((w) => w.code)).toContain('amount_negative');
+    expect(result.items).toHaveLength(1);
+    expect(result.items[0]).toMatchObject({ amountMinor: 20_000 });
+  });
+
+  test.each(['Taxi - US$ 100', 'Taxi - USD100'])('guion con espacios no es signo: "%s"', (input) => {
+    const result = parseNaturalInput(input, ctx);
+    expect(result.warnings.map((w) => w.code)).not.toContain('amount_negative');
+    expect(result.items[0]?.amountMinor).toBe(10_000);
+  });
+
+  test.each([
+    ['Gasté 100 el 5 de enero de 0000', 'date_invalid'],
+    ['Gasté 100 el 30 de febrero de 2026', 'date_invalid'],
+    ['Gasté 100 el 29 de febrero de 1900', 'date_invalid'],
+  ])('fecha hablada inválida: "%s"', (input, code) => {
+    const result = parseNaturalInput(input, ctx);
+    const codes = [...result.warnings, ...result.items.flatMap((i) => i.warnings)].map((w) => w.code);
+    expect(codes).toContain(code);
+  });
+
+  test.each([
+    ['Gasté 100 el 5 de enero de 0001', '0001-01-05'],
+    ['Gasté 100 el 29 de febrero de 2000', '2000-02-29'],
+    ['Gasté 100 el 29 de febrero de 2024', '2024-02-29'],
+  ])('fecha hablada válida: "%s"', (input, date) => {
+    const result = parseNaturalInput(input, ctx);
+    expect(result.items[0]?.date).toBe(date);
+    expect(result.items[0]?.warnings.map((w) => w.code) ?? []).not.toContain('date_invalid');
+  });
+});

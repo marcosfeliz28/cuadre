@@ -96,7 +96,7 @@ export function parseAmountCell(cell: Cell): AmountParse {
     const lead = CURRENCY_PREFIX.exec(s);
     if (lead) { note(lead[1] as string); s = s.slice(lead[0].length); continue; }
     if (/^[-−–]/.test(s)) { if (signed) return { ok: false, blank: false }; signed = true; negative = true; s = s.slice(1).trimStart(); continue; }
-    if (s.startsWith('+')) { s = s.slice(1).trimStart(); continue; }
+    if (s.startsWith('+')) { if (signed) return { ok: false, blank: false }; signed = true; s = s.slice(1).trimStart(); continue; }
     break;
   }
   for (let pass = 0; pass < 3; pass++) {

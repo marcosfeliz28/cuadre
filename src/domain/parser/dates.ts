@@ -132,7 +132,7 @@ export function extractDates(text: string, today: string): DateMention[] {
       const d = Number(m[1]);
       const mo = MONTHS[m[2] ?? ''] ?? 0;
       const y = m[3] ? Number(m[3]) : todayYmd.y;
-      if (d < 1 || d > daysInMonth(y, mo)) return invalid(s, e, today);
+      if (y < 1 || d < 1 || d > daysInMonth(y, mo)) return invalid(s, e, today);
       return finish(s, e, toIso({ y, m: mo, d }), today);
     });
   }
