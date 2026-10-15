@@ -2,6 +2,8 @@
 
 Fecha: 15 de octubre de 2026. Entorno: Windows. Esta evidencia corresponde al APK descargado desde el build EAS `39dec9ea-2021-4b86-865a-6c2043d858d1`, SHA-256 `69D81045B423F65C3FD2ACFB4D779FA083E2823EE8A39E833E829E4FE966A585`.
 
+Nota de revisión documental de ChatGPT Nube: los tamaños, hashes y nombres encontrados de este documento son resultados publicados por PC. Nube acepta su atribución y alcance estático; no descargó el APK ni repitió la extracción, el cálculo de hashes o la búsqueda binaria.
+
 ## Objetivo y límite
 
 Se inspeccionó el contenedor APK ya descargado, sin ejecutar la aplicación. El resultado demuestra que el artefacto empaqueta Expo SQLite y criptografía nativa para sus cuatro ABI, y que la biblioteca arm64 contiene símbolos de SQLCipher. **No demuestra** que un teléfono haya cargado esas bibliotecas, que la base creada esté cifrada, que una clave errónea falle ni que SecureStore y el bloqueo funcionen. Es evidencia parcial para preparar PF-20, no un resultado `PASA` de PF-20/PF-21.
@@ -41,5 +43,5 @@ La biblioteca arm64 extraída produjo SHA-256 `332667D50AF1605243C7F6C9E2FD21D6F
 
 ## Próxima evidencia necesaria
 
-En un dispositivo o emulador nativo identificado se debe completar PF-20: abrir con la clave correcta, rechazar clave incorrecta/ausente y comprobar que SQLite estándar no puede leer una copia cifrada. PF-21 debe provocar por un método controlado los fallos de SecureStore sin publicar claves ni tocar datos reales. Hasta entonces ambos controles permanecen `PENDIENTE` o `BLOQUEADO`.
+En un dispositivo físico identificado se debe completar PF-20: abrir con la clave correcta, rechazar clave incorrecta/ausente y comprobar que SQLite estándar no puede leer una copia cifrada. PF-21 debe provocar por un método controlado los fallos de SecureStore sin publicar claves ni tocar datos reales. Un emulador puede aportar una comprobación nativa complementaria, registrada por separado, pero no completa la prueba física del candidato. Hasta obtener los resultados exigidos, ambos controles permanecen `PENDIENTE` o `BLOQUEADO`.
 

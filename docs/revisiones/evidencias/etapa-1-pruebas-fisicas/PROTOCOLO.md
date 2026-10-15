@@ -65,7 +65,7 @@ Registrar la base previa y las diferencias esperadas en cada caso para evitar qu
 
 PF-19 a PF-24 ya están exigidos por la revisión vigente. No se inventan interruptores de depuración ni se pide a Marcos extraer claves o manipular datos reales. PC debe publicar un método reproducible, datos sintéticos y evidencia del entorno/artefacto utilizado antes de cada control; si el candidato no permite realizarlo con el medio disponible, marcar `BLOQUEADO` y conservarlo pendiente. Un mock de Node no sustituye el resultado nativo y un artefacto instrumentado separado no se atribuye al APK candidato.
 
-Evidencia estática parcial ya disponible: `docs/revisiones/evidencias/etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md`. Confirma bibliotecas y símbolos SQLCipher empaquetados, pero no cambia PF-20/PF-21 de `PENDIENTE` porque no ejecuta el APK.
+Evidencia estática parcial publicada por PC: [inspección nativa del APK](../etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md). Los tamaños, hashes por ABI y nombres SQLCipher encontrados son resultados de PC; Nube revisó únicamente su atribución y alcance documental, sin verificar de nuevo los bytes. No acredita cifrado, carga efectiva de bibliotecas, clave errónea ni SecureStore; PF-20/PF-21 conservan `PENDIENTE` hasta sus comprobaciones físicas. Una comprobación de emulador se registra por separado y no sustituye esas pruebas.
 
 | ID | Pasos | Resultado esperado | Resultado real | Evidencia/nota |
 |---|---|---|---|---|
