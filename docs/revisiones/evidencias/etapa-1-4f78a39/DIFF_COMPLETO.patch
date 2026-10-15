@@ -1,0 +1,129 @@
+diff --git a/src/domain/money.ts b/src/domain/money.ts
+--- a/src/domain/money.ts
++++ b/src/domain/money.ts
+@@ -20,6 +20,13 @@ export function parseAmountToMinor(input: string): number {
+   cleaned = cleaned.replace(/\s*(?:USD|DOP)$/i, '');
+   if (!cleaned || !/^[0-9., ]+$/.test(cleaned)) throw new Error('Monto inválido');
+ 
++  // Con un único separador y tres cifras no se puede distinguir de forma segura
++  // entre miles y una entrada decimal con precisión no admitida. Se exige que el
++  // usuario haga explícita su intención: 10555/10,555.00 o 10.55.
++  if (/^\d{1,3}[.,]\d{3}$/.test(cleaned)) {
++    throw new Error('Monto ambiguo: escribe los miles sin separador o añade .00');
++  }
++
+   let integerDigits: string;
+   let decimalPart = '';
+   const plain = /^\d+$/;
+@@ -94,3 +101,12 @@ export function formatMoney(amountMinor: number, currency: Currency = 'DOP'): st
+   }).format(amountMinor / 100);
+ }
+ 
++/** Valor decimal exacto para volver a cargar un campo editable, sin usar punto flotante. */
++export function formatMinorForInput(amountMinor: number): string {
++  assertMoneyMinor(amountMinor);
++  const value = BigInt(amountMinor);
++  const whole = value / 100n;
++  const cents = String(value % 100n).padStart(2, '0');
++  return `${whole}.${cents}`;
++}
++
+diff --git a/src/features/transactions/TransactionModal.tsx b/src/features/transactions/TransactionModal.tsx
+--- a/src/features/transactions/TransactionModal.tsx
++++ b/src/features/transactions/TransactionModal.tsx
+@@ -3,7 +3,9 @@ import {
+   Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View,
+ } from 'react-native';
+ 
+-import { DOP_RATE_MICROS, formatRateMicros, parseAmountToMinor, rateToMicros } from '@/src/domain/money';
++import {
++  DOP_RATE_MICROS, formatMinorForInput, formatRateMicros, parseAmountToMinor, rateToMicros,
++} from '@/src/domain/money';
+ import { assertAccountingDate, localAccountingDate } from '@/src/domain/date';
+ import type { Currency, Flow, Transaction } from '@/src/domain/types';
+ import { useAppData } from '@/src/context/AppDataContext';
+@@ -34,7 +36,7 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
+ 
+   useEffect(() => {
+     if (!visible) return;
+-    setAmount(initial ? (initial.amountMinor / 100).toFixed(2) : '');
++    setAmount(initial ? formatMinorForInput(initial.amountMinor) : '');
+     setCurrency(initial?.currency ?? 'DOP');
+     setRate(initial?.currency === 'USD' ? formatRateMicros(initial.fxRateMicros) : '');
+     setDate(initial?.date ?? localAccountingDate());
+diff --git a/tests/architecture.test.ts b/tests/architecture.test.ts
+--- a/tests/architecture.test.ts
++++ b/tests/architecture.test.ts
+@@ -1,3 +1,6 @@
++import { readFileSync } from 'node:fs';
++import { join } from 'node:path';
++
+ import { can, canReadLedger } from '../src/domain/entitlements';
+ import { LATEST_SCHEMA_VERSION, MIGRATIONS } from '../src/data/migrations';
+ 
+@@ -18,5 +21,10 @@ describe('arquitectura', () => {
+   test('pro incluye negocio', () => expect(can('PRO', 'businessLedger')).toBe(true));
+   test('pro incluye importación', () => expect(can('PRO', 'spreadsheetImport')).toBe(true));
+   test('pro incluye IA futura', () => expect(can('PRO', 'cloudAi')).toBe(true));
++  test('el formulario delega el formateo monetario a money.ts', () => {
++    const source = readFileSync(join(process.cwd(), 'src/features/transactions/TransactionModal.tsx'), 'utf8');
++    expect(source).toContain('formatMinorForInput(initial.amountMinor)');
++    expect(source).not.toContain('.toFixed(');
++  });
+ });
+ 
+diff --git a/tests/money.test.ts b/tests/money.test.ts
+--- a/tests/money.test.ts
++++ b/tests/money.test.ts
+@@ -1,14 +1,14 @@
+ import {
+-  convertToBaseMinor, DOP_RATE_MICROS, formatMoney, formatRateMicros, parseAmountToMinor, rateToMicros,
+-  signedBaseAmount,
++  convertToBaseMinor, DOP_RATE_MICROS, formatMinorForInput, formatMoney, formatRateMicros,
++  parseAmountToMinor, rateToMicros, signedBaseAmount,
+ } from '../src/domain/money';
+ 
+ describe('money', () => {
+   test.each([
+     ['200', 20_000],
+     ['1,200.50', 120_050],
+     ['1.200,50', 120_050],
+-    ['RD$ 18,000', 1_800_000],
++    ['RD$ 18,000.00', 1_800_000],
+     ['US$50.25', 5_025],
+     ['0.01', 1],
+   ])('parsea %s a centavos', (text, expected) => {
+@@ -17,9 +17,32 @@ describe('money', () => {
+ 
+   test('rechaza texto vacío', () => expect(() => parseAmountToMinor('')).toThrow());
+   test('rechaza texto sin número', () => expect(() => parseAmountToMinor('pesos')).toThrow());
+-  test.each(['-100', '+100', 'abc200', '200abc', '1,2,3', '1.00.00'])('rechaza monto inválido %s', (text) => {
++  test.each([
++    '-100', '+100', 'abc200', '200abc', '1,2,3', '1.00.00',
++    '1,200', '1.200', '10,555', '10.555', 'RD$ 10.555',
++  ])('rechaza monto inválido o ambiguo %s', (text) => {
+     expect(() => parseAmountToMinor(text)).toThrow();
+   });
++  test.each([
++    ['1200', 120_000],
++    ['1,200.00', 120_000],
++    ['1.200,00', 120_000],
++    ['10555', 1_055_500],
++    ['10,555.00', 1_055_500],
++    ['10.555,00', 1_055_500],
++  ])('acepta intención explícita %s', (text, expected) => {
++    expect(parseAmountToMinor(text)).toBe(expected);
++  });
++  test.each([
++    [0, '0.00'],
++    [1, '0.01'],
++    [120_050, '1200.50'],
++    [9_000_000_000_000, '90000000000.00'],
++  ])('formatea %s centavos para edición sin flotantes', (minor, expected) => {
++    const formatted = formatMinorForInput(minor as number);
++    expect(formatted).toBe(expected);
++    expect(parseAmountToMinor(formatted)).toBe(minor);
++  });
+   test('DOP conserva el monto', () => expect(convertToBaseMinor(20_000, DOP_RATE_MICROS)).toBe(20_000));
+   test('convierte USD a DOP con tasa entera', () => expect(convertToBaseMinor(10_000, 60_500_000)).toBe(605_000));
+   test('redondea mitad hacia arriba', () => expect(convertToBaseMinor(1, 1_500_000)).toBe(2));

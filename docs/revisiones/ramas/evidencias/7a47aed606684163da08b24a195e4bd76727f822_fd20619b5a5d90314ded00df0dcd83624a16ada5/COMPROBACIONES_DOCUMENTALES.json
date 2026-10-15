@@ -1,0 +1,89 @@
+{
+  "repository": "marcosfeliz28/cuadre",
+  "date": "2026-10-15",
+  "method": "Executed JavaScript documentary checks over exact complete GitHub content; no app tests, native code, Jest, typecheck, Doctor, export or compile.",
+  "runner": "functions.exec JavaScript isolate",
+  "command_source": "const result = {\n plan_diff_files: planFiles.length,\n plan_diff_only_documentation: planFiles.every(f => f.filename.startsWith(\"docs/\")),\n plan_lines: planFiles[0].content.trimEnd().split(\"\\n\").length,\n plan_gate_no_integration: /no.*integr/i.test(planFiles[0].content),\n plan_gate_explicit_marcos: /Marcos/.test(planFiles[0].content),\n plan_gate_stage1: /Etapa 1/.test(planFiles[0].content),\n parser_api_exists: /parseNaturalInput/.test(apiFiles[\"src/domain/parser/index.ts\"]),\n recurring_api_exists: /generateRecurringTransactions/.test(apiFiles[\"src/domain/recurring.ts\"]),\n budget_apis_exist: [\"budgetStatuses\",\"budgetAlerts\",\"monthlyCategorySpend\"].every(x=>apiFiles[\"src/domain/budget.ts\"].includes(x)),\n import_api_exists: /analyzeImport/.test(apiFiles[\"src/domain/importer/index.ts\"]),\n audit_real_jest_pass_lines: auditFiles.find(x => x.filename.endsWith(\"SALIDAS.md\")).content.split(\"\\n\").filter(x=>/^PASS\\s/.test(x.trim())).length,\n audit_json_vulnerability_count: Object.keys(auditNpm.vulnerabilities).length\n};",
+  "input_provenance": {
+    "plan_head": "7a47aed606684163da08b24a195e4bd76727f822",
+    "plan_files": [
+      {
+        "path": "docs/integracion/PLAN_ETAPAS_2_Y_3.md",
+        "blob_sha": "0b7ef924e6abf4dc59b7f05121e36acea15b0dca",
+        "status": "added",
+        "additions": 43,
+        "deletions": 0,
+        "full_patch_read": true
+      }
+    ],
+    "audit_head": "230b595c148e32e56ff1f79e2697127ec14d480b",
+    "audit_files": [
+      {
+        "path": "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+        "blob_sha": "6ef7b234c7af53277d5ac56794587f40e427ad17",
+        "status": "added",
+        "additions": 59,
+        "deletions": 0,
+        "full_patch_read": true
+      },
+      {
+        "path": "docs/auditorias/evidencias/etapa1-a381748/SALIDAS.md",
+        "blob_sha": "da83b376c916f35562246036e8b93f4bba975933",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0,
+        "full_patch_read": true
+      },
+      {
+        "path": "docs/auditorias/evidencias/etapa1-a381748/npm-audit.json",
+        "blob_sha": "da6de2bf5beebdddecb297e65776bf18a2b900d5",
+        "status": "added",
+        "additions": 921,
+        "deletions": 0,
+        "full_patch_read": true
+      }
+    ],
+    "api_blobs": [
+      {
+        "path": "src/domain/parser/index.ts",
+        "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+        "blob": "3f32b1fd9f1d5a0ef03a1e103e99fcdd58e3085c"
+      },
+      {
+        "path": "src/domain/recurring.ts",
+        "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+        "blob": "de59251e23ed54cd7c74d72ed8b535624f51a743"
+      },
+      {
+        "path": "src/domain/budget.ts",
+        "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+        "blob": "99abeae6ae5749b0ea68c49bd3ece6fc811d5548"
+      },
+      {
+        "path": "src/domain/importer/index.ts",
+        "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+        "blob": "90bc55f944a79483e40b365e5432cb029d581172"
+      },
+      {
+        "path": "src/domain/importer/analyze.ts",
+        "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+        "blob": "18b8b87a105d409ea23ac82ec377a3b754dee913"
+      }
+    ]
+  },
+  "actual_output": {
+    "plan_diff_files": 1,
+    "plan_diff_only_documentation": true,
+    "plan_lines": 43,
+    "plan_gate_no_integration": true,
+    "plan_gate_explicit_marcos": true,
+    "plan_gate_stage1": true,
+    "parser_api_exists": true,
+    "recurring_api_exists": true,
+    "budget_apis_exist": true,
+    "import_api_exists": true,
+    "audit_real_jest_pass_lines": 8,
+    "audit_json_vulnerability_count": 41
+  },
+  "completed_without_exception": true
+}

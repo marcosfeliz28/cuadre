@@ -1,0 +1,50 @@
+{
+  "review_date": "2026-10-15",
+  "repository": "marcosfeliz28/cuadre",
+  "branch": "claude/plan-etapas-2-3",
+  "head_sha": "7a47aed606684163da08b24a195e4bd76727f822",
+  "merge_base_sha": "fd20619b5a5d90314ded00df0dcd83624a16ada5",
+  "default_branch_sha_consulted": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+  "instruction_blobs": {
+    "AGENTS.md": "e0bfc708d42164db1c0fdbab65f2b87c96a8d75b",
+    "docs/GUIA.md": "0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce",
+    "docs/SISTEMA.md": "e4125c9e3776a33a395160b63ba0404300e71c68",
+    "docs/DECISIONES_V3_2.md": "0240977cb42df54b5b69530fbb0e5af5b56bbad0"
+  },
+  "verdict": "APROBAR_CON_CAMBIOS_DOCUMENTALES",
+  "scope": "Preparation documentation only, not approval of product, stage delivery or integration.",
+  "files": [
+    {
+      "path": "docs/integracion/PLAN_ETAPAS_2_Y_3.md",
+      "blob_sha": "0b7ef924e6abf4dc59b7f05121e36acea15b0dca",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "full_patch_read": true
+    }
+  ],
+  "diff": {
+    "path": "DIFF_COMPLETO.patch",
+    "files": 1,
+    "additions": 43,
+    "deletions": 0,
+    "complete": true
+  },
+  "execution": {
+    "cloud_documentary_checks": "COMPROBACIONES_DOCUMENTALES.json",
+    "application_tests_executed": false,
+    "app_compiled": false,
+    "native_tests_performed": false
+  },
+  "github_check_runs": 0,
+  "github_workflow_runs": 0,
+  "documentary_pending": [
+    "Separate limited M1/M2 authorization from blocked integration.",
+    "Reconcile parser policy and tests against future authorized integration target.",
+    "Make suggestExclude recommendations visible/correctable and confirm final selection/total.",
+    "Preserve cumulative stage gates."
+  ],
+  "integration_authorized": false,
+  "stage_2_or_3_delivered": false,
+  "stage_advance_authorized": false
+}

@@ -1,0 +1,296 @@
+{
+  "source_commit": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+  "source_path": "src/domain/money.ts",
+  "source_blob_sha": "54969d2c18661a74ed6a9a1cbbebf4455ba67c93",
+  "method": "Exact original bodies evaluated in functions JavaScript isolate after signature/export removal. Not Jest, Node, Hermes or a native app; no product writes or app build.",
+  "signature_stripped_source": "const RATE_SCALE = 1_000_000;\nconst DOP_RATE_MICROS = RATE_SCALE;\nconst MAX_RATE_MICROS = 1_000 * RATE_SCALE;\nconst MAX_SAFE_MINOR = 9_000_000_000_000;\nfunction assertSafeInteger(value, label) {\n  if (!Number.isSafeInteger(value)) throw new Error(`${label} debe ser un entero seguro`);\n}\n\nfunction assertMoneyMinor(value) {\n  assertSafeInteger(value, 'amountMinor');\n  if (value < 0 || value > MAX_SAFE_MINOR) throw new Error('amountMinor fuera de rango');\n}\n\nfunction parseAmountToMinor(input) {\n  let cleaned = input.trim();\n  cleaned = cleaned.replace(/^(?:RD\\$|US\\$|USD|DOP|\\$)\\s*/i, '');\n  cleaned = cleaned.replace(/\\s*(?:USD|DOP)$/i, '');\n  if (!cleaned || !/^[0-9., ]+$/.test(cleaned)) throw new Error('Monto inválido');\n\n  // Con un único separador y tres cifras no se puede distinguir de forma segura\n  // entre miles y una entrada decimal con precisión no admitida. Se exige que el\n  // usuario haga explícita su intención: 10555/10,555.00 o 10.55.\n  if (/^\\d{1,3}[.,]\\d{3}$/.test(cleaned)) {\n    throw new Error('Monto ambiguo: escribe los miles sin separador o añade .00');\n  }\n\n  let integerDigits;\n  let decimalPart = '';\n  const plain = /^\\d+$/;\n  const simpleDecimal = /^(\\d+)[.,](\\d{1,2})$/;\n  const usGrouped = /^(\\d{1,3}(?:,\\d{3})+)(?:\\.(\\d{1,2}))?$/;\n  const euGrouped = /^(\\d{1,3}(?:\\.\\d{3})+)(?:,(\\d{1,2}))?$/;\n  const spaceGrouped = /^(\\d{1,3}(?: \\d{3})+)(?:[.,](\\d{1,2}))?$/;\n  const decimalMatch = cleaned.match(simpleDecimal);\n  const groupedMatch = cleaned.match(usGrouped) ?? cleaned.match(euGrouped) ?? cleaned.match(spaceGrouped);\n\n  if (plain.test(cleaned)) {\n    integerDigits = cleaned;\n  } else if (decimalMatch) {\n    integerDigits = decimalMatch[1] ?? '';\n    decimalPart = decimalMatch[2] ?? '';\n  } else if (groupedMatch) {\n    integerDigits = (groupedMatch[1] ?? '').replace(/[,. ]/g, '');\n    decimalPart = groupedMatch[2] ?? '';\n  } else {\n    throw new Error('Formato de monto inválido');\n  }\n\n  if (!integerDigits) throw new Error('Monto inválido');\n  const whole = BigInt(integerDigits);\n  const cents = BigInt((decimalPart + '00').slice(0, 2));\n  const result = whole * 100n + cents;\n  if (result > BigInt(MAX_SAFE_MINOR)) throw new Error('Monto fuera de rango');\n  return Number(result);\n}\n\nfunction convertToBaseMinor(amountMinor, fxRateMicros) {\n  assertMoneyMinor(amountMinor);\n  assertSafeInteger(fxRateMicros, 'fxRateMicros');\n  if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');\n  if (fxRateMicros > MAX_RATE_MICROS) throw new Error('Tasa fuera de rango');\n  const numerator = BigInt(amountMinor) * BigInt(fxRateMicros);\n  const rounded = (numerator + BigInt(RATE_SCALE / 2)) / BigInt(RATE_SCALE);\n  if (rounded > BigInt(MAX_SAFE_MINOR)) throw new Error('Conversión fuera de rango');\n  return Number(rounded);\n}\n\nfunction rateToMicros(rate) {\n  const match = rate.trim().match(/^(\\d+)(?:[.,](\\d{1,6}))?$/);\n  if (!match) throw new Error('Formato de tasa inválido');\n  const whole = BigInt(match[1] ?? '0');\n  const fraction = BigInt((match[2] ?? '').padEnd(6, '0'));\n  const micros = whole * BigInt(RATE_SCALE) + fraction;\n  if (micros <= 0n) throw new Error('La tasa debe ser mayor que cero');\n  if (micros > BigInt(MAX_RATE_MICROS)) throw new Error('Tasa fuera de rango');\n  return Number(micros);\n}\n\nfunction formatRateMicros(fxRateMicros) {\n  assertSafeInteger(fxRateMicros, 'fxRateMicros');\n  if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');\n  if (fxRateMicros > MAX_RATE_MICROS) throw new Error('Tasa fuera de rango');\n  const whole = Math.floor(fxRateMicros / RATE_SCALE);\n  const fraction = String(fxRateMicros % RATE_SCALE).padStart(6, '0').replace(/0+$/, '');\n  return fraction ? `${whole}.${fraction}` : String(whole);\n}\n\n\nfunction formatMinorForInput(amountMinor) {\n  assertMoneyMinor(amountMinor);\n  const value = BigInt(amountMinor);\n  const whole = value / 100n;\n  const cents = String(value % 100n).padStart(2, '0');\n  return `${whole}.${cents}`;\n}\n\n",
+  "examples": [
+    {
+      "name": "ambiguous 1,200",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous 1.200",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous 10,555",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous 10.555",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous RD$ 10.555",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous 1.200 USD",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous 0.001",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous 999.999",
+      "actual": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "expected": {
+        "error": "Monto ambiguo: escribe los miles sin separador o añade .00"
+      },
+      "pass": true
+    },
+    {
+      "name": "explicit 1200",
+      "actual": 120000,
+      "expected": 120000,
+      "pass": true
+    },
+    {
+      "name": "explicit 1,200.00",
+      "actual": 120000,
+      "expected": 120000,
+      "pass": true
+    },
+    {
+      "name": "explicit 1.200,00",
+      "actual": 120000,
+      "expected": 120000,
+      "pass": true
+    },
+    {
+      "name": "explicit 10555",
+      "actual": 1055500,
+      "expected": 1055500,
+      "pass": true
+    },
+    {
+      "name": "explicit 10,555.00",
+      "actual": 1055500,
+      "expected": 1055500,
+      "pass": true
+    },
+    {
+      "name": "explicit 10.555,00",
+      "actual": 1055500,
+      "expected": 1055500,
+      "pass": true
+    },
+    {
+      "name": "explicit 10.55",
+      "actual": 1055,
+      "expected": 1055,
+      "pass": true
+    },
+    {
+      "name": "explicit 1 200",
+      "actual": 120000,
+      "expected": 120000,
+      "pass": true
+    },
+    {
+      "name": "explicit 1,200,000",
+      "actual": 120000000,
+      "expected": 120000000,
+      "pass": true
+    },
+    {
+      "name": "explicit 90,000,000,000.00",
+      "actual": 9000000000000,
+      "expected": 9000000000000,
+      "pass": true
+    },
+    {
+      "name": "format 0",
+      "actual": "0.00",
+      "expected": "0.00",
+      "pass": true
+    },
+    {
+      "name": "roundtrip 0",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "format 1",
+      "actual": "0.01",
+      "expected": "0.01",
+      "pass": true
+    },
+    {
+      "name": "roundtrip 1",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "format 99",
+      "actual": "0.99",
+      "expected": "0.99",
+      "pass": true
+    },
+    {
+      "name": "roundtrip 99",
+      "actual": 99,
+      "expected": 99,
+      "pass": true
+    },
+    {
+      "name": "format 100",
+      "actual": "1.00",
+      "expected": "1.00",
+      "pass": true
+    },
+    {
+      "name": "roundtrip 100",
+      "actual": 100,
+      "expected": 100,
+      "pass": true
+    },
+    {
+      "name": "format 120050",
+      "actual": "1200.50",
+      "expected": "1200.50",
+      "pass": true
+    },
+    {
+      "name": "roundtrip 120050",
+      "actual": 120050,
+      "expected": 120050,
+      "pass": true
+    },
+    {
+      "name": "format 9000000000000",
+      "actual": "90000000000.00",
+      "expected": "90000000000.00",
+      "pass": true
+    },
+    {
+      "name": "roundtrip 9000000000000",
+      "actual": 9000000000000,
+      "expected": 9000000000000,
+      "pass": true
+    },
+    {
+      "name": "USD10 x60 after editing",
+      "actual": 60000,
+      "expected": 60000,
+      "pass": true
+    },
+    {
+      "name": "rate6 preserved",
+      "actual": 60123456,
+      "expected": 60123456,
+      "pass": true
+    },
+    {
+      "name": "negative rejected",
+      "actual": {
+        "error": "Monto inválido"
+      },
+      "expected": {
+        "error": "Monto inválido"
+      },
+      "pass": true
+    },
+    {
+      "name": "mixed rejected",
+      "actual": {
+        "error": "Monto inválido"
+      },
+      "expected": {
+        "error": "Monto inválido"
+      },
+      "pass": true
+    },
+    {
+      "name": "format negative rejected",
+      "actual": {
+        "error": "amountMinor fuera de rango"
+      },
+      "expected": {
+        "error": "amountMinor fuera de rango"
+      },
+      "pass": true
+    },
+    {
+      "name": "format noninteger rejected",
+      "actual": {
+        "error": "amountMinor debe ser un entero seguro"
+      },
+      "expected": {
+        "error": "amountMinor debe ser un entero seguro"
+      },
+      "pass": true
+    },
+    {
+      "name": "format over limit",
+      "actual": {
+        "error": "amountMinor fuera de rango"
+      },
+      "expected": {
+        "error": "amountMinor fuera de rango"
+      },
+      "pass": true
+    },
+    {
+      "name": "literal .00 after point grouping",
+      "actual": {
+        "error": "Formato de monto inválido"
+      },
+      "expected": {
+        "error": "Formato de monto inválido"
+      },
+      "pass": true
+    }
+  ],
+  "examples_passed": 38,
+  "roundtrip_comparisons": 105000,
+  "roundtrip_passed": 105000
+}

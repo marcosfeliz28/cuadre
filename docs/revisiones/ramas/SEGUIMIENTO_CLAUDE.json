@@ -2,11 +2,11 @@
   "version": 1,
   "checked_date": "2026-10-15",
   "default_branch": "master",
-  "implementation_sha": "839e2b33592507350155b6d23be6b451170d1de2",
+  "implementation_sha": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
   "stage_1_report_blob_sha": "efd34d9561541702af1fc3e4e1cb4b131c190c3a",
   "pagination": {
     "per_page": 100,
-    "page_1_count": 10,
+    "page_1_count": 11,
     "page_2_count": 0
   },
   "reviews": [
@@ -1504,7 +1504,10 @@
       "documentary_pending": [
         "Correct or verify author's unsupported authorization claim"
       ],
-      "current": true
+      "current": true,
+      "integration_target_sha": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+      "integration_compatibility_status": "PENDING_RECONCILIATION_WITH_M1_M2",
+      "integration_compatibility_note": "Technical verdict remains pinned to 9d0b544/a381748. Master 4f78a39 rejects single-separator three-digit inputs which branch tests still accept. No integration or product edits authorized by this review. PC authorization for M1/M2 does not authorize FC8 integration."
     },
     {
       "branch": "claude/audit-etapa1",
@@ -1543,9 +1546,87 @@
         "exact source-log search command/output/exit",
         "exact git diff/stat command/output/exit"
       ],
+      "current": false
+    },
+    {
+      "branch": "claude/audit-etapa1",
+      "head_sha": "230b595c148e32e56ff1f79e2697127ec14d480b",
+      "base_sha": "a3817489027343433004641c6223a7cf799898f1",
+      "comparison_target_code_sha": "a3817489027343433004641c6223a7cf799898f1",
+      "default_branch_sha_consulted": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+      "status": "APROBAR_CON_CAMBIOS_DOCUMENTALES",
+      "verdict": "APROBAR_CON_CAMBIOS",
+      "approval_scope": "audit_documentation_only_at_a381748_not_current_product_or_stage",
+      "integration_authorized": false,
+      "diff_obtained_complete": true,
+      "static_review_complete": true,
+      "full_acceptance_review_complete": false,
+      "workflow_runs": 0,
+      "check_runs": 0,
+      "execution_evidence_complete": true,
+      "execution_evidence_origin": "published_by_author_not_rerun_by_cloud",
+      "executed_checkout_sha": "404d47e0f379f0632bb1cb3e24359288b82ad14e",
+      "executed_code_sha": "a3817489027343433004641c6223a7cf799898f1",
+      "test_suites": 8,
+      "tests_passed": 93,
+      "jest_exit_code": 0,
+      "typecheck_exit_code": 0,
+      "npm_audit_exit_code": 1,
+      "npm_audit_vulnerabilities": {
+        "moderate": 15,
+        "high": 26,
+        "critical": 0,
+        "total": 41
+      },
+      "review_path": "docs/revisiones/ramas/REVISION_230b595c148e32e56ff1f79e2697127ec14d480b_a3817489027343433004641c6223a7cf799898f1.md",
+      "remaining_full_read_files": [],
+      "inspected_blob_files": [
+        "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+        "docs/auditorias/evidencias/etapa1-a381748/SALIDAS.md",
+        "docs/auditorias/evidencias/etapa1-a381748/npm-audit.json"
+      ],
+      "closed_findings": [
+        "AE1",
+        "AE2"
+      ],
+      "open_findings": [],
+      "documentary_pending": [
+        "Summary says 2 format matches; full output has 3 including permitted rate Math.floor."
+      ],
+      "current": true
+    },
+    {
+      "branch": "claude/plan-etapas-2-3",
+      "head_sha": "7a47aed606684163da08b24a195e4bd76727f822",
+      "base_sha": "fd20619b5a5d90314ded00df0dcd83624a16ada5",
+      "comparison_target_code_sha": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+      "default_branch_sha_consulted": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb",
+      "status": "APROBAR_CON_CAMBIOS_DOCUMENTALES",
+      "verdict": "APROBAR_CON_CAMBIOS",
+      "approval_scope": "preparation_documentation_only_no_stage_delivery_or_integration",
+      "integration_authorized": false,
+      "diff_obtained_complete": true,
+      "static_review_complete": true,
+      "full_acceptance_review_complete": false,
+      "workflow_runs": 0,
+      "check_runs": 0,
+      "execution_evidence_complete": true,
+      "execution_evidence_origin": "cloud_documentary_checks_only_no_application_execution",
+      "review_path": "docs/revisiones/ramas/REVISION_7a47aed606684163da08b24a195e4bd76727f822_fd20619b5a5d90314ded00df0dcd83624a16ada5.md",
+      "remaining_full_read_files": [],
+      "inspected_blob_files": [
+        "docs/integracion/PLAN_ETAPAS_2_Y_3.md"
+      ],
+      "open_findings": [],
+      "documentary_pending": [
+        "Separate M1/M2 authorization from blocked integration.",
+        "Reconcile fix-compat parser policy with target 4f78a39 before integration.",
+        "Clarify visible reversible suggestExclude recommendations and explicit final confirmation.",
+        "Preserve all stage gates."
+      ],
       "current": true
     }
   ],
-  "current_branches_count": 9,
-  "default_branch_sha_consulted": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+  "current_branches_count": 10,
+  "default_branch_sha_consulted": "4f78a39cdfcea07dc53f5537cda8ab9631d671cb"
 }
