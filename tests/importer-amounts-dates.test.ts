@@ -187,3 +187,20 @@ describe('importador: fechas', () => {
   });
   test('10/25/2026 es válida en mdy', () => expect(ok('10/25/2026', 'mdy')).toBe('2026-10-25'));
 });
+
+describe('parseAmountCell: moneda y espacios solo en posiciones admitidas', () => {
+  test.each(['1USD200', '1 2', '1RD$200', '12 USD 34', '1 20', '1  200', '1 2000', 'US$1 2', '$ 1 2.50'])(
+    'rechaza "%s"', (input) => {
+      expect(parseAmountCell(input).ok).toBe(false);
+    },
+  );
+
+  test.each([
+    ['RD$ 1,200.50', 120_050, false, 'DOP'], ['US$ 50', 5_000, false, 'USD'], ['50 USD', 5_000, false, 'USD'],
+    ['1 200', 120_000, false, undefined], ['1 200 000', 120_000_000, false, undefined], ['$ 1 200.50', 120_050, false, undefined],
+    ['(500.00)', 50_000, true, undefined], ['-RD$500', 50_000, true, 'DOP'], ['RD$-500', 50_000, true, 'DOP'],
+    ['500-', 50_000, true, undefined], ['−75', 7_500, true, undefined], ['+75', 7_500, false, undefined],
+  ])('acepta "%s"', (input, minor, negative, hint) => {
+    expect(parseAmountCell(input)).toMatchObject({ ok: true, minor, negative, currencyHint: hint });
+  });
+});

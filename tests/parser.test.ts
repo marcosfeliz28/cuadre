@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { parseNaturalInput } from '../src/domain/parser';
 import type { ParsedItem, ParserCategory, ParserContext } from '../src/domain/parser';
-import { addDays, daysFromCivil, civilFromDays, weekdayOf } from '../src/domain/parser/dates';
+import { addDays, daysFromCivil, civilFromDays, weekdayOf, parseIso } from '../src/domain/parser/dates';
 import { normalizeText, phraseForms, wordForms, withinOneEdit } from '../src/domain/parser/normalize';
 import { parseNumberWords } from '../src/domain/parser/numbers';
 import type { Flow } from '../src/domain/types';
@@ -668,5 +668,56 @@ describe('parser: invariantes', () => {
       expect(src).not.toMatch(/console\./);
       expect(src).not.toMatch(/parseFloat|toFixed|Date\.now|new Date|Math\.random/);
     }
+  });
+});
+
+describe('montos negativos: el signo no se borra en silencio', () => {
+  const ctx = { today: '2026-10-15', activeFlow: 'expense' as const, categories: [] };
+  test.each([
+    'Gasté -100 en taxi',
+    'Gasté −100 en taxi',
+    'Gasté -$100 en taxi',
+    'Gasté -RD$100 en taxi',
+    'Gasté $-100 en taxi',
+    'Gasté US$-25.50 en taxi',
+    '-100 taxi',
+    'Taxi (-100)',
+  ])('rechaza "%s" sin proponer un gasto positivo', (input) => {
+    const result = parseNaturalInput(input, ctx);
+    expect(result.items).toEqual([]);
+    expect(result.warnings.map((w) => w.code)).toContain('amount_negative');
+  });
+
+  test('con varios montos solo se rechaza el negativo y se conserva el válido', () => {
+    const result = parseNaturalInput('Gasté -100 en taxi y 200 en comida', ctx);
+    expect(result.warnings.map((w) => w.code)).toContain('amount_negative');
+    expect(result.items).toHaveLength(1);
+    expect(result.items[0]?.amountMinor).toBe(20_000);
+  });
+
+  test.each([
+    ['Gasté 100 en taxi - 2026-10-15', 10_000],
+    ['Taxi - 100', 10_000],
+    ['Pagué 100 el 15-10-2026', 10_000],
+    ['Llamé al 809-555-1234 y gasté 50', 5_000],
+  ])('un guion que no es signo no genera aviso: "%s"', (input, expected) => {
+    const result = parseNaturalInput(input, ctx);
+    expect(result.warnings.map((w) => w.code)).not.toContain('amount_negative');
+    expect(result.items.some((i) => i.amountMinor === expected)).toBe(true);
+  });
+
+  test('el reembolso por palabra se conserva', () => {
+    const result = parseNaturalInput('Me devolvieron 100 del taxi', ctx);
+    expect(result.warnings.map((w) => w.code)).not.toContain('amount_negative');
+    expect(result.items[0]?.isRefund).toBe(true);
+  });
+});
+
+describe('calendario del parser alineado con el dominio', () => {
+  test('el año 0000 no es una fecha válida', () => {
+    expect(parseIso('0000-01-01')).toBeNull();
+    expect(parseIso('0001-01-01')).not.toBeNull();
+    expect(parseIso('1900-02-29')).toBeNull();
+    expect(parseIso('2000-02-29')).not.toBeNull();
   });
 });

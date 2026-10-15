@@ -1,4 +1,4 @@
-import { MAX_SAFE_MINOR, convertToBaseMinor } from '../money';
+import { MAX_SAFE_MINOR, RATE_SCALE, convertToBaseMinor } from '../money';
 import { BackupError } from './errors';
 import {
   BACKUP_SETTING_KEYS,
@@ -145,7 +145,7 @@ export function isValidDateOnly(value: unknown): value is string {
   const year = Number(match[1]);
   const month = Number(match[2]);
   const day = Number(match[3]);
-  if (month < 1 || month > 12 || day < 1) return false;
+  if (year < 1 || month < 1 || month > 12 || day < 1) return false;
   const days = [31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   return day <= (days[month - 1] ?? 0);
 }
@@ -175,7 +175,7 @@ function kindMatches(kind: FieldKind, value: unknown): boolean {
     case 'timestamp':
       return isValidTimestamp(value);
     case 'yearMonth':
-      return typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
+      return typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value) && Number(value.slice(0, 4)) >= 1;
     case 'money':
       return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= MAX_SAFE_MINOR;
     case 'positiveInt':
@@ -381,6 +381,10 @@ export function validateSnapshot(input: unknown): ValidationReport {
     }
     if (expected === undefined || expected !== row.amountBaseMinor) {
       c.add('AMOUNT_BASE_MISMATCH', 'transactions', 'amountBaseMinor no coincide con la conversión.', index, 'amountBaseMinor');
+    }
+    // Una fila en DOP ya está en la moneda base: tasa exactamente 1 y equivalente igual al monto.
+    if (row.currency === 'DOP' && (row.fxRateMicros !== RATE_SCALE || row.amountBaseMinor !== amountMinor)) {
+      c.add('AMOUNT_BASE_MISMATCH', 'transactions', 'Una fila en DOP debe tener tasa 1 y equivalente igual al monto.', index, 'fxRateMicros');
     }
   });
 

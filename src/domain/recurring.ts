@@ -64,6 +64,7 @@ export function lastDayOfMonth(month: string): number {
 function assertIsoDate(date: string, label: string): void {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
   if (!match) throw new Error(`${label} inválida`);
+  if (Number(match[1]) < 1) throw new Error(`${label} inválida`);
   const month = `${match[1]}-${match[2]}`;
   if (!MONTH_RE.test(month)) throw new Error(`${label} inválida`);
   const day = Number(match[3]);

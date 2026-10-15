@@ -1,3 +1,4 @@
+import { assertAccountingDate } from '../src/domain/date';
 import { createCipheriv, createDecipheriv, pbkdf2, randomBytes } from 'node:crypto';
 
 import { LATEST_SCHEMA_VERSION } from '../src/data/migrations';
@@ -569,14 +570,14 @@ describe('validateSnapshot', () => {
   test('redondeo mitad hacia arriba calculado a mano: 1@0.5=1, 3@0.5=2, 1@0.499999=0', () => {
     const ok = baseSnapshot({
       transactions: [
-        tx('a', { amountMinor: 1, fxRateMicros: 500_000, amountBaseMinor: 1 }),
-        tx('b', { amountMinor: 3, fxRateMicros: 500_000, amountBaseMinor: 2 }),
-        tx('c', { amountMinor: 1, fxRateMicros: 499_999, amountBaseMinor: 0 }),
+        tx('a', { currency: 'USD', amountMinor: 1, fxRateMicros: 500_000, amountBaseMinor: 1 }),
+        tx('b', { currency: 'USD', amountMinor: 3, fxRateMicros: 500_000, amountBaseMinor: 2 }),
+        tx('c', { currency: 'USD', amountMinor: 1, fxRateMicros: 499_999, amountBaseMinor: 0 }),
       ],
     });
     expect(validateSnapshot(ok).ok).toBe(true);
     expect(convertToBaseMinor(3, 500_000)).toBe(2);
-    const wrong = baseSnapshot({ transactions: [tx('c', { amountMinor: 1, fxRateMicros: 499_999, amountBaseMinor: 1 })] });
+    const wrong = baseSnapshot({ transactions: [tx('c', { currency: 'USD', amountMinor: 1, fxRateMicros: 499_999, amountBaseMinor: 1 })] });
     expect(codesFor(wrong)).toEqual(['AMOUNT_BASE_MISMATCH']);
   });
 
@@ -1248,5 +1249,54 @@ describe('esquemas v4–v7: sin pérdida de historial recurrente', () => {
     for (const month of ['2026-13', '2026-00', '26-10', '2026-1', 'octubre']) {
       expect(validateSnapshot(baseSnapshot({ transactions: [tx('t1', { recurringId: 'r', recurringMonth: month })] })).ok).toBe(false);
     }
+  });
+});
+
+
+describe('invariantes de DOP y calendario alineado con el dominio (revisión FC5/FC6)', () => {
+  const codesFor = (snapshot: unknown): string[] => validateSnapshot(snapshot).issues.map((i) => i.code);
+
+  test('una fila DOP con tasa distinta de 1 se rechaza aunque la conversión sea consistente', () => {
+    const bad = baseSnapshot({
+      transactions: [tx('t1', { currency: 'DOP', amountMinor: 10_000, fxRateMicros: 60_000_000, amountBaseMinor: 600_000 })],
+    });
+    expect(codesFor(bad)).toContain('AMOUNT_BASE_MISMATCH');
+  });
+
+  test('una fila DOP con tasa 1 pero equivalente distinto del monto se rechaza', () => {
+    const bad = baseSnapshot({ transactions: [tx('t1', { amountMinor: 10_000, amountBaseMinor: 9_999 })] });
+    expect(codesFor(bad)).toContain('AMOUNT_BASE_MISMATCH');
+  });
+
+  test('un archivo correctamente cifrado con una fila DOP incoherente no se puede crear ni leer', async () => {
+    const bad = baseSnapshot({
+      transactions: [tx('t1', { currency: 'DOP', amountMinor: 10_000, fxRateMicros: 60_000_000, amountBaseMinor: 600_000 })],
+    });
+    await expect(createBackup(bad, PASSWORD, port, NOW, FAST)).rejects.toMatchObject({ code: 'SNAPSHOT_INVALID' });
+    const error = await failure(readBackup(await forgeBackup(bad, { headerSchema: 7 }), PASSWORD, port));
+    expect(error.code).toBe('SNAPSHOT_INVALID');
+  });
+
+  test('una fila USD con tasa y equivalente coherentes sigue siendo válida', () => {
+    const ok = baseSnapshot({
+      transactions: [tx('t1', { currency: 'USD', amountMinor: 1_000, fxRateMicros: 58_500_000, amountBaseMinor: 58_500 })],
+    });
+    expect(validateSnapshot(ok).ok).toBe(true);
+  });
+
+  test.each([
+    ['0000-01-01', false], ['0001-01-01', true], ['1900-02-29', false], ['2000-02-29', true],
+    ['2026-02-29', false], ['2026-04-31', false], ['2026-13-01', false], ['2024-02-29', true],
+  ])('fecha de movimiento %s válida=%s (mismo criterio que assertAccountingDate)', (date, valid) => {
+    const snapshot = baseSnapshot({ transactions: [tx('t1', { date })] });
+    expect(validateSnapshot(snapshot).ok).toBe(valid);
+    let accepted = true;
+    try { assertAccountingDate(date); } catch { accepted = false; }
+    expect(accepted).toBe(valid);
+  });
+
+  test('mes recurrente con año 0000 se rechaza', () => {
+    const bad = baseSnapshot({ transactions: [tx('t1', { recurringId: 'r', recurringMonth: '0000-05' })] });
+    expect(validateSnapshot(bad).ok).toBe(false);
   });
 });

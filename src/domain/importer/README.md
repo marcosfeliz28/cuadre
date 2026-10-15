@@ -11,7 +11,7 @@ Todo el dinero son centavos enteros `>= 0`. Un negativo, un paréntesis `(500.00
    - Los archivos corruptos/ilegibles los maneja el lector (error visible); este módulo solo ve matrices.
 2. **SHA-256** inyectado como `HashFn = (input: string) => string` (hex en minúsculas). En la app: `expo-crypto` (`digestStringAsync`, que es asíncrona; calcular antes de llamar o envolver con hashes precalculados). En pruebas: `crypto` de Node. El módulo nunca importa una librería de hash.
 3. **Libro y flujo** (los elige el usuario) y el significado de débito/crédito: `refundSide` (`'credit'` para gasto, `'debit'` para ingreso).
-4. **Persistencia**: guardar `rowHash` en `ImportRow`, `contentHash` en `ImportBatch`, y pasar a las funciones de duplicados los `rowHash` existentes del libro, los movimientos existentes y los lotes existentes.
+4. **Persistencia**: guardar `rowHash` en `ImportRow`, `contentHash` (hash de bytes del archivo) en `ImportBatch`, y pasar a las funciones de duplicados los `rowHash` existentes del libro, los movimientos existentes y los lotes existentes.
 5. **Interfaz**: mostrar `detection.alternatives` y `warnings`, dejar corregir el mapeo, preseleccionar como excluidas solo las filas con `suggestExclude: true` (visibles para el usuario), mostrar `skipped` con su motivo, y recalcular `summarizeBatch` al marcar/desmarcar.
 
 ## API pública (`src/domain/importer/index.ts`)
@@ -24,7 +24,7 @@ Todo el dinero son centavos enteros `>= 0`. Un negativo, un paréntesis `(500.00
 | `validateMapping(mapping)` | Lista de problemas del mapeo (vacía = válido). |
 | `detectTotals(candidates)` | `TotalSuggestion[]`: `high` por aritmética (`suggestExclude: true`), `low` solo por palabra (`suggestExclude: false`). |
 | `computeRowHashes(candidates, hash)` | `HashedRow[]` con `rowHash`. |
-| `computeContentHash(candidates, hash)` | `contentHash` del archivo (independiente del nombre). |
+| `computeContentHash(candidates, hash)` | Huella semántica de las filas normalizadas (`normalizedHash`); NO es el `contentHash` del archivo. |
 | `classifyDuplicates(hashedRows, existingRowHashes, existingMovements?)` | `'hard' \| 'soft' \| 'none'` por fila. |
 | `findBatchByContentHash(contentHash, batches)` | Lote ya importado (ignora revertidos). |
 | `findOverlappingBatches({dateFrom,dateTo}, batches)` | Lotes con rango de fechas solapado (inclusive, ignora revertidos). |
@@ -39,7 +39,7 @@ Todo el dinero son centavos enteros `>= 0`. Un negativo, un paréntesis `(500.00
 - **Celdas numéricas JS**: `numberToMinor` es la única conversión. Usa 15 cifras significativas y aritmética entera (no `x*100`), de modo que `0.1+0.2` da 30, `4.35` da 435 y `1.005` da 101 con aviso `EXTRA_DECIMALS` (más de 2 decimales reales, redondeo mitad hacia arriba).
 - **Totales**: solo la aritmética (por moneda, los reembolsos restan) marca `high`: monto igual a la suma de un bloque contiguo anterior de al menos 2 filas, de subtotales previos más filas sueltas, o de todas las demás filas. Las palabras total/subtotal/balance/suma/itbis incluido dan `low` y nunca sugieren exclusión.
 - **rowHash** = SHA-256 de `fecha|concepto normalizado|amountMinor|moneda|isRefund(0/1)|ocurrencia` (ver `buildRowHashInput`). Concepto normalizado: minúsculas, sin tildes, espacios colapsados. La ocurrencia cuenta filas idénticas dentro del archivo, en orden de fila. **Cambiar este formato invalida los hashes ya guardados.**
-- **contentHash** = SHA-256 de la forma canónica de los candidatos (`canonicalContent`): igual al renombrar el archivo, con otros títulos arriba o al pasar de .xlsx a .csv con los mismos datos. Es distinto del hash de bytes del archivo.
+- **contentHash** = el `fileContentHash` que pasa la app: SHA-256 (hex minúsculas, 64 caracteres) de los BYTES del archivo original, calculado antes de interpretarlo (GUIA). Es estable al renombrar el archivo y al cambiar mapeo, `dateOrder` o filas excluidas; `analyzeImport` lanza si no es un SHA-256 válido. **`normalizedHash`** (SHA-256 de `canonicalContent`) es una huella semántica adicional que depende del mapeo y de `dateOrder`; solo sirve para avisar de que dos archivos distintos traen los mismos datos.
 - **Duplicado blando**: misma fecha, monto, moneda e `isRefund` que un movimiento no borrado de fuente distinta de `'excel'`. Es informativo.
 
 ## Lo que NO cubre

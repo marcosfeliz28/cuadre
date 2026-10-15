@@ -6,6 +6,7 @@ export type FlowReason = 'verbo' | 'pestaña activa';
 export type ParseWarningCode =
   | 'amount_doubtful'
   | 'amount_invalid'
+  | 'amount_negative'
   | 'amount_zero'
   | 'category_ambiguous'
   | 'currency_ambiguous'

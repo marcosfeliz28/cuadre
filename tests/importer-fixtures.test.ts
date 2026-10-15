@@ -6,8 +6,12 @@ import {
 } from '../src/domain/importer';
 import { loadCsv, loadJson, sha256 } from './fixtures/synthetic/importer/helpers';
 
-const analyze = (name: string, extra: Partial<Parameters<typeof analyzeImport>[1]> = {}) =>
-  analyzeImport(loadJson(name).rows, { hash: sha256, ...extra });
+// En la app, fileContentHash es el SHA-256 de los bytes del archivo; aquí se simula con los bytes del fixture.
+const fileHashOf = (bytes: string) => sha256(`bytes:${bytes}`);
+const analyze = (name: string, extra: Partial<Parameters<typeof analyzeImport>[1]> = {}) => {
+  const rows = loadJson(name).rows;
+  return analyzeImport(rows, { hash: sha256, fileContentHash: fileHashOf(name), ...extra });
+};
 
 describe('importador: archivos sintéticos con totales calculados a mano', () => {
   test('PedidosYa: encabezado desplazado, reembolso entre paréntesis y total al final', () => {
@@ -86,7 +90,7 @@ describe('importador: archivos sintéticos con totales calculados a mano', () =>
   });
 
   test('CSV con título, comas entre comillas, mes en texto, negativo y USD', () => {
-    const a = analyzeImport(loadCsv('synthetic-bancario.csv'), { hash: sha256 });
+    const a = analyzeImport(loadCsv('synthetic-bancario.csv'), { hash: sha256, fileContentHash: fileHashOf('synthetic-bancario.csv') });
     expect(a.headerRowIndex).toBe(3);
     expect(a.rows).toMatchObject([
       { date: '2026-10-05', description: 'Supermercado Ejemplo, Sucursal 1', amountMinor: 120_050, isRefund: false, currency: 'DOP' },
@@ -137,7 +141,7 @@ describe('importador: archivo renombrado y cuadres solapados', () => {
     expect(findBatchByContentHash(again.contentHash, [existing])).toBe(existing);
   });
 
-  test('mismo contenido con montos numéricos en vez de texto: mismo contentHash', () => {
+  test('mismo contenido con montos numéricos en vez de texto: misma huella semántica, distinto archivo', () => {
     const asNumbers = [
       ['Fecha', 'Concepto', 'Monto'],
       ['2026-10-01', 'Pedido 2001', 100],
@@ -146,7 +150,36 @@ describe('importador: archivo renombrado y cuadres solapados', () => {
       ['2026-10-10', 'Propina', 50],
       ['2026-10-10', 'Propina', 50],
     ];
-    expect(analyzeImport(asNumbers, { hash: sha256 }).contentHash).toBe(A().contentHash);
+    const other = analyzeImport(asNumbers, { hash: sha256, fileContentHash: fileHashOf('otros-bytes.xlsx') });
+    expect(other.normalizedHash).toBe(A().normalizedHash);
+    expect(other.contentHash).not.toBe(A().contentHash);
+  });
+
+  test('contentHash es la identidad del archivo: no cambia con el mapeo ni con dateOrder', () => {
+    const rows = [['Fecha', 'Concepto', 'Monto'], ['03/04/2026', 'Pedido', '100'], ['05/06/2026', 'Otro', '50']];
+    const fileContentHash = fileHashOf('mismo-archivo');
+    const dmy = analyzeImport(rows, { hash: sha256, fileContentHash, dateOrder: 'dmy' });
+    const mdy = analyzeImport(rows, { hash: sha256, fileContentHash, dateOrder: 'mdy' });
+    expect(dmy.contentHash).toBe(fileContentHash);
+    expect(mdy.contentHash).toBe(fileContentHash);
+    // la huella semántica y las huellas de fila SÍ dependen de cómo se interpretan las fechas
+    expect(dmy.normalizedHash).not.toBe(mdy.normalizedHash);
+    expect(dmy.rows[0]?.rowHash).not.toBe(mdy.rows[0]?.rowHash);
+  });
+
+  test('archivos distintos con las mismas filas normalizadas no se confunden como el mismo archivo', () => {
+    const rows = [['Fecha', 'Concepto', 'Monto'], ['2026-10-01', 'Pedido', '100']];
+    const x = analyzeImport(rows, { hash: sha256, fileContentHash: fileHashOf('archivo-x') });
+    const y = analyzeImport(rows, { hash: sha256, fileContentHash: fileHashOf('archivo-y') });
+    expect(x.contentHash).not.toBe(y.contentHash);
+    expect(findBatchByContentHash(y.contentHash, [{ id: 'x', contentHash: x.contentHash, createdAt: '2026-10-11T00:00:00Z' }])).toBeUndefined();
+  });
+
+  test('fileContentHash inválido se rechaza', () => {
+    const rows = [['Fecha', 'Concepto', 'Monto'], ['2026-10-01', 'Pedido', '100']];
+    for (const bad of ['', 'abc', 'G'.repeat(64), fileHashOf('x').toUpperCase(), 'a'.repeat(63)]) {
+      expect(() => analyzeImport(rows, { hash: sha256, fileContentHash: bad })).toThrow('fileContentHash');
+    }
   });
 
   test('contenido distinto: contentHash distinto', () => {

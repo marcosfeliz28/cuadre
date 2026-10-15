@@ -283,3 +283,15 @@ describe('recurring: montos grandes y validación', () => {
     expect(() => run({ rules: [rule({ endDate: '2026-13-01' })] })).toThrow();
   });
 });
+
+describe('fechas de reglas alineadas con el dominio', () => {
+  test('startDate con año 0000 se rechaza', () => {
+    const rule = { id: 'r1', ledgerId: 'personal', flow: 'expense', currency: 'DOP', amountMinor: 100, categoryId: 'c', description: 'x', dayOfMonth: 1, startDate: '0000-01-01', isActive: true, createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z' };
+    expect(() =>
+      generateRecurringTransactions({
+        rules: [rule as never], existingMonthsByRule: {}, today: '2026-10-15', nowIso: '2026-10-15T00:00:00.000Z',
+        newId: () => 'id', fxRateMicrosFor: () => 1_000_000,
+      }),
+    ).toThrow('startDate inválida');
+  });
+});

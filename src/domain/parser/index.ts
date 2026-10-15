@@ -19,6 +19,7 @@ export type {
 const MESSAGES: Record<ParseWarningCode, string> = {
   amount_doubtful: 'Revisa el monto: el dictado puede haberlo cambiado.',
   amount_invalid: 'Un monto tiene un formato que no se pudo interpretar.',
+  amount_negative: 'Un monto negativo no es válido. Usa un monto positivo; para un reembolso escribe la palabra (reembolso, devolución).',
   amount_zero: 'Se ignoró un monto en cero.',
   category_ambiguous: 'Hay varias categorías posibles; elige una.',
   currency_ambiguous: 'El símbolo $ se interpretó como pesos dominicanos; confirma la moneda.',
@@ -83,18 +84,45 @@ function buildDescription(norm: NormalizedText, seg: Span, masks: readonly Span[
   return text.length > 0 ? text.charAt(0).toUpperCase() + text.slice(1) : '';
 }
 
+const NEGATIVE_AMOUNT = /(?<=^|[\s(\$:;,])(?:-(?:rd\$|us\$|\$)?|\u2212\s?(?:rd\$|us\$|\$)?)\d[\d.,]*|(?<=\$)[-\u2212]\d[\d.,]*/giu;
+
+/** Rangos [start,end) del texto ORIGINAL con un monto precedido por signo menos adyacente (- o −). */
+function findNegativeAmountSpans(original: string): Array<{ start: number; end: number }> {
+  const spans: Array<{ start: number; end: number }> = [];
+  for (const m of original.matchAll(NEGATIVE_AMOUNT)) {
+    const start = m.index ?? 0;
+    spans.push({ start, end: start + m[0].length });
+  }
+  return spans;
+}
+
 export function parseNaturalInput(text: string, ctx: ParserContext): ParseResult {
   if (!parseIso(ctx.today)) throw new Error('ctx.today debe ser YYYY-MM-DD válido');
 
   const norm = normalizeText(text);
   if (norm.text.trim().length === 0) return { items: [], warnings: [warn('empty_input')] };
 
+  // Un signo menos pegado a un monto cambia su significado financiero: no se borra en silencio.
+  // Se rechaza ese monto con aviso (nunca se propone como gasto positivo). Un guion con espacios
+  // ("Taxi - 100") es separador de texto, no signo; tampoco cuenta el guion dentro de fechas o teléfonos.
+  const negatives = findNegativeAmountSpans(text);
+  let negativeWarning = false;
+  if (negatives.length > 0) {
+    negativeWarning = true;
+    const chars = norm.text.split('');
+    for (let i = 0; i < norm.map.length; i++) {
+      const o = norm.map[i] as number;
+      if (negatives.some((n) => o >= n.start && o < n.end)) chars[i] = ' ';
+    }
+    norm.text = chars.join('');
+  }
+
   const mentions: DateMention[] = extractDates(norm.text, ctx.today);
   const masked = maskSpans(norm.text, mentions);
   const tokens: Token[] = tokenize(masked);
   const allAmounts: AmountMatch[] = extractAmounts(masked, tokens);
 
-  const globalWarnings: ParseWarning[] = [];
+  const globalWarnings: ParseWarning[] = negativeWarning ? [warn('amount_negative')] : [];
   const dropped: Span[] = [];
   const amounts: Array<AmountMatch & { amountMinor: number }> = [];
   for (const a of allAmounts) {

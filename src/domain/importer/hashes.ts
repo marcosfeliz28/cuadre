@@ -52,8 +52,8 @@ export function canonicalContent(candidates: readonly CandidateRow[]): string {
 }
 
 /**
- * contentHash del archivo: hash de las filas normalizadas. Es igual aunque se renombre el archivo,
- * cambien las filas de título o se convierta de .xlsx a .csv con los mismos datos.
+ * Huella semántica de las filas normalizadas (NO es el contentHash del archivo: ese es el SHA-256 de los
+ * bytes originales que pasa la app como `fileContentHash`). Depende del mapeo y de dateOrder.
  */
 export function computeContentHash(candidates: readonly CandidateRow[], hash: HashFn): string {
   return hash(canonicalContent(candidates));

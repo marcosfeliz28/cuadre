@@ -11,7 +11,7 @@ parseNaturalInput(text: string, ctx: ParserContext): ParseResult
 ```
 
 - `ParserContext = { today: 'YYYY-MM-DD'; activeFlow: Flow; categories: Pick<Category,'id'|'name'|'flow'|'kind'|'keywords'>[] }`. Si `today` no es una fecha válida, lanza `Error`. Pasar solo categorías no archivadas.
-- `ParseResult = { items: ParsedItem[]; warnings: ParseWarning[] }`. `warnings` son avisos globales (`empty_input`, `no_amount`, `amount_invalid`, `amount_zero`).
+- `ParseResult = { items: ParsedItem[]; warnings: ParseWarning[] }`. `warnings` son avisos globales (`empty_input`, `no_amount`, `amount_invalid`, `amount_negative`, `amount_zero`). Un signo menos pegado a un monto (`-100`, `−100`, `-$100`, `$-100`) se rechaza con `amount_negative` y no genera propuesta; un guion con espacios ("Taxi - 100"), de fechas o de teléfonos no es signo. Los reembolsos se expresan con palabras.
 - `ParsedItem`: `flow`, `flowReason` (`'verbo' | 'pestaña activa'`), `amountMinor` (entero > 0, centavos), `currency` (`'DOP' | 'USD'`), `date`, `isRefund`, `description`, `segment`, `categoryCandidates` (`{categoryId,name,score,matchedKeyword}` por puntaje descendente), `unmatchedConcept` (`string | null`), `warnings`.
 - Códigos de aviso por movimiento: `amount_doubtful`, `separator_ambiguous`, `multiple_amounts`, `currency_ambiguous`, `future_date`, `date_invalid`, `category_ambiguous`. Los mensajes son genéricos en español y no incluyen montos ni descripciones.
 
@@ -19,7 +19,7 @@ Archivos: `normalize` (tildes, singular, tokens), `numbers` (números en palabra
 
 ## Decisiones
 
-- **Dinero**: solo enteros. Dígitos con `parseAmountToMinor`; multiplicadores ("2 mil", "1.5 millones") con `convertToBaseMinor(mantisa, factor * RATE_SCALE)`, que es exacto y reutiliza el redondeo de `money.ts`. Palabras: entero × 100. Rango máximo el de `money.ts`.
+- **Dinero**: solo enteros. Dígitos con `parseAmountToMinor`; multiplicadores ("2 mil", "1.5 millones"): la mantisa se convierte con `parseAmountToMinor` y se multiplica con BigInt exacto (`scaleMinor`), con tope `MAX_SAFE_MINOR`; NO se usa `convertToBaseMinor` porque su segundo argumento es una tasa de cambio con tope. Palabras: entero × 100. Rango máximo el de `money.ts`.
 - **Moneda**: `RD$`, `pesos`, `dop` → DOP; `US$`, `dólares`, `usd` → USD. `$` solo → DOP con aviso `currency_ambiguous`. Sin indicación → DOP. Una moneda suelta en el segmento aplica al monto si este no trae la suya.
 - **Separadores**: `1,200` y `1.200.000` son miles sin aviso; `1.200` (un punto + 3 dígitos) vale 1200 y avisa `separator_ambiguous`. `1 200` (dictado con espacio) se une y avisa `amount_doubtful`.
 - **Monto dudoso** (`amount_doubtful`): menos de RD$1, más de RD$1,000,000 / US$100,000, ceros a la izquierda, `1 200`, o moneda prefijo y sufijo en conflicto.

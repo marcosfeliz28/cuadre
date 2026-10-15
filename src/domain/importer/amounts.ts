@@ -77,24 +77,38 @@ export function parseAmountCell(cell: Cell): AmountParse {
   }
   let s = String(cell).trim();
   let currencyHint: 'DOP' | 'USD' | undefined;
-  if (/US\$|USD/i.test(s)) currencyHint = 'USD';
-  else if (/RD\$|DOP/i.test(s)) currencyHint = 'DOP';
-  s = s.replace(/RD\$|US\$|USD|DOP|RD|\$|\s/gi, '');
   let negative = false;
+  let signed = false;
   const paren = /^\((.*)\)$/.exec(s);
   if (paren) {
     negative = true;
-    s = paren[1] as string;
+    s = (paren[1] as string).trim();
   }
-  if (/^[-−–]/.test(s)) {
-    negative = true;
-    s = s.slice(1);
-  } else if (s.startsWith('+')) {
-    s = s.slice(1);
+  // La moneda y el signo solo se consumen en los extremos (prefijo o sufijo), nunca dentro de las cifras:
+  // "1USD200" o "1 2" son entradas inválidas, no 1200 ni 12.
+  const CURRENCY_PREFIX = /^(RD\$|US\$|USD|DOP|RD|\$)\s*/i;
+  const CURRENCY_SUFFIX = /\s*(RD\$|US\$|USD|DOP|RD|\$)$/i;
+  const note = (token: string): void => {
+    if (/^(US\$|USD)$/i.test(token)) currencyHint = 'USD';
+    else if (/^(RD\$|DOP|RD)$/i.test(token) && currencyHint === undefined) currencyHint = 'DOP';
+  };
+  for (let pass = 0; pass < 3; pass++) {
+    const lead = CURRENCY_PREFIX.exec(s);
+    if (lead) { note(lead[1] as string); s = s.slice(lead[0].length); continue; }
+    if (/^[-−–]/.test(s)) { if (signed) return { ok: false, blank: false }; signed = true; negative = true; s = s.slice(1).trimStart(); continue; }
+    if (s.startsWith('+')) { s = s.slice(1).trimStart(); continue; }
+    break;
   }
-  if (s.endsWith('-')) {
-    negative = true;
-    s = s.slice(0, -1);
+  for (let pass = 0; pass < 3; pass++) {
+    const tail = CURRENCY_SUFFIX.exec(s);
+    if (tail) { note(tail[1] as string); s = s.slice(0, s.length - tail[0].length); continue; }
+    if (s.endsWith('-')) { if (signed) return { ok: false, blank: false }; signed = true; negative = true; s = s.slice(0, -1).trimEnd(); continue; }
+    break;
+  }
+  // Los espacios solo valen como separador de miles en grupos exactos de tres cifras.
+  if (/\s/.test(s)) {
+    if (!/^\d{1,3}(?: \d{3})+(?:[.,]\d{1,2})?$/.test(s)) return { ok: false, blank: false };
+    s = s.replace(/ /g, '');
   }
   if (GROUPED.test(s) || PLAIN.test(s)) {
     try {
