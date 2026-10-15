@@ -1,0 +1,7616 @@
+{
+  "repository": "marcosfeliz28/cuadre",
+  "commit_sha": "bc27590bd53279b2ebfaeeb86870e6c98c2aca07",
+  "source_path": "src/domain/parser/index.ts",
+  "source_blob_sha": "3f32b1fd9f1d5a0ef03a1e103e99fcdd58e3085c",
+  "currency_token_source": "(?:rd\\\\$|us\\\\$|usd|dop|rd|\\\\$)",
+  "pattern_template_source": "(?:(?<=^|[\\\\s(:;,])(?:${CURRENCY_TOKEN}\\\\s*)?|(?<=${CURRENCY_TOKEN}\\\\s*))(?:-|\\\\u2212\\\\s*)(?:${CURRENCY_TOKEN}\\\\s*)?\\\\d[\\\\d.,]*",
+  "expanded_pattern": "(?:(?<=^|[\\s(:;,])(?:(?:rd\\$|us\\$|usd|dop|rd|\\$)\\s*)?|(?<=(?:rd\\$|us\\$|usd|dop|rd|\\$)\\s*))(?:-|\\u2212\\s*)(?:(?:rd\\$|us\\$|usd|dop|rd|\\$)\\s*)?\\d[\\d.,]*",
+  "flags": "giu",
+  "method": "Exact constant and RegExp template decoded from GitHub source and evaluated with JavaScript RegExp in the functions tool isolate. This executes the regex only, not parseNaturalInput, Jest, Node, Hermes or a native app.",
+  "cases": 587,
+  "passed": 587,
+  "results": [
+    {
+      "input": "Gasté -100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-100",
+          "start": 6,
+          "end": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$   100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-US$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD   100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -USD  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-USD  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-RD$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-DOP  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$ 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$ 100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$  100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$   100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$   100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$\t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$\t\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$ \t 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$ 100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$ 100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -$  100 en taxi",
+      "expectMatch": true,
+      "group": "attached-minus-currency",
+      "matches": [
+        {
+          "text": "-$  100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−100",
+          "start": 6,
+          "end": 10
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− 100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− 100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− 100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  \t 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −     100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−     100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  \t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  \t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  \t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  \t\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   \t 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −     100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−     100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −      100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−      100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   \t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   \t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   \t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   \t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −     100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−     100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t 100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t  100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t   100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t \t 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t 100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t  100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t   100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t\t\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t \t 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t   100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t    100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t \t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t \t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t \t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t \t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t  \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t  \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t   100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− 100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  \t 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −     100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−     100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  \t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  \t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  \t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  \t\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   \t 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −    100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−    100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−US$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$ \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$ \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   US$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUS$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUS$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$ \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUS$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUS$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$ \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t US$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− US$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$ \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  US$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−USD  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   USD  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tUSD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tUSD  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tUSD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tUSD  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t USD  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− USD  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  USD  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  USD  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−RD$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$ \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$ \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   RD$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tRD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tRD$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$ \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tRD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tRD$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$ \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$ 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t RD$  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− RD$  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$ \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$ 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  RD$  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−DOP  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   DOP  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\tDOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\tDOP  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\tDOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\tDOP  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP   100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP\t\t100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP \t 100",
+          "start": 6,
+          "end": 19
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t DOP  100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− DOP  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP   100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP\t\t100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP \t 100",
+          "start": 6,
+          "end": 18
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  DOP  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  DOP  100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$ 100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$  100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$   100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$\t100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$\t\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$ \t 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$ 100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−$  100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $ 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $   100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $\t\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $ \t 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $ 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −   $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−   $  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$ 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$   100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$\t\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$ \t 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$ 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t$  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −\t\t$  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−\t\t$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $   100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $\t\t100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $ \t 100",
+          "start": 6,
+          "end": 17
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $ 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − \t $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− \t $  100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $ 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $   100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $\t100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $\t\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $ \t 100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $ 100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté − $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "− $  100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $   100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $   100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $\t100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $ \t 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $ \t 100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $ 100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $ 100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  $  100 en taxi",
+      "expectMatch": true,
+      "group": "unicode-minus",
+      "matches": [
+        {
+          "text": "−  $  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$-100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$ -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$ -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$   -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$   -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$\t-100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$\t\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$\t\t-100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$ \t -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$ \t -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$ -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$ -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté US$  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "US$  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD-100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD   -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD   -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD\t-100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD\t\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD\t\t-100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD \t -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD \t -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté USD  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "USD  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$-100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$ -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$ -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$   -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$   -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$\t-100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$\t\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$\t\t-100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$ \t -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$ \t -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$ -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$ -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté RD$  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "RD$  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP-100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP   -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP   -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP\t-100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP\t\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP\t\t-100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP \t -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP \t -100",
+          "start": 6,
+          "end": 16
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté DOP  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "DOP  -100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$-100",
+          "start": 6,
+          "end": 11
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $ -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$ -100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$  -100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $   -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$   -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$\t-100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $\t\t-100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$\t\t-100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $ \t -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$ \t -100",
+          "start": 6,
+          "end": 14
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $ -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$ -100",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté $  -100 en taxi",
+      "expectMatch": true,
+      "group": "currency-before-minus",
+      "matches": [
+        {
+          "text": "$  -100",
+          "start": 6,
+          "end": 13
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$  100 en taxi",
+      "expectMatch": true,
+      "group": "prior-four-cases",
+      "matches": [
+        {
+          "text": "-US$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$\t\t100 en taxi",
+      "expectMatch": true,
+      "group": "prior-four-cases",
+      "matches": [
+        {
+          "text": "-US$\t\t100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté -RD$  100 en taxi",
+      "expectMatch": true,
+      "group": "prior-four-cases",
+      "matches": [
+        {
+          "text": "-RD$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Gasté −  US$100 en taxi",
+      "expectMatch": true,
+      "group": "prior-four-cases",
+      "matches": [
+        {
+          "text": "−  US$100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    },
+    {
+      "input": "Taxi - US$  100",
+      "expectMatch": false,
+      "group": "separator-date-phone",
+      "matches": [],
+      "pass": true
+    },
+    {
+      "input": "Taxi -  USD100",
+      "expectMatch": false,
+      "group": "separator-date-phone",
+      "matches": [],
+      "pass": true
+    },
+    {
+      "input": "Taxi \t- \t100",
+      "expectMatch": false,
+      "group": "separator-date-phone",
+      "matches": [],
+      "pass": true
+    },
+    {
+      "input": "Taxi 2026-10-15 US$  100",
+      "expectMatch": false,
+      "group": "separator-date-phone",
+      "matches": [],
+      "pass": true
+    },
+    {
+      "input": "Llamé al 809-555-1234 US$  100",
+      "expectMatch": false,
+      "group": "separator-date-phone",
+      "matches": [],
+      "pass": true
+    },
+    {
+      "input": "Gasté -US$  100 en taxi y me devolvieron 50 de comida",
+      "expectMatch": true,
+      "group": "mixed-amounts",
+      "matches": [
+        {
+          "text": "-US$  100",
+          "start": 6,
+          "end": 15
+        }
+      ],
+      "pass": true
+    }
+  ]
+}
