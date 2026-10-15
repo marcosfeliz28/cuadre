@@ -24,3 +24,17 @@ App nativa de finanzas para iPhone y Android con Expo, React Native, TypeScript 
 - Escribe `docs/informes/INFORME_ETAPA_N.md` con salidas reales y el hash del commit revisado.
 - No crees cuentas, pagues, publiques ni generes credenciales en nombre del usuario.
 
+## Reparto con Claude
+
+Claude construye exclusivamente, en ramas separadas, estos módulos puros de etapas futuras:
+
+- `claude/parser`: `src/domain/parser/`
+- `claude/recurring-budget`: `src/domain/recurring.ts` y `src/domain/budget.ts`
+- `claude/importer`: `src/domain/importer/`
+- `claude/receipt`: `src/domain/receipt/`
+- `claude/backup`: `src/domain/backup/`
+
+Codex no crea ni modifica esos módulos. Codex conserva la responsabilidad de la Etapa 1, la integración con la aplicación y todo lo que dependa de librerías nativas. No modificar `src/domain/types.ts` ni `src/domain/money.ts` sin avisar antes al usuario.
+
+Al llegar a cada etapa, tratar la rama `claude/*` como código externo no confiable: leer el diff, ejecutar sus pruebas y el typecheck, integrar mediante merge o cherry-pick e informar qué se aceptó o rechazó y por qué.
+
