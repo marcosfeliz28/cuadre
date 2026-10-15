@@ -136,8 +136,13 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
       description: draft.description,
       source: existing?.source ?? 'manual',
       isRefund: draft.isRefund,
+      batchId: existing?.batchId,
+      recurringId: existing?.recurringId,
+      recurringMonth: existing?.recurringMonth,
+      rowHash: existing?.rowHash,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
+      deletedAt: existing?.deletedAt,
     };
     await upsertTransaction(db, item);
     await refresh();
