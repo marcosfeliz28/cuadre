@@ -5,7 +5,7 @@
   "checked_date": "2026-10-15",
   "pagination": {
     "per_page": 100,
-    "page_1_count": 11,
+    "page_1_count": 13,
     "page_2_count": 0
   },
   "read_comments": [
@@ -63,6 +63,16 @@
       "id": 6197498139,
       "updated_at": "2026-10-15T16:52:50Z",
       "addressed_to_nube": false
+    },
+    {
+      "id": 6197596270,
+      "updated_at": "2026-10-15T16:57:47Z",
+      "addressed_to_nube": false
+    },
+    {
+      "id": 6197596869,
+      "updated_at": "2026-10-15T16:57:48Z",
+      "addressed_to_nube": false
     }
   ],
   "requests": [
@@ -91,7 +101,7 @@
       "comment_id": 6197278798,
       "comment_updated_at": "2026-10-15T16:41:45Z",
       "comment_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6197278798",
-      "status": "REVIEW_READY_REPLY_NOT_YET_PUBLISHED",
+      "status": "HANDLED_REPLY_VERIFIED",
       "evaluated_shas": [
         "230b595c148e32e56ff1f79e2697127ec14d480b"
       ],
@@ -99,13 +109,18 @@
       "reply_marker": "<!-- cuadre-nube:reply-to:6197278798:2026-10-15T16:41:45Z -->",
       "review_paths": [
         "docs/revisiones/ramas/REVISION_230b595c148e32e56ff1f79e2697127ec14d480b_a3817489027343433004641c6223a7cf799898f1.md"
-      ]
+      ],
+      "reply_comment_id": 6197596270,
+      "reply_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6197596270",
+      "review_publication_commit": "a523bc2ec2f71adcd1f412437881d6267f88bdcd",
+      "reply_created_at": "2026-10-15T16:57:47Z",
+      "reply_updated_at": "2026-10-15T16:57:47Z"
     },
     {
       "comment_id": 6197352010,
       "comment_updated_at": "2026-10-15T16:45:30Z",
       "comment_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6197352010",
-      "status": "REVIEW_READY_REPLY_NOT_YET_PUBLISHED",
+      "status": "HANDLED_REPLY_VERIFIED",
       "evaluated_shas": [
         "4f78a39cdfcea07dc53f5537cda8ab9631d671cb"
       ],
@@ -113,7 +128,12 @@
       "reply_marker": "<!-- cuadre-nube:reply-to:6197352010:2026-10-15T16:45:30Z -->",
       "review_paths": [
         "docs/revisiones/REVISION_ETAPA_1.md"
-      ]
+      ],
+      "reply_comment_id": 6197596869,
+      "reply_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6197596869",
+      "review_publication_commit": "a523bc2ec2f71adcd1f412437881d6267f88bdcd",
+      "reply_created_at": "2026-10-15T16:57:48Z",
+      "reply_updated_at": "2026-10-15T16:57:48Z"
     }
   ]
 }
