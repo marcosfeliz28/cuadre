@@ -1,0 +1,54 @@
+import { convertToBaseMinor, formatRateMicros, parseAmountToMinor, rateToMicros } from '../src/domain/money';
+import { assertAccountingDate } from '../src/domain/date';
+
+describe('parseAmountToMinor estricto', () => {
+  test.each([
+    ['0', 0], ['5', 500], ['200.5', 20_050], ['200,50', 20_050], ['1,200', 120_000], ['1.200', 120_000],
+    ['1,200.50', 120_050], ['1.200,50', 120_050], ['1,200,000', 120_000_000], ['1.200.000,5', 120_000_050],
+    ['RD$ 18,000', 1_800_000], ['US$50.25', 5_025], ['  $ 1 200 ', 120_000], ['0.01', 1], ['0,99', 99], ['1,20', 120],
+  ])('acepta %s', (text, expected) => expect(parseAmountToMinor(text)).toBe(expected));
+
+  test.each([
+    '12abc', 'abc12', '-5', '1e5', '12..5', '1,2,3', '1,200,50', '1.200.50', '1,200.5.0', '.50', ',50',
+    '12.', '1,2000', '+5', '5-', '(5)', '1.2e3', '１２', '', '   ', 'pesos', '$', 'RD$',
+  ])('rechaza %j', (text) => expect(() => parseAmountToMinor(text)).toThrow());
+
+  test('rechaza monto sobre el máximo', () => expect(() => parseAmountToMinor('90000000000000')).toThrow());
+});
+
+describe('rateToMicros', () => {
+  test.each([
+    ['58.5', 58_500_000], ['58,5', 58_500_000], ['58.5000', 58_500_000], ['60.50', 60_500_000],
+    ['59.123456', 59_123_456], ['1', 1_000_000], ['1000', 1_000_000_000], ['0.5', 500_000], ['0,000001', 1], ['1,000', 1_000_000],
+  ])('convierte %s', (text, expected) => expect(rateToMicros(text)).toBe(expected));
+
+  test.each(['0', '0.000000', '1.000,50', '58.1234567', '-58', '58abc', '', '5e1'])(
+    'rechaza %j', (text) => expect(() => rateToMicros(text)).toThrow());
+
+  test('ida y vuelta del formulario: tasa mostrada con 4 decimales vuelve igual (bug de la auditoría)', () => {
+    const micros = 58_500_000;
+    const shown = (micros / 1_000_000).toFixed(4);
+    expect(rateToMicros(shown)).toBe(micros);
+  });
+
+  test('USD 100.00 a 58.5 sigue siendo 5.850,00 DOP tras editar sin cambiar nada', () => {
+    const micros = rateToMicros((58_500_000 / 1_000_000).toFixed(4));
+    expect(convertToBaseMinor(10_000, micros)).toBe(585_000);
+  });
+
+  test('formatRateMicros y rateToMicros son inversos', () => {
+    for (const micros of [58_500_000, 59_123_456, 1_000_000, 1, 999_999_999]) {
+      expect(rateToMicros(formatRateMicros(micros))).toBe(micros);
+    }
+  });
+
+  test.todo('rechazar tasas sobre 1000 DOP por USD (hoy "5850" se acepta y multiplicaría por 100 un error de tecleo)');
+});
+
+describe('assertAccountingDate', () => {
+  test.each(['2026-10-15', '2024-02-29', '2000-02-29', '2026-12-31', '2026-01-01', '2026-04-30'])('acepta %s',
+    (d) => expect(() => assertAccountingDate(d)).not.toThrow());
+  test.each(['2026-13-45', '2026-02-31', '2025-02-29', '2100-02-29', '2026-04-31', '2026-00-10', '2026-10-00',
+    '2026-1-5', '26-10-15', '2026/10/15', '', 'hoy', '2026-10-15T00:00'])('rechaza %j',
+    (d) => expect(() => assertAccountingDate(d)).toThrow());
+});

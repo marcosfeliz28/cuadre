@@ -41,7 +41,11 @@ export function parseStrictAmount(
   const ok = altFix || US_GROUPED.test(normalized) || EU_GROUPED.test(normalized) || PLAIN.test(normalized);
   if (!ok) return null;
   try {
-    return { minor: parseAmountToMinor(normalized), altFix, bare: !/[.,]/.test(normalized) };
+    // Corrección OCR de "1,200,50" / "1.200.50": el último separador es el decimal y debe ser el contrario.
+    let text = normalized;
+    if (ALT_COMMA.test(text)) text = `${text.slice(0, -3)}.${text.slice(-2)}`;
+    else if (ALT_DOT.test(text)) text = `${text.slice(0, -3)},${text.slice(-2)}`;
+    return { minor: parseAmountToMinor(text), altFix, bare: !/[.,]/.test(normalized) };
   } catch {
     return null;
   }
