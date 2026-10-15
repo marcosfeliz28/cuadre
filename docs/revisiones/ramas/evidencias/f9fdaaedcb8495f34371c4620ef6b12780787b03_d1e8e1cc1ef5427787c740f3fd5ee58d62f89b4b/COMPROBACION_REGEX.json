@@ -1,0 +1,39 @@
+{
+  "repository": "marcosfeliz28/cuadre",
+  "commit_sha": "f9fdaaedcb8495f34371c4620ef6b12780787b03",
+  "source_path": "src/domain/parser/index.ts",
+  "source_blob_sha": "81fcbb50892ba2246687f202362e5c11eb5c831c",
+  "source_line": 87,
+  "pattern": "/(?<=^|[\\s(\\$:;,])(?:-(?:rd\\$|us\\$|\\$)?|\\u2212\\s?(?:rd\\$|us\\$|\\$)?)\\d[\\d.,]*|(?<=\\$)[-\\u2212]\\d[\\d.,]*/giu",
+  "method": "Exact regular expression extracted from GitHub source and replayed with JavaScript RegExp in the functions tool isolate. Not a run of parseNaturalInput, Jest, Node or the native application.",
+  "results": [
+    {
+      "input": "Gasté -100 en taxi",
+      "matches": [
+        "-100"
+      ]
+    },
+    {
+      "input": "Gasté -USD100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté -US$ 100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté - 100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté −100 en taxi",
+      "matches": [
+        "−100"
+      ]
+    },
+    {
+      "input": "Gasté –100 en taxi",
+      "matches": []
+    }
+  ]
+}
