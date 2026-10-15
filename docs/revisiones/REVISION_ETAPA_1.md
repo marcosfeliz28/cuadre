@@ -2,116 +2,74 @@
 
 Fecha: 15 de octubre de 2026. Revisor: ChatGPT Nube.
 
-## Identidad y alcance
+## Identidad y antecedentes
 
-- Repositorio privado: `marcosfeliz28/cuadre`.
-- **Commit evaluado:** `e51aeb9d542df6fa9536efcb815afb26216e711b`.
-- **Base del diff:** `10d803f85681164f9e93dba9cf331bad3d0a0b63`, que contiene la revisión anterior sobre `07e63a9` / código `1eff60f`.
-- Diff completo examinado como código no confiable: **un commit, 18 archivos, 356 inserciones y 86 eliminaciones**. Incluye aplicación, persistencia, permisos, perfil EAS, pruebas y documentación; no hay cambios de dependencias ni de `money.ts`/`types.ts`.
-- Informe leído en esa misma versión: `docs/informes/INFORME_ETAPA_1.md`, **blob `8de8e1f3a6de744f91684c2aabf0271ad5ad0408`**.
-- Reglas contrastadas: `AGENTS.md`, `GUIA.md`, `SISTEMA.md` y `DECISIONES_V3_2.md`. Se mantiene la separación entre constructor PC y revisor nube.
+- Repositorio privado: `marcosfeliz28/cuadre`; rama predeterminada resuelta en GitHub: `master`.
+- **Commit evaluado:** `f47abf794bdc43ba0afe04cba4a341ae1567c3a6`.
+- **Base del diff:** `e1ac5880f405f5efdc31d8ee58c8d3b739fb929b`.
+- **Informe:** `docs/informes/INFORME_ETAPA_1.md`, **blob `04477adf64216aec70792e3a7014d45caddc3185`**.
+- Diff completo leído como código no confiable: un commit, **15 archivos, 169 inserciones y 53 eliminaciones**. Se examinaron implementación, migraciones, pruebas, informe y cambio del lockfile.
+- Se consultaron AGENTS/GUIA/SISTEMA/DECISIONES_V3_2 desde el SHA evaluado y se confirmó que sus blobs coinciden con las instrucciones ya leídas. Se aplican las decisiones v3.2 y los roles separados.
 
-La [revisión anterior completa](https://github.com/marcosfeliz28/cuadre/blob/10d803f85681164f9e93dba9cf331bad3d0a0b63/docs/revisiones/REVISION_ETAPA_1.md) conserva las reproducciones originales. Este veredicto corresponde únicamente a `e51aeb9`; no se transfiere a commits posteriores.
+Antecedentes conservados en el historial: [revisión de `07e63a9` / `1eff60f`](https://github.com/marcosfeliz28/cuadre/blob/10d803f85681164f9e93dba9cf331bad3d0a0b63/docs/revisiones/REVISION_ETAPA_1.md) y [rechazo incremental de `e51aeb9`](https://github.com/marcosfeliz28/cuadre/blob/e1ac5880f405f5efdc31d8ee58c8d3b739fb929b/docs/revisiones/REVISION_ETAPA_1.md). Los rechazos se conservan para esas versiones; este documento no los revoca retroactivamente.
 
 ## 1. Veredicto
 
-**RECHAZAR el cierre de Etapa 1 en `e51aeb9`.**
+**APROBAR CON CAMBIOS la revisión técnica del código de Etapa 1 en `f47abf7`.**
 
-Pasaron independientemente **89 pruebas en ocho suites, TypeScript, Expo Doctor 21/21 y exportaciones Android/iOS**. Se verificaron las mejoras de permisos, migraciones y versión del esquema. El fallo original de conexión sin clave fue corregido en el código.
+Se verificaron las correcciones de R7 y R8 y la reparación del upsert recurrente normal de R12, incluso al actualizar desde el trigger v5 anterior. Pasaron independientemente **92 pruebas, TypeScript, Expo Doctor 21/21, exportaciones Android/iOS y el harness actualizado del revisor**. No se identificaron nuevos hallazgos críticos o altos en este incremento.
 
-Persisten dos bloqueos reproducidos: **R7, serialización incompleta entre sembrado y guardados**, y **R8, cambiar libro/mes ya no dispara el refresco y puede dejar la carga sin terminar**. Además, los nuevos triggers rechazan un upsert legítimo de un recurrente existente, **R12**. Esta última ruta pertenece a contratos preparados para etapas futuras; su impacto se distingue del de la interfaz manual actual.
+Permanece **un caso MEDIO de R12**: editar mediante upsert un recurrente activo que comparte regla/mes con un borrado legado conservado por la migración. Debe resolverse antes de integrar recurrentes o habilitar el tratamiento de esos datos. No impide continuar las comprobaciones del núcleo manual de Etapa 1.
 
-El informe afirma que R1–R11 están corregidos; esa afirmación no queda confirmada para R7/R8. El APK anterior sigue rechazado. Esta versión todavía no entrega un nuevo APK ni TestFlight y no tiene pruebas físicas acreditadas.
+**La Etapa 1 aún no queda cerrada ni se autoriza avanzar a la 2.** Falta un APK nuevo identificado, instalación/ejecución física Android, build firmado/TestFlight y pruebas iPhone, y la auditoría externa aplicable sobre la versión final. Esta aprobación técnica condicionada no acredita SQLCipher, SecureStore o biometría del binario instalado, ni aceptación por tiendas.
 
-## 2. Estado específico de R7–R11
+## 2. Estado de los hallazgos y evidencia
 
-| Hallazgo | Resultado de la revisión incremental |
+| Hallazgo | Resultado en esta versión |
 |---|---|
-| **R7: SQLCipher/conexión/serialización** | **Parcial.** Migraciones y upsert usan `withTransactionAsync` sobre el mismo `db` que recibió clave y claves foráneas. No queda `withExclusiveTransactionAsync` en `src/`. La cola serializa los mutadores de `repository.ts`, pero no el sembrado que se ejecuta por montaje. Se reprodujo interferencia entre ambas transacciones. SQLCipher en APK sigue pendiente. |
-| **R8: refresco de Personal/Negocio/mes** | **No resuelto; regresión.** El refresh estable usa la selección vigente al terminar una escritura, lo cual corrige la captura antigua. Pero cambiar selección no inicia otra lectura. Se reprodujeron datos del libro/mes anterior y `loading:true` sin trabajo que lo termine. |
-| **R9: historial y permisos separados** | **Corregido en código/configuración.** Selector sin `disabled`; acciones de crear/editar/borrar/archivar condicionadas por escritura en Home, categoría y Ajustes. La matriz real de permisos pasa para FREE/PRO y preview/production. La consulta completa mediante cambio de libro está bloqueada por R8; no se declara aprobada en dispositivo. |
-| **R10: migración con datos v3/v4** | **Corregido para la pérdida/bloqueo antes descritos.** v3 con fila borrada y activa duplicadas pasa por v4/v5 conservando todos sus campos. También se verificó una base con la v4 antigua real y actualización a v5. Inserciones duplicadas y restauraciones conflictivas siguen rechazadas. Hay una regresión adicional de upsert en R12. |
-| **R11: versión desde migraciones** | **Corregido en el API.** `readAppSettings` consulta `MAX(version)` de `schema_migrations`; una entrada obsoleta `settings.schemaVersion=999` no altera el resultado 5. `writeAppSettings` ya no escribe una versión paralela. El rótulo fijo de Ajustes todavía dice v4, observación menor separada del API. |
+| **R7: clave y conexión** | Corregido en código: migraciones y repositorios mantienen la conexión que recibió `PRAGMA key`, cifrado obligatorio y claves foráneas. No se usa `withExclusiveTransactionAsync` en `src/`. La ejecución del motor nativo en APK sigue pendiente. |
+| **R7: serialización** | Corregido para los escritores examinados: `writeQueue.ts` es común a migraciones, sembrado, repository y futureRepositories. El harness pausa un upsert dentro de su transacción, encola el sembrado y comprueba que ambos terminan sin errores. También pasa Settings+seed+upsert y la recuperación después de un rechazo. |
+| **R8: selección y refresco** | Corregido en el proveedor real: el efecto vuelve a depender de `activeLedgerId/activeMonth`; refresh sigue estable y obtiene selección vigente. Cada selección inicia lectura; las respuestas antiguas se descartan y la carga termina con la lectura actual. Se comprobó también escritura antigua seguida de cambio de selección. |
+| **R9: historial y escritura** | Se mantienen los cambios anteriores. Matriz probada con `__DEV__=false`: preview interno permite escribir ambos libros; producción FREE conserva lectura y bloquea escritura de Negocio; PRO la permite. El refresco corregido elimina el impedimento de R8. Flujo físico pendiente. |
+| **R10: migraciones sin perder filas** | Probadas v3→v6 con pareja legada activa+borrada y v4 antigua→v6: todas las columnas se conservan. Duplicado nuevo y restauración conflictiva siguen rechazados. |
+| **R11: schemaVersion** | Sigue viniendo de `schema_migrations`, ahora devuelve 6 pese a un `settings.schemaVersion=999` obsoleto. El rótulo visible también cambió a v6. |
+| **R12: upsert propio y reparación** | El id propio se excluye en los triggers. Upsert de una fila recurrente única pasa, otro id para su reserva falla. Se obtuvo la v5 original de `e51aeb9`, se reprodujo su rechazo y se comprobó la reparación mediante v6. Queda el caso legado descrito abajo. |
+| **R1–R6** | Se mantienen las correcciones anteriores: pasan regresiones de tasa histórica, rechazo de negativos/texto, calendario y pruebas mock de clave. No se afirma una nueva prueba física del bloqueo por haber pasado Jest. |
 
-R1–R6 no recibieron cambios de implementación en este diff; las pruebas monetarias/calendario siguen pasando. Las conclusiones previas sobre servicios nativos conservan sus límites, sin declarar nuevas pruebas físicas.
+### R12 — MEDIO — La pareja recurrente legada aún impide editar su fila activa mediante upsert
 
-## 3. Hallazgos abiertos
+**Referencia:** [migrations.ts:235](https://github.com/marcosfeliz28/cuadre/blob/f47abf794bdc43ba0afe04cba4a341ae1567c3a6/src/data/migrations.ts#L235).
 
-### R8 — ALTO — Cambiar libro o mes no dispara una nueva lectura
+La migración conserva correctamente una fila activa y otra borrada con igual regla/mes, estado admitido por v3. El trigger INSERT v6 excluye el id propio, pero encuentra la otra fila borrada de esa pareja. SQLite evalúa BEFORE INSERT antes del `ON CONFLICT(id) DO UPDATE`, por lo que cambiar solo la descripción de la fila activa mediante el upsert del repositorio sigue fallando.
 
-**Referencias:** [AppDataContext.tsx:65](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/context/AppDataContext.tsx#L65), [AppDataContext.tsx:98](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/context/AppDataContext.tsx#L98), [AppDataContext.tsx:117](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/context/AppDataContext.tsx#L117).
-
-`refresh` ahora tiene dependencias `[]`. El efecto que lo ejecuta sigue dependiendo solo de `[initialized, refresh]`. Los setters actualizan guard y estado, pero no llaman al refresh. Por tanto, seleccionar Negocio o avanzar de mes actualiza los títulos sin cargar sus datos. El guard descarta respuestas obsoletas, pero nadie inicia su reemplazo.
-
-**Reproducción con el proveedor React original**, repositorios controlados y sin cambios de producto:
-
-```text
-after_select_business: {"activeLedger":"business","activeMonth":"2026-10","rows":["personal/2026-10"],"reads":["personal/2026-10"],"loading":false}
-after_select_november: {"activeLedger":"business","activeMonth":"2026-11","rows":["personal/2026-10"],"reads":["personal/2026-10"],"loading":false}
-```
-
-No hubo una segunda consulta. Tras iniciar manualmente una lectura y cambiar el mes antes de resolverla:
+**Reproducción independiente:** crear v3 con las dos filas, migrar a v6 sin cambiar ninguna columna y ejecutar `upsertTransaction` sobre el id activo con regla/mes intactos:
 
 ```text
-selection_changed_during_pending_read: {"activeLedger":"personal","activeMonth":"2026-12","rows":["personal/2026-11"],"reads":["personal/2026-10","business/2026-11","personal/2026-11","personal/2026-11"],"loading":true}
+legacy_active_same_id_upsert: mes recurrente ya reservado
 ```
 
-El `finally` de la lectura descartada no termina la carga y no existe lectura nueva. La pantalla puede quedarse esperando. Los agregadores conservan el filtro por libro; no se afirma que los balances se sumen entre libros.
+El upsert de una fila única ya funciona; no se presenta ese caso original como si siguiera fallando. Tampoco hay pérdida de filas en esta prueba. El problema es la edición de un estado legado, con recurrentes todavía fuera de la interfaz implementada.
 
-**Qué sí mejoró:** al completar un guardado antiguo y llamar explícitamente al refresh, este usa la selección vigente y no vuelve al libro capturado anteriormente. Se comprobó con promesa controlada.
+**Cambio requerido antes de integrar recurrentes/restauración de ese estado:** permitir editar idempotentemente la entidad existente sin cambiar su reserva, manteniendo el rechazo de ids nuevos, cambios de reserva y restauraciones conflictivas. Cubrir expresamente la pareja legada activa+borrada; no eliminarla para satisfacer el trigger. Si se cambia un trigger aplicado, hacer llegar la reparación mediante migración a bases ya actualizadas.
 
-**Corrección requerida:** disparar una lectura por cada cambio de libro/mes, conservar el rechazo de respuestas obsoletas y asegurar que la carga siempre tenga una operación vigente que la termine. Probar el `AppDataProvider` completo: cambio sin escritura, cambio con lectura pendiente y cambio durante guardar/borrar/deshacer. Las pruebas actuales de `RefreshSelectionGuard` no verifican que el proveedor llame a leer.
+### Límites que siguen vigentes
 
-### R7 — ALTO, corrección parcial — El sembrado queda fuera de la cola de escrituras
+- `AppDataContext.saveTransaction` aún reconstruye entidades sin los enlaces de importación/recurrentes. Conservar esos enlaces antes de integrar esos flujos, tal como se señaló en revisiones anteriores. No se afirma pérdida de enlaces en la interfaz manual actual.
+- Los avisos de dependencias previamente reportados requieren tratamiento compatible antes de tienda. El único cambio de lockfile del incremento es añadir `license:UNLICENSED` al paquete raíz, sin cambiar resoluciones; no se repitió `npm audit`.
+- No se aplican a los módulos Claude resultados de las 92 pruebas de master. Esas ramas tienen sus propios SHAs, contratos y expedientes, y siguen sin aprobación.
 
-**Referencias:** [repository.ts:21](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/data/repository.ts#L21), [seed.ts:31](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/data/seed.ts#L31), [AppDataContext.tsx:100](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/context/AppDataContext.tsx#L100).
+## 3. Comprobaciones ejecutadas por ChatGPT Nube
 
-El defecto **crítico anterior de la conexión secundaria sin clave está corregido**. Se revisó también `expo-sqlite@57.0.4`: `withTransactionAsync` ejecuta BEGIN/callback/COMMIT sobre `this`, sin crear otra conexión. La nueva prueba de apertura recorre las cinco migraciones sobre el mismo objeto.
+Entorno: Linux, Node `v24.19.0`, npm `11.9.0`; checkout separado fijado en el SHA evaluado. `npm ci --ignore-scripts --no-audit --no-fund` instaló 859 paquetes y no modificó archivos de producto. Se conservó el proxy de la sesión.
 
-La cola de `repository.ts` cubre upsert, crear/archivar categoría y borrar/restaurar movimiento. Se comprobaron escrituras mixtas concurrentes con resultado correcto. Sin embargo, `seedInitialData` usa su propia `withTransactionAsync` fuera de esa cola. Se llama por montaje del proveedor; el bloqueo desmonta sus hijos y, al desbloquear, vuelve a montarlos. Una escritura pendiente del montaje anterior no se cancela al desmontar.
-
-**Reproducción con funciones originales y SQLite real:** pausar un upsert después de BEGIN, ejecutar `seedInitialData` sobre el mismo `db` y reanudar el upsert. El adaptador implementa el mismo BEGIN/COMMIT/ROLLBACK de Expo, no una transacción exclusiva diferente:
-
-```text
-seed_reentry_during_save: {"seedError":"cannot start a transaction within a transaction","saveError":"cannot rollback - no transaction is active","rowPersistedDespiteSaveError":1}
-```
-
-El BEGIN del sembrado falla; su manejador hace ROLLBACK de la transacción ajena. El upsert reanudado puede insertar en autocommit y devolver error al confirmar. Se reprodujo una fila guardada pese al error comunicado al llamador. Es un intercalado controlado, no un incidente observado en un teléfono. El arranque inicial antes de mostrar la UI no exige por sí solo concurrencia; el caso relevante es un nuevo montaje mientras sigue pendiente una escritura anterior.
-
-**Corrección requerida:** coordinar todas las escrituras de Etapa 1 mediante el mismo mecanismo, incluido sembrado/reinicialización, o hacer que esa inicialización compartida termine una sola vez antes de publicar la base utilizable. No volver al helper que abre conexiones sin clave. Probar reentrada del sembrado, remontaje con guardado pendiente, rollback y recuperación de la cola después de rechazos.
-
-`futureRepositories.ts` tampoco usa esta cola. Sus escritores todavía no están integrados en las pantallas de Etapa 1; deberán incorporarse al control común antes de integrar los módulos futuros. No se usa esa ausencia futura como prueba de un fallo de usuario actual.
-
-### R12 — MEDIO — El nuevo trigger rechaza editar mediante upsert el mismo recurrente
-
-**Referencias:** [migrations.ts:161](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/data/migrations.ts#L161), [migrations.ts:198](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/data/migrations.ts#L198), [repository.ts:150](https://github.com/marcosfeliz28/cuadre/blob/e51aeb9d542df6fa9536efcb815afb26216e711b/src/data/repository.ts#L150).
-
-El trigger BEFORE INSERT busca cualquier fila con igual regla/mes, sin excluir `existing.id = NEW.id`. SQLite ejecuta ese trigger antes de resolver el `ON CONFLICT(id) DO UPDATE`. Un upsert de la misma entidad recurrente, conservando id, regla y mes, se rechaza aunque solo cambie su descripción.
-
-**Reproducción:** base con la v4 anterior, insertar una entidad recurrente, aplicar v5 y llamar al `upsertTransaction` original sobre el mismo id:
-
-```text
-recurring_same_id_upsert: mes recurrente ya reservado
-```
-
-El trigger UPDATE sí excluye el id propio; el de INSERT no. La migración conserva las filas, pero este recorrido de edición queda roto.
-
-**Alcance:** las pantallas actuales crean movimientos manuales; recurrentes aún no está integrado. La reproducción prueba el contrato del repositorio con una entidad recurrente y no acredita un fallo observado por usuarios de la UI actual. Sigue pendiente además preservar enlaces de importación/recurrentes en `AppDataContext.saveTransaction`, observación de la revisión anterior.
-
-**Corrección requerida:** permitir el upsert idempotente de la propia fila sin permitir que una segunda fila ocupe la misma reserva. Mantener rechazo de duplicados, incluidos borrados, y restauraciones conflictivas. Añadir prueba de edición/upsert después de actualizar desde v3 y desde la v4 anterior. Si se corrigen triggers ya publicados, contemplar también las bases donde v4/v5 consten como aplicadas.
-
-## 4. Evidencia independiente ejecutada
-
-Entorno: Linux, Node `v24.19.0`, npm `11.9.0`. Checkout separado, HEAD fijado en `e51aeb9`. Instalación `npm ci --ignore-scripts --no-audit --no-fund`: 859 paquetes; sin cambiar lockfile. Se respetó el proxy del entorno.
-
-| Control | Resultado real |
+| Comando | Resultado real |
 |---|---|
-| `git diff --check 10d803f85681164f9e93dba9cf331bad3d0a0b63 e51aeb9d542df6fa9536efcb815afb26216e711b` | Exit 0 |
-| `npm test -- --runInBand` | Exit 0; ocho suites, 89 pruebas |
+| `git diff --check e1ac5880f405f5efdc31d8ee58c8d3b739fb929b f47abf794bdc43ba0afe04cba4a341ae1567c3a6` | Exit 0 |
+| `npm test -- --runInBand` | Exit 0; ocho suites y 92 pruebas |
 | `npm run typecheck` | Exit 0 |
 | `NODE_USE_ENV_PROXY=1 npx expo-doctor` | Exit 0; 21/21 |
-| `NODE_USE_ENV_PROXY=1 CI=1 npx expo export --platform all --output-dir /workspace/cuadre-audit-e51aeb9/export` | Exit 0; Android e iOS |
-| Reproducción del revisor | Exit 0: confirma los fallos descritos y las correcciones comprobadas; separada de las 89 pruebas del proyecto |
+| `NODE_USE_ENV_PROXY=1 CI=1 npx expo export --platform all --output-dir /workspace/cuadre-audit-f47abf7/export` | Exit 0; Android e iOS |
+| `node docs/revisiones/evidencias/etapa-1-f47abf7/verify-incremental.cjs` | Exit 0; correcciones verificadas y caso legado reproducido |
 
 Salida de Jest:
 
@@ -126,9 +84,9 @@ PASS tests/futureRepositories.test.ts
 PASS tests/refreshSelection.test.ts
 
 Test Suites: 8 passed, 8 total
-Tests:       89 passed, 89 total
+Tests:       92 passed, 92 total
 Snapshots:   0 total
-Time:        3.634 s
+Time:        3.527 s
 Ran all test suites.
 ```
 
@@ -142,74 +100,64 @@ Running 21 checks on your project...
 21/21 checks passed. No issues detected!
 ```
 
-Líneas de la exportación:
+Extracto del empaquetado:
 
 ```text
-iOS Bundled 9288ms node_modules/expo-router/entry.js (1582 modules)
-Android Bundled 16038ms node_modules/expo-router/entry.js (1629 modules)
-_expo/static/js/ios/entry-a84f1051c1973ebbf93775fd728cc667.hbc (3.4MB)
-_expo/static/js/android/entry-2ebaa4980bfdaf0b33e2e352184347d1.hbc (3.7MB)
-Exported: /workspace/cuadre-audit-e51aeb9/export
+Android Bundled 9851ms node_modules/expo-router/entry.js (1611 modules)
+iOS Bundled 16585ms node_modules/expo-router/entry.js (1583 modules)
+_expo/static/js/android/entry-c6f1ee51fd8ac734f95282f07f587d98.hbc (3.7MB)
+_expo/static/js/ios/entry-f0b48c9c03c4afc0f5bbf0dcfea059f1.hbc (3.4MB)
+Exported: /workspace/cuadre-audit-f47abf7/export
 ```
 
-La exportación usa la configuración de su comando; no equivale a compilar un APK con el entorno del perfil EAS. La matriz siguiente sí se ejecutó por separado con los valores explícitos de `eas.json`, `__DEV__=false` y las funciones originales:
+### Harness independiente actualizado
+
+[verify-incremental.cjs](evidencias/etapa-1-f47abf7/verify-incremental.cjs) usa componentes/repositorios originales con IO controlado, bases SQLite en memoria y esquemas históricos obtenidos de git. No modifica producto ni usa datos personales. Mantiene caché de módulos para que los escritores compartan **la misma instancia de writeQueue** y usa instancias separadas al simular entornos de compilación distintos. Las simulaciones no sustituyen el puente nativo de Expo.
+
+Líneas relevantes de su salida real:
 
 ```text
-permissions: {"profile":"preview","read":true,"writePersonal":true,"writeBusiness":true,"writeBusinessPro":true}
-permissions: {"profile":"production","read":true,"writePersonal":true,"writeBusiness":false,"writeBusinessPro":true}
+after_select_business: {"activeLedger":"business","activeMonth":"2026-10","rows":["business/2026-10"],"reads":["personal/2026-10","business/2026-10"],"loading":false}
+after_select_november: {"activeLedger":"business","activeMonth":"2026-11","rows":["business/2026-11"],"reads":["personal/2026-10","business/2026-10","business/2026-11"],"loading":false}
+seed_reentry_during_save: {"seedError":null,"saveError":null,"persisted":1}
+queue_after_rejected_write: next save fulfilled
+v3_to_v6: both legacy rows and every field preserved; new duplicate and conflicting restore rejected
+old_v4_to_v6: row and every field preserved
+recurring_same_id_upsert: fulfilled; different id rejected
+settings_schema_version: {"applied":6,"obsoleteSetting":999,"result":6}
+settings_seed_upsert_concurrent: all fulfilled
+old_v5_trigger_to_v6: formerly rejected own upsert now fulfilled
+F47_CORRECTIONS_VERIFIED_WITH_LEGACY_EDGE_CASE
 ```
 
-El perfil preview es interno y establece `EXPO_PUBLIC_INTERNAL_PREVIEW=true`; producción fija false. Se comprobó por inspección que el selector permite abrir ambos libros y las acciones de escritura usan `canWriteLedger`. El flujo completo de lectura sigue afectado por R8.
+También verifica `loading:false` y filas del mes actual al resolver lecturas pendientes y al terminar un guardado iniciado con otra selección. La última marca significa que las assertions reprodujeron tanto las correcciones como el caso legado todavía pendiente; no significa aceptación física del producto. React emitió el aviso de deprecación de react-test-renderer sin errores de assertions en esta ejecución final.
 
-Actualizaciones verificadas con SQL y datos, además de las pruebas del proyecto:
+## 4. Instrucciones para Codex PC
 
-```text
-repository_mixed_writers: serialized, 3 rows, category archived
-v3_to_v5: both legacy rows and every field preserved; new duplicate and conflicting restore rejected
-old_v4_to_v5: row and every field preserved
-settings_schema_version: {"applied":5,"obsoleteSetting":999,"result":5}
-INCREMENTAL_REPRODUCTIONS_CONFIRMED
-```
+1. Conservar esta aprobación técnica condicionada vinculada exclusivamente a `f47abf7`. Mantener la Etapa 1 activa y no fusionar ramas Claude de etapas futuras.
+2. Preparar un nuevo candidato desde el código técnicamente revisado para las pruebas del núcleo manual. Identificar SHA completo, build EAS, estado real, enlace, hash y procedencia del binario. No reutilizar los APK rechazados.
+3. Resolver el caso legado de R12 y la preservación de enlaces antes de habilitar recurrentes/importaciones/restauración que los utilicen; publicar las regresiones y someter el nuevo código a revisión incremental.
+4. Actualizar el informe con evidencia del nuevo binario y pruebas realizadas, separando explícitamente lo pendiente. No convertir las exportaciones de Metro en un supuesto APK o TestFlight probado.
+5. Completar las pruebas físicas y la auditoría externa aplicable de la versión final antes del cierre y del avance de etapa. Las revisiones Claude de módulos puros son expedientes independientes.
 
-La v4 antigua se obtuvo directamente de `10d803f:src/data/migrations.ts`, no reconstruyendo una versión equivalente. Se compararon todas las columnas antes/después y se insertaron registros de migración dentro de transacciones. La reproducción usa SQLite de Node, **no SQLCipher nativo de Android/iOS**. Para el refresco se montó el proveedor real con React y repositorios controlados. El aviso de deprecación de `react-test-renderer` no causó errores de assertions.
+Esta publicación solo modifica documentación del revisor y su harness de evidencia. No cambia producto, LICENSE ni metadatos de licencia, no fusiona ramas y no envía mensajes a terceros.
 
-### Cómo repetir la evidencia del revisor
+## 5. Decisiones pendientes de Marcos
 
-[reproduce-incremental.cjs](evidencias/etapa-1-e51aeb9/reproduce-incremental.cjs) es documentación ejecutable fuera del producto y de sus suites. No accede a claves ni datos personales; crea bases en memoria y controla promesas. Ejecutarlo desde un checkout del commit evaluado, con dependencias instaladas, o pasar su ruta como primer argumento:
+No se necesita una decisión de Marcos para aportar los registros o corregir los casos conocidos. Publicador/identificador de tiendas, acceso Apple y las pruebas físicas siguen requiriendo su intervención cuando corresponda. Esta revisión no inicia autenticaciones ni crea credenciales.
 
-```bash
-node docs/revisiones/evidencias/etapa-1-e51aeb9/reproduce-incremental.cjs
-```
+## 6. Puertas físicas y de auditoría pendientes
 
-Sus assertions verifican tanto correcciones como defectos de **esta versión**. Que termine con exit 0 significa que reprodujo los resultados documentados, no que la aplicación esté aprobada. Las reproducciones previas siguen conservadas bajo `evidencias/etapa-1-1eff60f/` y no deben interpretarse como resultados nuevos de `e51aeb9`.
+**No realizadas por ChatGPT Nube y no aprobadas por pasar las pruebas de código:**
 
-## 5. Instrucciones para Codex PC
+- Nuevo APK verificable y ejecución física en Android, instalación limpia, actualización con datos anteriores, esquema v6, guardar/cerrar/reabrir y persistencia en modo avión.
+- SQLCipher real en el binario: clave correcta, incorrecta/ausente, fallo del motor sin cifrado, archivo ilegible con SQLite estándar y SecureStore en el dispositivo. Usar datos sintéticos en pruebas destructivas de error.
+- US$10 a tasa 60, editar descripción/categoría y conservar US$10/tasa/RD$600; reembolsos, borrar/deshacer, negativos, texto inválido, fechas imposibles y límites de tasa.
+- Cambios rápidos de libro/mes y bloqueo/remontaje mientras hay operaciones pendientes. Los datos deben corresponder a la selección y no quedar carga indefinida ni guardados comunicados como fallidos.
+- Historial de Negocio con FREE y permisos de escritura separados; ambos libros disponibles para pruebas en preview interno y bypass cerrado en producción.
+- PIN sin biometría inscrita, Face ID/huella, cancelación, segundo plano y contenido del selector de aplicaciones; respaldo/restauración iOS con clave THIS_DEVICE_ONLY.
+- Letra grande, modo oscuro, navegación y mensajes de error en Android e iPhone.
+- Build firmado y TestFlight en iPhone. El informe todavía no entrega este artefacto.
+- Auditoría externa de Claude aplicable al cierre de Etapa 1. Los documentos de auditoría publicados se refieren a versiones anteriores; no acreditan una auditoría completa de `f47abf7`.
 
-1. Sincronizar `origin/master` conservando el trabajo local y mantenerse en Etapa 1.
-2. Resolver R8 en el proveedor, no solo en la clase auxiliar. Cubrir cambio de libro/mes sin mutaciones, lecturas pendientes y recargas posteriores a guardar/borrar/deshacer.
-3. Completar R7: incluir sembrado/reinicialización en la coordinación de escrituras o garantizar una única inicialización de la base antes de exponerla. Probar remontaje con operación anterior pendiente y verificar que un rollback no afecta trabajo ajeno.
-4. Corregir R12 manteniendo la reserva de recurrentes, el historial legado y la edición idempotente. Incorporar la corrección en una migración que alcance las bases ya actualizadas cuando corresponda.
-5. Actualizar el rótulo de esquema v4 de Ajustes, aunque el API ya devuelve correctamente v5. No atribuir al ajuste de texto una corrección de persistencia.
-6. Ejecutar pruebas, typecheck, Expo Doctor y exportaciones; publicar SHA e informe con las salidas reales completas. Si se modifican contratos compartidos, respetar el aviso previo exigido por `AGENTS.md`.
-7. Generar un candidato nuevo desde la implementación corregida e identificar build, commit y binario. Mantener el APK de `1eff60f` como rechazado y solicitar otra revisión incremental.
-
-La revisión no implementó estos cambios ni modificó código de producto. No se fusionaron ramas Claude; sus revisiones y requisitos de evidencia permanecen vigentes, sin aprobación heredada de este trabajo.
-
-## 6. Preguntas para Marcos
-
-No hace falta una decisión de producto para corregir estos bloqueos. Publicador/identificador de tienda y acceso Apple para TestFlight siguen pendientes antes de distribuir en tienda; no se solicitan para completar esta auditoría.
-
-## 7. Evidencia nativa y pruebas físicas pendientes
-
-**No realizadas ni aprobadas por esta revisión:**
-
-- Nuevo build EAS/APK desde el código corregido, firma, hash y procedencia del binario. El informe de `e51aeb9` declara que aún está pendiente; no hay un nuevo APK que esta auditoría pueda validar.
-- Instalación limpia y actualización de bases cifradas reales, SQLCipher presente, clave correcta/incorrecta/ausente, reapertura y persistencia. La corrección de conexión se comprobó en código y mocks, sin afirmar ejecución del puente nativo.
-- Android e iPhone: modo avión, US$10 × 60, edición, reembolso, borrado/deshacer y rechazos de entradas inválidas.
-- Cambio rápido de libro/mes, bloqueo y remontaje mientras existe un guardado pendiente; selección, datos y carga deben coincidir.
-- Historial Negocio con FREE y controles de escritura separados; ambos libros en preview interno y bypass desactivado en producción.
-- SecureStore, PIN sin biometría inscrita, Face ID/huella, cancelación, segundo plano y contenido del selector de aplicaciones; restauración/backup iOS y claves THIS_DEVICE_ONLY.
-- Letra grande, modo oscuro y navegación. Los avisos de dependencias previos siguen pendientes de tratamiento compatible; no se reejecutó `npm audit` en este incremento sin cambios de dependencias.
-- Build firmado y TestFlight para iPhone. Exportar JavaScript iOS no satisface esta entrega.
-
-El cierre necesita corregir los bloqueos de código y aportar evidencia nativa diferenciada. Ninguna prueba física se ha marcado como realizada por pasar Jest, TypeScript, Doctor o Metro.
+El informe declara que los builds de `1eff60f` y `e51aeb9` fueron rechazados/cancelados y que aún no hay un candidato nuevo. No se comprobó aquí su estado en EAS ni se descargó un binario. El cierre de etapa sigue pendiente de estas puertas; aprobar el código con cambios no autoriza avanzar a la Etapa 2.
