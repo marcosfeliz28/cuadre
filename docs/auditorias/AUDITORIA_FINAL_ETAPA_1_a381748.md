@@ -19,7 +19,7 @@ Esta auditoría no cierra la Etapa 1. Siguen pendientes las pruebas físicas PF-
 | `npx tsc --noEmit` | salida vacía, exit 0 |
 | `npx jest --runInBand --testPathIgnorePatterns /.claude/` | 8 suites, 93 pruebas pasan, exit 0 |
 | `grep -rnE "console\." src app` | sin coincidencias, exit 1 |
-| `grep -rnE "toFixed\|Math\.(round\|floor\|ceil)" src app` | 2 coincidencias, ver M2 |
+| `grep -rnE "toFixed\|Math\.(round\|floor\|ceil)" src app` | 3 coincidencias: `TransactionModal.tsx:37` (M2), `HomeScreen.tsx:74` (porcentaje en pantalla, no es dinero) y `money.ts:79` (`Math.floor` en `formatRateMicros`, operación legítima de tasas dentro del módulo obligatorio) |
 | `npm audit --omit=dev` | 41 vulnerabilidades (15 moderadas, 26 altas), exit 1 |
 
 ## Estado de los hallazgos de mi auditoría anterior (`07e63a9`)
