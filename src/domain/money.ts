@@ -14,25 +14,33 @@ export function assertMoneyMinor(value: number): void {
 }
 
 export function parseAmountToMinor(input: string): number {
-  const cleaned = input.trim().replace(/(?:RD\$|US\$|USD|DOP|\$|\s)/gi, '');
-  if (!cleaned || !/[0-9]/.test(cleaned)) throw new Error('Monto inválido');
+  let cleaned = input.trim();
+  cleaned = cleaned.replace(/^(?:RD\$|US\$|USD|DOP|\$)\s*/i, '');
+  cleaned = cleaned.replace(/\s*(?:USD|DOP)$/i, '');
+  if (!cleaned || !/^[0-9., ]+$/.test(cleaned)) throw new Error('Monto inválido');
 
-  const lastComma = cleaned.lastIndexOf(',');
-  const lastDot = cleaned.lastIndexOf('.');
-  const separatorIndex = Math.max(lastComma, lastDot);
-  let integerPart = cleaned;
+  let integerDigits: string;
   let decimalPart = '';
+  const plain = /^\d+$/;
+  const simpleDecimal = /^(\d+)[.,](\d{1,2})$/;
+  const usGrouped = /^(\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$/;
+  const euGrouped = /^(\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?$/;
+  const spaceGrouped = /^(\d{1,3}(?: \d{3})+)(?:[.,](\d{1,2}))?$/;
+  const decimalMatch = cleaned.match(simpleDecimal);
+  const groupedMatch = cleaned.match(usGrouped) ?? cleaned.match(euGrouped) ?? cleaned.match(spaceGrouped);
 
-  if (separatorIndex >= 0) {
-    const suffix = cleaned.slice(separatorIndex + 1).replace(/\D/g, '');
-    const hasExplicitDecimals = suffix.length > 0 && suffix.length <= 2;
-    if (hasExplicitDecimals) {
-      integerPart = cleaned.slice(0, separatorIndex);
-      decimalPart = suffix;
-    }
+  if (plain.test(cleaned)) {
+    integerDigits = cleaned;
+  } else if (decimalMatch) {
+    integerDigits = decimalMatch[1] ?? '';
+    decimalPart = decimalMatch[2] ?? '';
+  } else if (groupedMatch) {
+    integerDigits = (groupedMatch[1] ?? '').replace(/[,. ]/g, '');
+    decimalPart = groupedMatch[2] ?? '';
+  } else {
+    throw new Error('Formato de monto inválido');
   }
 
-  const integerDigits = integerPart.replace(/\D/g, '');
   if (!integerDigits) throw new Error('Monto inválido');
   const whole = BigInt(integerDigits);
   const cents = BigInt((decimalPart + '00').slice(0, 2));
@@ -52,10 +60,22 @@ export function convertToBaseMinor(amountMinor: number, fxRateMicros: number): n
 }
 
 export function rateToMicros(rate: string): number {
-  const minor = parseAmountToMinor(rate);
-  const micros = BigInt(minor) * 10_000n;
+  const match = rate.trim().match(/^(\d+)(?:[.,](\d{1,6}))?$/);
+  if (!match) throw new Error('Formato de tasa inválido');
+  const whole = BigInt(match[1] ?? '0');
+  const fraction = BigInt((match[2] ?? '').padEnd(6, '0'));
+  const micros = whole * BigInt(RATE_SCALE) + fraction;
+  if (micros <= 0n) throw new Error('La tasa debe ser mayor que cero');
   if (micros > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('Tasa fuera de rango');
   return Number(micros);
+}
+
+export function formatRateMicros(fxRateMicros: number): string {
+  assertSafeInteger(fxRateMicros, 'fxRateMicros');
+  if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');
+  const whole = Math.floor(fxRateMicros / RATE_SCALE);
+  const fraction = String(fxRateMicros % RATE_SCALE).padStart(6, '0').replace(/0+$/, '');
+  return fraction ? `${whole}.${fraction}` : String(whole);
 }
 
 export function signedBaseAmount(transaction: Pick<Transaction, 'amountBaseMinor' | 'isRefund'>): number {

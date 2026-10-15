@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { assertMoneyMinor } from '@/src/domain/money';
+import { assertAccountingDate } from '@/src/domain/date';
 import type { Category, Ledger, Transaction } from '@/src/domain/types';
 
 interface CategoryRow {
@@ -116,6 +117,7 @@ export async function listTransactions(
 export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): Promise<void> {
   assertMoneyMinor(item.amountMinor);
   assertMoneyMinor(item.amountBaseMinor);
+  assertAccountingDate(item.date);
   const category = await db.getFirstAsync<{ ledger_id: string; flow: string }>(
     'SELECT ledger_id, flow FROM categories WHERE id = ? AND is_archived = 0',
     item.categoryId,

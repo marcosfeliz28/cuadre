@@ -20,6 +20,10 @@ function tx(overrides: Partial<Transaction>): Transaction {
 describe('aggregates', () => {
   test('deriva mes de fecha', () => expect(accountingMonth('2026-10-14')).toBe('2026-10'));
   test('rechaza fecha incompleta', () => expect(() => accountingMonth('2026-10')).toThrow());
+  test.each(['2026-02-29', '2026-02-30', '2026-13-01', '2026-00-10', '2026-04-31'])('rechaza fecha imposible %s', (date) => {
+    expect(() => accountingMonth(date)).toThrow();
+  });
+  test('acepta día bisiesto real', () => expect(accountingMonth('2028-02-29')).toBe('2028-02'));
   test('filtra otro mes', () => expect(activeTransactions([tx({ date: '2026-09-30' })], 'personal', '2026-10')).toHaveLength(0));
   test('filtra otro libro', () => expect(activeTransactions([tx({ ledgerId: 'business' })], 'personal', '2026-10')).toHaveLength(0));
   test('filtra borrado lógico', () => expect(activeTransactions([tx({ deletedAt: '2026-10-15T00:00:00Z' })], 'personal', '2026-10')).toHaveLength(0));

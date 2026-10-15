@@ -3,8 +3,8 @@ import {
   Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View,
 } from 'react-native';
 
-import { DOP_RATE_MICROS, parseAmountToMinor, rateToMicros } from '@/src/domain/money';
-import { localAccountingDate } from '@/src/domain/date';
+import { DOP_RATE_MICROS, formatRateMicros, parseAmountToMinor, rateToMicros } from '@/src/domain/money';
+import { assertAccountingDate, localAccountingDate } from '@/src/domain/date';
 import type { Currency, Flow, Transaction } from '@/src/domain/types';
 import { useAppData } from '@/src/context/AppDataContext';
 import { t } from '@/src/i18n';
@@ -36,7 +36,7 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
     if (!visible) return;
     setAmount(initial ? (initial.amountMinor / 100).toFixed(2) : '');
     setCurrency(initial?.currency ?? 'DOP');
-    setRate(initial?.currency === 'USD' ? (initial.fxRateMicros / 1_000_000).toFixed(4) : '');
+    setRate(initial?.currency === 'USD' ? formatRateMicros(initial.fxRateMicros) : '');
     setDate(initial?.date ?? localAccountingDate());
     setCategoryId(lockedCategoryId ?? initial?.categoryId ?? available[0]?.id ?? '');
     setDescription(initial?.description ?? '');
@@ -48,7 +48,7 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
       setSaving(true);
       const amountMinor = parseAmountToMinor(amount);
       if (amountMinor === 0) throw new Error('El monto debe ser mayor que cero');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Usa la fecha AAAA-MM-DD');
+      assertAccountingDate(date);
       if (!categoryId) throw new Error('Selecciona una categoría');
       const fxRateMicros = currency === 'DOP' ? DOP_RATE_MICROS : rateToMicros(rate);
       await saveTransaction({

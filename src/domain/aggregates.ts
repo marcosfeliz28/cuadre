@@ -1,8 +1,9 @@
 import { signedBaseAmount } from './money';
+import { assertAccountingDate } from './date';
 import type { Category, CategoryTotal, Currency, CurrencyFlowSummary, MonthlySummary, Transaction } from './types';
 
 export function accountingMonth(date: string): string {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Fecha contable inválida');
+  assertAccountingDate(date);
   return date.slice(0, 7);
 }
 

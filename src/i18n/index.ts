@@ -21,7 +21,7 @@ const esDO = {
     empty: 'Todavía no hay movimientos', emptyHelp: 'Agrega el primero para este mes.', equivalent: 'Equivale a %{amount}', noDescription: 'Sin descripción', refund: 'Reembolso',
   },
   security: {
-    prompt: 'Desbloquear Cuadre', deviceFallback: 'Usar código del dispositivo', setupFirst: 'Configura Face ID, huella o código del dispositivo primero.', authFailed: 'No se pudo confirmar tu identidad.', locked: 'Cuadre está bloqueado', protected: 'Tus datos permanecen cifrados en este dispositivo.', unlock: 'Desbloquear',
+    prompt: 'Desbloquear Cuadre', deviceFallback: 'Usar código del dispositivo', setupFirst: 'Configura Face ID, huella o código del dispositivo primero.', authFailed: 'No se pudo confirmar tu identidad.', locked: 'Cuadre está bloqueado', protected: 'Tus datos permanecen cifrados en este dispositivo.', unlock: 'Desbloquear', stateError: 'No se pudo verificar el estado de seguridad. Cuadre seguirá cerrado para proteger tus datos.', retry: 'Volver a comprobar',
   },
   settings: {
     security: 'Seguridad', lock: 'Bloquear al salir de Cuadre', lockHelp: 'Usa Face ID, huella o el código seguro del dispositivo.', testUnlock: 'Probar desbloqueo', encryptionHelp: 'La base local usa SQLCipher y su clave se guarda en el almacén seguro del dispositivo.',

@@ -19,15 +19,26 @@ const SecurityContext = createContext<SecurityValue | undefined>(undefined);
 export function SecurityProvider({ children }: React.PropsWithChildren): React.JSX.Element {
   const [loading, setLoading] = useState(true);
   const [lockEnabled, setLockEnabledState] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const [locked, setLocked] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => {
-    SecureStore.getItemAsync(LOCK_KEY).then((value) => {
+  const loadLockState = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    try {
+      const value = await SecureStore.getItemAsync(LOCK_KEY);
       const enabled = value === 'true';
       setLockEnabledState(enabled);
       setLocked(enabled);
-    }).finally(() => setLoading(false));
+    } catch {
+      setLocked(true);
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => { void loadLockState(); }, [loadLockState]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (state) => {
@@ -67,11 +78,16 @@ export function SecurityProvider({ children }: React.PropsWithChildren): React.J
 
   return (
     <SecurityContext.Provider value={value}>
-      {loading ? <View style={styles.screen} /> : locked ? <View style={styles.screen}>
+      {loading ? <View style={styles.screen} /> : loadError ? <View style={styles.screen}>
+        <Text style={styles.logo}>⚠️</Text>
+        <Text style={styles.title}>{t('error.title')}</Text>
+        <Text style={styles.copy}>{t('security.stateError')}</Text>
+        <Pressable style={styles.button} onPress={loadLockState}><Text style={styles.buttonText}>{t('security.retry')}</Text></Pressable>
+      </View> : locked ? <View style={styles.screen}>
         <Text style={styles.logo}>🔒</Text>
         <Text style={styles.title}>{t('security.locked')}</Text>
         <Text style={styles.copy}>{t('security.protected')}</Text>
-        <Pressable style={styles.button} onPress={authenticate}><Text style={styles.buttonText}>{t('security.unlock')}</Text></Pressable>
+        <Pressable style={styles.button} onPress={() => { void authenticate().catch(() => setLoadError(true)); }}><Text style={styles.buttonText}>{t('security.unlock')}</Text></Pressable>
       </View> : children}
     </SecurityContext.Provider>
   );

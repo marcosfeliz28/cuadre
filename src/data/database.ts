@@ -53,6 +53,10 @@ async function openDatabase(): Promise<SQLite.SQLiteDatabase> {
   const db = await SQLite.openDatabaseAsync(DATABASE_NAME);
   try {
     await db.execAsync(`PRAGMA key = '${key}';`);
+    const cipher = await db.getFirstAsync<{ cipher_version: string }>('PRAGMA cipher_version;');
+    if (!cipher?.cipher_version) {
+      throw new Error('SQLCipher no está disponible. Usa un build nativo compatible de Cuadre.');
+    }
     await db.execAsync('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL;');
     await migrate(db);
     return db;
