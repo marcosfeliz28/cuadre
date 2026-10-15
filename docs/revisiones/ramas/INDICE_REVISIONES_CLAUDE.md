@@ -1,6 +1,6 @@
 # Seguimiento independiente de ramas Claude
 
-Consulta de GitHub: 15 de octubre de 2026. Rama predeterminada `master`, consultada en `d1e8e1cc1ef5427787c740f3fd5ee58d62f89b4b`. Código de referencia: `839e2b33592507350155b6d23be6b451170d1de2` (SQL v7).
+Consulta de GitHub: 15 de octubre de 2026. Rama predeterminada `master`, consultada en `24626a98c0c2f73f07da87e7d7835d47a5801588`. Código de referencia: `839e2b33592507350155b6d23be6b451170d1de2` (SQL v7).
 
 Enumeración con per_page=100: página 1, nueve ramas (ocho claude/* y master); página 2, vacía. Las ocho ramas conservan **NO APROBADA**. Los expedientes anteriores parciales mantienen su contenido pendiente; no se convierten en completos por este registro.
 
@@ -13,13 +13,13 @@ Enumeración con per_page=100: página 1, nueve ramas (ocho claude/* y master); 
 | `claude/parser` | `6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5_486a04454df03ca567dab8db1b1534f1591034ea.md) |
 | `claude/receipt` | `58fe670f2353a690611505701abd68a13c3d5e34` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_58fe670f2353a690611505701abd68a13c3d5e34_486a04454df03ca567dab8db1b1534f1591034ea.md) |
 | `claude/recurring-budget` | `c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a_486a04454df03ca567dab8db1b1534f1591034ea.md) |
-| `claude/fix-compat` | `f9fdaaedcb8495f34371c4620ef6b12780787b03` | `d1e8e1cc1ef5427787c740f3fd5ee58d62f89b4b` | [NO APROBADA](REVISION_f9fdaaedcb8495f34371c4620ef6b12780787b03_d1e8e1cc1ef5427787c740f3fd5ee58d62f89b4b.md) |
+| `claude/fix-compat` | `b8819e15d00294acbb8397a12d1f23d57b1cce45` | `24626a98c0c2f73f07da87e7d7835d47a5801588` | [NO APROBADA](REVISION_b8819e15d00294acbb8397a12d1f23d57b1cce45_24626a98c0c2f73f07da87e7d7835d47a5801588.md) |
 
-Nueva revisión de **claude/fix-compat `f9fdaae`**: diff completo de 81 archivos, con 65 blobs idénticos ya examinados y 16 archivos cambiados cuyo incremento se revisó. Se adjuntan diff íntegro, manifiesto, logs publicados y comprobación acotada del patrón de negativos.
+Nueva revisión de **claude/fix-compat `b8819e1`**: diff completo de 81 archivos, con 75 blobs idénticos ya examinados y seis archivos cambiados cuyo incremento se revisó. Se adjuntan diff íntegro, manifiesto, logs publicados y comprobación acotada del patrón de negativos.
 
-**FC3 y FC5 corregidos** en el contrato puro; FC1/FC2 siguen corregidos. **FC4 ALTO permanece parcial:** -USD100 y -US$ 100 eluden el patrón. **FC6 y FC7 MEDIOS siguen parciales:** fecha hablada con año 0000 y signos + repetidos. **FC8 MEDIO sigue pendiente:** conversión/redondeo fuera de money.ts. Hay evidencia publicada de 24 suites/1 063 pruebas y tsc exit 0 para `9d4a7b6`; la cabecera solo cambia el documento de evidencia. Nube no ejecutó la suite ni compiló la app.
+**FC6 y FC7 corregidos** para los casos señalados: calendario hablado con año 0000 y signos + repetidos. FC1/FC2/FC3/FC5 mantienen las correcciones previamente aceptadas. **FC4 ALTO permanece parcial:** -USD100 y -US$ 100 con un espacio ya se detectan, pero -US$ seguido de dos espacios o tabuladores y 100 todavía elude el filtro. **FC8 MEDIO sigue pendiente:** conversión/redondeo fuera de money.ts. Hay evidencia publicada de 24 suites/1 094 pruebas y tsc exit 0 para `556dcd5`; la cabecera solo cambia el documento de evidencia. Nube no ejecutó la suite ni compiló la app.
 
-Se conservan los antecedentes de `7fdb4f5`, `fb6163b` y `b874b3d`. Las siete cabeceras restantes no cambiaron; no se repiten sus avisos ni se les trasladan los resultados de fix-compat. Actions/check-runs de la nueva cabecera: cero; los logs generales sí están publicados y ligados a código idéntico. Las nuevas solicitudes concretas de regresión figuran en el expediente.
+Se conservan los antecedentes de `f9fdaae`, `7fdb4f5`, `fb6163b` y `b874b3d`. Las siete cabeceras restantes no cambiaron; no se repiten sus avisos ni se les trasladan los resultados de fix-compat. Actions/check-runs de la nueva cabecera: cero; los logs generales sí están publicados y ligados a código idéntico. Las solicitudes concretas de corrección y regresión figuran en el expediente.
 
 El informe de Etapa 1 conserva el blob `13ff5eeddc13a8b024e0fcd563454e0bcdf708d4`, ya revisado. Su revisión y aprobación técnica exclusiva de `839e2b3` se conservan; faltan las pruebas físicas y auditoría externa final para cerrar la etapa. No hay otro informe de etapa en el árbol consultado y no se deduce una entrega de los módulos presentes.
 
