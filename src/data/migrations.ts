@@ -4,7 +4,7 @@ export interface Migration {
   sql: string;
 }
 
-export const LATEST_SCHEMA_VERSION = 6;
+export const LATEST_SCHEMA_VERSION = 7;
 
 export const MIGRATIONS: Migration[] = [
   {
@@ -160,7 +160,14 @@ export const MIGRATIONS: Migration[] = [
       END;
       CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_insert
       BEFORE INSERT ON transactions
-      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+      WHEN NEW.recurring_id IS NOT NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM transactions self
+          WHERE self.id = NEW.id
+            AND self.recurring_id = NEW.recurring_id
+            AND self.recurring_month = NEW.recurring_month
+        )
+        AND EXISTS (
         SELECT 1 FROM transactions existing
         WHERE existing.id <> NEW.id
           AND existing.recurring_id = NEW.recurring_id
@@ -198,7 +205,14 @@ export const MIGRATIONS: Migration[] = [
         WHERE recurring_id IS NOT NULL AND deleted_at IS NULL;
       CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_insert
       BEFORE INSERT ON transactions
-      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+      WHEN NEW.recurring_id IS NOT NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM transactions self
+          WHERE self.id = NEW.id
+            AND self.recurring_id = NEW.recurring_id
+            AND self.recurring_month = NEW.recurring_month
+        )
+        AND EXISTS (
         SELECT 1 FROM transactions existing
         WHERE existing.id <> NEW.id
           AND existing.recurring_id = NEW.recurring_id
@@ -234,7 +248,14 @@ export const MIGRATIONS: Migration[] = [
       DROP TRIGGER IF EXISTS trg_transactions_recurring_reservation_update;
       CREATE TRIGGER trg_transactions_recurring_reservation_insert
       BEFORE INSERT ON transactions
-      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+      WHEN NEW.recurring_id IS NOT NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM transactions self
+          WHERE self.id = NEW.id
+            AND self.recurring_id = NEW.recurring_id
+            AND self.recurring_month = NEW.recurring_month
+        )
+        AND EXISTS (
         SELECT 1 FROM transactions existing
         WHERE existing.id <> NEW.id
           AND existing.recurring_id = NEW.recurring_id
@@ -250,6 +271,31 @@ export const MIGRATIONS: Migration[] = [
           NEW.recurring_id IS NOT OLD.recurring_id
           OR NEW.recurring_month IS NOT OLD.recurring_month
           OR (OLD.deleted_at IS NOT NULL AND NEW.deleted_at IS NULL)
+        )
+        AND EXISTS (
+          SELECT 1 FROM transactions existing
+          WHERE existing.id <> NEW.id
+            AND existing.recurring_id = NEW.recurring_id
+            AND existing.recurring_month = NEW.recurring_month
+        )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
+      END;
+    `,
+  },
+  {
+    version: 7,
+    name: 'allow-idempotent-upsert-with-legacy-recurring-pair',
+    sql: `
+      DROP TRIGGER IF EXISTS trg_transactions_recurring_reservation_insert;
+      CREATE TRIGGER trg_transactions_recurring_reservation_insert
+      BEFORE INSERT ON transactions
+      WHEN NEW.recurring_id IS NOT NULL
+        AND NOT EXISTS (
+          SELECT 1 FROM transactions self
+          WHERE self.id = NEW.id
+            AND self.recurring_id = NEW.recurring_id
+            AND self.recurring_month = NEW.recurring_month
         )
         AND EXISTS (
           SELECT 1 FROM transactions existing

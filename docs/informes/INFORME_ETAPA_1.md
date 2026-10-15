@@ -2,14 +2,14 @@
 
 ## 1. Resumen
 
-Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 92 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
+Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 93 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
 
 ## 2. Qué se hizo
 
 - Libros Personal y Negocio separados desde la base de datos hasta las agregaciones y pantallas.
 - Movimientos manuales DOP/USD con tasa histórica, reembolsos, edición, cambio de categoría, borrado lógico y deshacer.
 - Totales por categoría, gastos fijos/variables, ingresos y balance original DOP/USD más consolidado DOP.
-- SQLite con migraciones numeradas hasta esquema v6, claves foráneas, restricciones monetarias e idempotencia mensual de recurrentes incluso tras borrado lógico, sin eliminar historial legado y permitiendo el upsert de la misma fila.
+- SQLite con migraciones numeradas hasta esquema v7, claves foráneas, restricciones monetarias e idempotencia mensual de recurrentes incluso tras borrado lógico, sin eliminar historial legado y permitiendo editar su fila activa.
 - Tablas y repositorios iniciales para importaciones, filas de importación, recurrentes, presupuestos y ajustes.
 - SQLCipher obligatorio; clave aleatoria de 256 bits en SecureStore y verificación de `PRAGMA cipher_version` antes de migrar.
 - Bloqueo opcional con biometría o código del dispositivo; la navegación no se monta hasta conocer el estado seguro.
@@ -32,7 +32,7 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
 - `src/domain/aggregates.ts`: agregaciones por libro, mes, categoría y moneda.
 - `src/domain/types.ts`: contratos de la Etapa 1.
 - `src/domain/entitlements.ts`: matriz FREE/PRO e interruptor de desarrollo.
-- `src/data/migrations.ts`: esquema SQLite v1-v6.
+- `src/data/migrations.ts`: esquema SQLite v1-v7.
 - `src/data/database.ts`: apertura cifrada, validación SQLCipher y migraciones sin fallback.
 - `src/data/repository.ts`, `src/data/writeQueue.ts`: libros, categorías, movimientos y serialización compartida de todas las escrituras.
 - `src/data/futureRepositories.ts`: contratos persistentes de importación, recurrentes, presupuesto y ajustes.
@@ -86,9 +86,9 @@ PASS tests/aggregates.test.ts
 PASS tests/architecture.test.ts
 
 Test Suites: 8 passed, 8 total
-Tests:       92 passed, 92 total
+Tests:       93 passed, 93 total
 Snapshots:   0 total
-Time:        1.731 s
+Time:        1.951 s
 Ran all test suites.
 ```
 
@@ -133,9 +133,9 @@ Running 21 checks on your project...
 - Build corregido anterior: `8319923b-8918-4e7a-b885-d0e75cb32f62` (`4b286d0`), finalizado pero reemplazado tras la auditoría de Claude.
 - Build `04b1400a-2c5a-4ad5-8a16-6bbe539a0b8b` (`1eff60f`): **RECHAZADO** tras descubrirse R7, porque las transacciones exclusivas abrían una conexión SQLCipher sin clave.
 - Build `90485463-a4c9-41d2-8be6-051a18d65eb8` (`e51aeb9`): **CANCELADO Y RECHAZADO** después de la revisión incremental que detectó R7/R8 incompletos y R12.
-- Nuevo build candidato: `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` (`f47abf794bdc43ba0afe04cba4a341ae1567c3a6`).
+- Build técnicamente aprobado con cambios: `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` (`f47abf794bdc43ba0afe04cba4a341ae1567c3a6`), reemplazado para cerrar el caso legado restante de R12.
 - Estado: **FINISHED**, completado el 15 de octubre de 2026 a las 08:35:44 UTC.
-- APK candidato: `https://expo.dev/artifacts/eas/Di-FpshzdUzrgY0eNOI3qMrtEyIxLgnHf5nTw1phNbs.apk`.
+- APK de evidencia de `f47abf7`: `https://expo.dev/artifacts/eas/Di-FpshzdUzrgY0eNOI3qMrtEyIxLgnHf5nTw1phNbs.apk`; no es el candidato definitivo.
 - Verificación desde PC: redirecciones seguidas hasta HTTP `200`, tipo `application/octet-stream`, longitud `131946391` bytes.
 
 ## 6. Qué NO se hizo o quedó pendiente
@@ -167,7 +167,7 @@ Running 21 checks on your project...
 
 ### Android
 
-1. Abrir el [APK candidato de `f47abf7`](https://expo.dev/artifacts/eas/Di-FpshzdUzrgY0eNOI3qMrtEyIxLgnHf5nTw1phNbs.apk). Los APK de `1eff60f` y `e51aeb9` fueron rechazados y no deben usarse para aprobación.
+1. Esperar el enlace del APK definitivo posterior a `f47abf7`. Los APK anteriores no deben usarse para aprobación final.
 2. Descargar el archivo y confirmar que Android identifica el paquete `com.marcosfeliz.cuadre`.
 3. En Android, autorizar temporalmente la instalación desde el navegador si el sistema lo solicita.
 4. Instalar Cuadre. No usar Expo Go: SQLCipher y la autenticación nativa requieren este build.

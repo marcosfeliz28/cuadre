@@ -15,7 +15,7 @@ function migratedDatabase(): DatabaseSync {
 }
 
 describe('migraciones SQLite reales', () => {
-  test('las seis migraciones se ejecutan en orden sobre SQLite', () => {
+  test('las siete migraciones se ejecutan en orden sobre SQLite', () => {
     const db = migratedDatabase();
     const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all() as Array<{ name: string }>;
     expect(tables.map((row) => row.name)).toEqual(expect.arrayContaining([
@@ -123,6 +123,55 @@ describe('migraciones SQLite reales', () => {
     expect(() => upsert.run('después')).not.toThrow();
     expect(db.prepare("SELECT description FROM transactions WHERE id = 'same'").get())
       .toMatchObject({ description: 'después' });
+    db.close();
+  });
+
+  test('v7 permite editar el activo de una pareja legada sin borrar historial', () => {
+    const db = new DatabaseSync(':memory:');
+    db.exec('PRAGMA foreign_keys = ON');
+    for (const migration of MIGRATIONS.slice(0, 3)) db.exec(migration.sql);
+    db.exec("INSERT INTO ledgers VALUES ('personal', 'Personal', 'now')");
+    db.exec(`INSERT INTO categories
+      (id, ledger_id, flow, kind, name, icon, color, keywords_json, is_archived)
+      VALUES ('food', 'personal', 'expense', 'variable', 'Comida', 'x', '#EA580C', '[]', 0)`);
+    const insert = db.prepare(`INSERT INTO transactions
+      (id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
+       amount_base_minor, category_id, description, source, is_refund,
+       recurring_id, recurring_month, created_at, updated_at, deleted_at)
+      VALUES (?, 'personal', 'expense', '2026-10-01', 'DOP', 100, 1000000, 100,
+       'food', ?, 'manual', 0, 'rule-legacy', '2026-10', 'now', 'now', ?)`);
+    insert.run('deleted-legacy', 'borrada', 'deleted');
+    insert.run('active-legacy', 'activa', null);
+    for (const migration of MIGRATIONS.slice(3, 6)) db.exec(migration.sql);
+    db.exec('DROP TRIGGER trg_transactions_recurring_reservation_insert');
+    db.exec(`CREATE TRIGGER trg_transactions_recurring_reservation_insert
+      BEFORE INSERT ON transactions
+      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+        SELECT 1 FROM transactions existing
+        WHERE existing.id <> NEW.id
+          AND existing.recurring_id = NEW.recurring_id
+          AND existing.recurring_month = NEW.recurring_month
+      )
+      BEGIN SELECT RAISE(ABORT, 'mes recurrente ya reservado'); END;`);
+    const upsert = db.prepare(`INSERT INTO transactions
+      (id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
+       amount_base_minor, category_id, description, source, is_refund,
+       recurring_id, recurring_month, created_at, updated_at)
+      VALUES ('active-legacy', 'personal', 'expense', '2026-10-01', 'DOP', 100, 1000000, 100,
+       'food', ?, 'manual', 0, 'rule-legacy', '2026-10', 'now', 'now')
+      ON CONFLICT(id) DO UPDATE SET description=excluded.description`);
+    expect(() => upsert.run('bloqueada')).toThrow();
+
+    db.exec(MIGRATIONS[6]!.sql);
+
+    expect(() => upsert.run('editada')).not.toThrow();
+    expect(() => insert.run('third', 'tercera', null)).toThrow();
+    expect(() => db.prepare("UPDATE transactions SET deleted_at = NULL WHERE id = 'deleted-legacy'").run()).toThrow();
+    expect(db.prepare("SELECT id, description, deleted_at FROM transactions WHERE recurring_id = 'rule-legacy'").all())
+      .toEqual(expect.arrayContaining([
+        expect.objectContaining({ id: 'active-legacy', description: 'editada', deleted_at: null }),
+        expect.objectContaining({ id: 'deleted-legacy', description: 'borrada', deleted_at: 'deleted' }),
+      ]));
     db.close();
   });
 
