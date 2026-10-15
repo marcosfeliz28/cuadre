@@ -54,6 +54,14 @@ export const SNAPSHOT_MIGRATIONS: readonly SnapshotMigration[] = [
       schemaVersion: 4,
     }),
   },
+  {
+    // v5 solo repara el índice parcial en la base de datos y reserva el mes por trigger (incluye borrados);
+    // la forma de los datos del respaldo no cambia.
+    from: 4,
+    to: 5,
+    name: 'v4-a-v5-reparacion-indice-recurrente-sin-cambio-de-datos',
+    migrate: (snapshot) => ({ ...snapshot, schemaVersion: 5 }),
+  },
 ];
 
 interface MaybeRecurringRow {

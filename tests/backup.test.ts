@@ -93,7 +93,7 @@ function tx(id: string, over: Partial<Transaction> = {}): Transaction {
 
 function baseSnapshot(over: Partial<Snapshot> = {}): Snapshot {
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     ledgers: [ledger('personal', 'Personal'), ledger('business', 'Negocio')],
     categories: [
       category('p-food', 'personal', 'expense', 'Comida'),
@@ -161,7 +161,7 @@ function tamperEnvelope(fileText: string, change: (envelope: any) => void): stri
 /** Fabrica un archivo válido con contenido arbitrario (para versiones antiguas o datos inválidos). */
 async function forgeBackup(
   plain: unknown,
-  opts: { headerSchema: number; password?: string; plaintextOverride?: string } = { headerSchema: 4 },
+  opts: { headerSchema: number; password?: string; plaintextOverride?: string } = { headerSchema: 5 },
 ): Promise<string> {
   const password = opts.password ?? 'clave-segura-1';
   const iterations = 1000;
@@ -222,7 +222,7 @@ describe('puerto de prueba y constantes', () => {
 
   test('la versión de snapshot coincide con el esquema SQL actual', () => {
     expect(SNAPSHOT_SCHEMA_VERSION).toBe(LATEST_SCHEMA_VERSION);
-    expect(SNAPSHOT_SCHEMA_VERSION).toBe(4);
+    expect(SNAPSHOT_SCHEMA_VERSION).toBe(5);
   });
 
   test('iteraciones por defecto recomendadas: 600000', () => {
@@ -241,7 +241,7 @@ describe('createBackup / readBackup', () => {
     expect(byId.get('t2')?.amountBaseMinor).toBe(150765);
     expect(byId.get('t3')?.amountBaseMinor).toBe(6_000_000);
     expect(result.createdAt).toBe(NOW);
-    expect(result.originalSchemaVersion).toBe(4);
+    expect(result.originalSchemaVersion).toBe(5);
   });
 
   test('el sobre tiene los campos esperados y el formato versionado', async () => {
@@ -249,7 +249,7 @@ describe('createBackup / readBackup', () => {
     const envelope = JSON.parse(file);
     expect(envelope.format).toBe('cuadre-backup');
     expect(envelope.formatVersion).toBe(1);
-    expect(envelope.schemaVersion).toBe(4);
+    expect(envelope.schemaVersion).toBe(5);
     expect(envelope.kdf.name).toBe('PBKDF2-HMAC-SHA256');
     expect(envelope.kdf.iterations).toBe(1000);
     expect(Buffer.from(envelope.kdf.salt, 'base64')).toHaveLength(16);
@@ -261,7 +261,7 @@ describe('createBackup / readBackup', () => {
 
   test('la cabecera es legible sin contraseña', async () => {
     const file = await createBackup(sampleSnapshot(), PASSWORD, port, NOW, FAST);
-    expect(peekBackupHeader(file)).toEqual({ formatVersion: 1, schemaVersion: 4, createdAt: NOW });
+    expect(peekBackupHeader(file)).toEqual({ formatVersion: 1, schemaVersion: 5, createdAt: NOW });
   });
 
   test('el archivo no contiene datos del usuario en claro', async () => {
@@ -380,10 +380,10 @@ describe('createBackup / readBackup', () => {
 
   test('schemaVersion futura (cabecera) se rechaza con mensaje claro', async () => {
     const file = await createBackup(sampleSnapshot(), PASSWORD, port, NOW, FAST);
-    const future = tamperEnvelope(file, (e) => { e.schemaVersion = 5; });
+    const future = tamperEnvelope(file, (e) => { e.schemaVersion = 6; });
     const error = await failure(readBackup(future, PASSWORD, port));
     expect(error.code).toBe('FUTURE_SCHEMA_VERSION');
-    expect(error.details).toEqual({ found: 5, supported: 4 });
+    expect(error.details).toEqual({ found: 6, supported: 5 });
     expect(error.message).toContain('más nueva');
   });
 
@@ -391,7 +391,7 @@ describe('createBackup / readBackup', () => {
     const v2 = { ...baseSnapshot({ transactions: [tx('t1')] }), schemaVersion: 2 };
     const result = await readBackup(await forgeBackup(v2, { headerSchema: 2 }), PASSWORD, port);
     expect(result.originalSchemaVersion).toBe(2);
-    expect(result.snapshot.schemaVersion).toBe(4);
+    expect(result.snapshot.schemaVersion).toBe(5);
     expect(result.snapshot.transactions).toEqual([tx('t1')]);
   });
 
@@ -404,7 +404,7 @@ describe('createBackup / readBackup', () => {
     };
     const result = await readBackup(await forgeBackup(v1, { headerSchema: 1 }), PASSWORD, port);
     expect(result.originalSchemaVersion).toBe(1);
-    expect(result.snapshot.schemaVersion).toBe(4);
+    expect(result.snapshot.schemaVersion).toBe(5);
     expect(result.snapshot.importBatches).toEqual([]);
     expect(result.snapshot.importRows).toEqual([]);
     expect(result.snapshot.recurringRules).toEqual([]);
@@ -420,7 +420,7 @@ describe('createBackup / readBackup', () => {
 
   test('datos inválidos dentro de un cifrado válido se rechazan enteros', async () => {
     const bad = baseSnapshot({ transactions: [tx('t1', { amountBaseMinor: 9999 })] });
-    const error = await failure(readBackup(await forgeBackup(bad, { headerSchema: 4 }), PASSWORD, port));
+    const error = await failure(readBackup(await forgeBackup(bad, { headerSchema: 5 }), PASSWORD, port));
     expect(error.code).toBe('SNAPSHOT_INVALID');
     expect(error.details.issues?.[0]?.code).toBe('AMOUNT_BASE_MISMATCH');
   });
@@ -510,7 +510,7 @@ describe('createBackup / readBackup', () => {
 
   test('snapshot vacío (sin libros) hace ida y vuelta', async () => {
     const empty: Snapshot = {
-      schemaVersion: 4, ledgers: [], categories: [], transactions: [], importBatches: [],
+      schemaVersion: 5, ledgers: [], categories: [], transactions: [], importBatches: [],
       importRows: [], recurringRules: [], budgets: [], settings: {},
     };
     const file = await createBackup(empty, PASSWORD, port, NOW, FAST);
@@ -709,7 +709,7 @@ describe('validateSnapshot', () => {
 describe('previewSnapshot', () => {
   test('conteos por libro y rango de fechas, sin mezclar libros', () => {
     const preview = previewSnapshot(sampleSnapshot());
-    expect(preview.schemaVersion).toBe(4);
+    expect(preview.schemaVersion).toBe(5);
     const personal = preview.ledgers.find((l) => l.ledgerId === 'personal');
     const business = preview.ledgers.find((l) => l.ledgerId === 'business');
     expect(personal).toMatchObject({
@@ -774,7 +774,7 @@ describe('migrateSnapshot', () => {
   test('el resultado migrado pasa la validación completa', () => {
     const result = migrateSnapshot(syntheticV2(), [EJEMPLO_SINTETICO_V2_A_V3], 3);
     // La validación exige la versión actual; los datos migrados deben ser válidos salvo ese número.
-    expect(validateSnapshot({ ...result, schemaVersion: 4 }).ok).toBe(true);
+    expect(validateSnapshot({ ...result, schemaVersion: 5 }).ok).toBe(true);
   });
 
   test('una snapshot ya actual se devuelve como copia igual e independiente', () => {
@@ -786,9 +786,9 @@ describe('migrateSnapshot', () => {
   });
 
   test('versión futura se rechaza con FUTURE_SCHEMA_VERSION', () => {
-    const error = thrown(() => migrateSnapshot({ ...baseSnapshot(), schemaVersion: 5 }));
+    const error = thrown(() => migrateSnapshot({ ...baseSnapshot(), schemaVersion: 6 }));
     expect(error.code).toBe('FUTURE_SCHEMA_VERSION');
-    expect(error.details).toEqual({ found: 5, supported: 4 });
+    expect(error.details).toEqual({ found: 6, supported: 5 });
   });
 
   test('versión ausente o inválida', () => {
@@ -808,8 +808,8 @@ describe('migrateSnapshot', () => {
     expect(error.message).not.toContain('150765');
   });
 
-  test('el registro real encadena v1→v2→v3→v4 sin saltos', () => {
-    expect(SNAPSHOT_MIGRATIONS.map((m) => [m.from, m.to])).toEqual([[1, 2], [2, 3], [3, 4]]);
+  test('el registro real encadena v1→…→v5 sin saltos', () => {
+    expect(SNAPSHOT_MIGRATIONS.map((m) => [m.from, m.to])).toEqual([[1, 2], [2, 3], [3, 4], [4, 5]]);
     const v1 = {
       schemaVersion: 1,
       ledgers: [ledger('personal', 'Personal')],
@@ -817,7 +817,7 @@ describe('migrateSnapshot', () => {
       transactions: [],
     };
     const result = migrateSnapshot(v1);
-    expect(result.schemaVersion).toBe(4);
+    expect(result.schemaVersion).toBe(5);
     expect(validateSnapshot(result).ok).toBe(true);
   });
 });
@@ -1201,7 +1201,7 @@ describe('esquema v4: unicidad recurrente incluye borrados y regla+mes van junto
     const live = tx('t-live', { recurringId: 'r', recurringMonth: '2026-10' });
     const dead = tx('t-dead', { recurringId: 'r', recurringMonth: '2026-10', deletedAt: T1 });
     const result = migrateSnapshot(v3([dead, live, tx('t-otra')]));
-    expect(result.schemaVersion).toBe(4);
+    expect(result.schemaVersion).toBe(5);
     expect(result.transactions.map((t) => t.id)).toEqual(['t-live', 't-otra']);
     expect(validateSnapshot(result).ok).toBe(true);
   });
@@ -1237,5 +1237,17 @@ describe('esquema v4: unicidad recurrente incluye borrados y regla+mes van junto
     for (const month of ['2026-13', '2026-00', '26-10', '2026-1', 'octubre']) {
       expect(validateSnapshot(baseSnapshot({ transactions: [tx('t1', { recurringId: 'r', recurringMonth: month })] })).ok).toBe(false);
     }
+  });
+});
+
+describe('esquema v5: reparación de índice sin cambio de datos', () => {
+  test('v4→v5 solo cambia el número de versión y no toca los movimientos', () => {
+    const live = tx('t-live', { recurringId: 'r', recurringMonth: '2026-10' });
+    const dead = tx('t-dead', { recurringId: 'r', recurringMonth: '2026-09', deletedAt: T1 });
+    const input = deepFreeze({ ...baseSnapshot(), schemaVersion: 4, transactions: [live, dead] });
+    const result = migrateSnapshot(input);
+    expect(result.schemaVersion).toBe(5);
+    expect(result.transactions).toEqual([live, dead]);
+    expect(validateSnapshot(result).ok).toBe(true);
   });
 });

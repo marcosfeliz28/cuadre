@@ -54,7 +54,7 @@ Todos los errores son `BackupError` con `code` estable y mensaje en español. Lo
 
 ## Snapshot
 
-`{ schemaVersion: 4, ledgers, categories, transactions, importBatches, importRows, recurringRules, budgets, settings }` con los tipos de `src/domain/types.ts`. `settings` solo lleva `baseCurrency` y `locale`. Se excluyen a propósito `lockEnabled` (depende del dispositivo), `aiConsent` (el consentimiento no debe pasar en silencio a otro dispositivo; exigencia Apple 5.1.2), `lastBackupAt` y `schemaVersion` (los gestiona la app).
+`{ schemaVersion: 5, ledgers, categories, transactions, importBatches, importRows, recurringRules, budgets, settings }` con los tipos de `src/domain/types.ts`. `settings` solo lleva `baseCurrency` y `locale`. Se excluyen a propósito `lockEnabled` (depende del dispositivo), `aiConsent` (el consentimiento no debe pasar en silencio a otro dispositivo; exigencia Apple 5.1.2), `lastBackupAt` y `schemaVersion` (los gestiona la app).
 
 **Codex debe exportar** TODAS las filas, incluidos movimientos con `deletedAt` (tombstones). Los campos opcionales ausentes se omiten (no `null`; `undefined`). `validateSnapshot` es estricto: campos desconocidos, faltantes o con tipo incorrecto invalidan el archivo.
 
@@ -117,7 +117,7 @@ Reglas de fusión:
 
 ## Migraciones de snapshot
 
-`SNAPSHOT_MIGRATIONS` es el registro real: v1→v2 (añade las tablas vacías de importación, reglas, presupuestos y ajustes) y v2→v3 (solo índices; los datos no cambian) y v3→v4 (la unicidad `(recurringId, recurringMonth)` incluye los movimientos borrados: conserva el vivo y descarta solo el borrado duplicado; si todos están borrados, conserva el de `updatedAt` más reciente). Cuando una migración SQL cambie la forma de los datos: subir `SNAPSHOT_SCHEMA_VERSION` (una prueba exige que coincida con `LATEST_SCHEMA_VERSION`), añadir el escalón vN→vN+1 y su prueba. Las pruebas usan un registro sintético v2→v3 marcado como `EJEMPLO-SINTETICO`.
+`SNAPSHOT_MIGRATIONS` es el registro real: v1→v2 (añade las tablas vacías de importación, reglas, presupuestos y ajustes) y v2→v3 (solo índices; los datos no cambian) v3→v4 (la unicidad `(recurringId, recurringMonth)` incluye los movimientos borrados: conserva el vivo y descarta solo el borrado duplicado; si todos están borrados, conserva el de `updatedAt` más reciente). Cuando una migración SQL cambie la forma de los datos: subir `SNAPSHOT_SCHEMA_VERSION` (una prueba exige que coincida con `LATEST_SCHEMA_VERSION`), añadir el escalón vN→vN+1 y su prueba. Las pruebas usan un registro sintético v2→v3 marcado como `EJEMPLO-SINTETICO`.
 
 ## Lo que NO cubre
 
