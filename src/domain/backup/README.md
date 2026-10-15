@@ -54,7 +54,7 @@ Todos los errores son `BackupError` con `code` estable y mensaje en español. Lo
 
 ## Snapshot
 
-`{ schemaVersion: 5, ledgers, categories, transactions, importBatches, importRows, recurringRules, budgets, settings }` con los tipos de `src/domain/types.ts`. `settings` solo lleva `baseCurrency` y `locale`. Se excluyen a propósito `lockEnabled` (depende del dispositivo), `aiConsent` (el consentimiento no debe pasar en silencio a otro dispositivo; exigencia Apple 5.1.2), `lastBackupAt` y `schemaVersion` (los gestiona la app).
+`{ schemaVersion: 6, ledgers, categories, transactions, importBatches, importRows, recurringRules, budgets, settings }` con los tipos de `src/domain/types.ts`. `settings` solo lleva `baseCurrency` y `locale`. Se excluyen a propósito `lockEnabled` (depende del dispositivo), `aiConsent` (el consentimiento no debe pasar en silencio a otro dispositivo; exigencia Apple 5.1.2), `lastBackupAt` y `schemaVersion` (los gestiona la app).
 
 **Codex debe exportar** TODAS las filas, incluidos movimientos con `deletedAt` (tombstones). Los campos opcionales ausentes se omiten (no `null`; `undefined`). `validateSnapshot` es estricto: campos desconocidos, faltantes o con tipo incorrecto invalidan el archivo.
 

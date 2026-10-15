@@ -62,6 +62,13 @@ export const SNAPSHOT_MIGRATIONS: readonly SnapshotMigration[] = [
     name: 'v4-a-v5-reparacion-indice-recurrente-sin-cambio-de-datos',
     migrate: (snapshot) => ({ ...snapshot, schemaVersion: 5 }),
   },
+  {
+    // v6 repara el trigger de upsert idempotente en la base de datos; los datos del respaldo no cambian.
+    from: 5,
+    to: 6,
+    name: 'v5-a-v6-reparacion-trigger-upsert-sin-cambio-de-datos',
+    migrate: (snapshot) => ({ ...snapshot, schemaVersion: 6 }),
+  },
 ];
 
 interface MaybeRecurringRow {

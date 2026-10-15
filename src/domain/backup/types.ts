@@ -13,7 +13,7 @@ import type {
  * LATEST_SCHEMA_VERSION de src/data/migrations.ts (una prueba lo verifica; este
  * módulo no importa de src/data para mantenerse puro).
  */
-export const SNAPSHOT_SCHEMA_VERSION = 5;
+export const SNAPSHOT_SCHEMA_VERSION = 6;
 
 /** Identificador y versión del sobre (formato del archivo, no del esquema de datos). */
 export const BACKUP_FORMAT = 'cuadre-backup';
