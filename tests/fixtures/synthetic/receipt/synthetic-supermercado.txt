@@ -1,0 +1,16 @@
+SUPERMERCADO EJEMPLO SINTETICO
+RNC: 1-00-00000-0
+Fecha: 12/03/2026 10:45
+Factura 000123
+Arroz Selecto 5 lb                325.00
+Leche Entera 1L 2 x 85.00         170.00
+Pollo Entero                      412.50
+Total Energies Gel                150.00
+Balance Bar Chocolate              95.00
+------------------------------------
+SUBTOTAL                        1,152.50
+ITBIS 18%                         207.45
+TOTAL A PAGAR                   1,359.95
+EFECTIVO                        1,400.00
+CAMBIO                             40.05
+Gracias por su compra

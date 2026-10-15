@@ -1,0 +1,10 @@
+{
+  "_nota": "Datos SINTETICOS. Cifras calculadas a mano, en centavos. Ningun recibo es real.",
+  "synthetic-supermercado.txt": { "currency": "DOP", "itemsMinor": 115250, "subtotalMinor": 115250, "taxMinor": 20745, "tipMinor": 0, "discountMinor": 0, "totalMinor": 135995, "reconciled": true },
+  "synthetic-restaurante.txt": { "currency": "DOP", "itemsMinor": 246500, "subtotalMinor": 246500, "taxMinor": 44370, "tipMinor": 24650, "discountMinor": 0, "totalMinor": 315520, "reconciled": true },
+  "synthetic-delivery.txt": { "currency": "DOP", "itemsMinor": 81900, "subtotalMinor": 81900, "taxMinor": 13268, "tipMinor": 0, "discountMinor": 8190, "totalMinor": 86978, "reconciled": true },
+  "synthetic-universidad.txt": { "currency": "DOP", "itemsMinor": 1970000, "subtotalMinor": null, "taxMinor": 0, "tipMinor": 0, "discountMinor": 250000, "totalMinor": 1720000, "reconciled": true },
+  "synthetic-baucher-transferencia.txt": { "currency": "DOP", "itemsMinor": 0, "subtotalMinor": null, "taxMinor": 0, "tipMinor": 0, "discountMinor": 0, "totalMinor": 500000, "reconciled": false },
+  "synthetic-usd-cafe.txt": { "currency": "USD", "itemsMinor": 2100, "subtotalMinor": 2100, "taxMinor": 168, "tipMinor": 315, "discountMinor": 0, "totalMinor": 2583, "reconciled": true },
+  "synthetic-supermercado-ruido-ocr.txt": { "currency": "DOP", "itemsMinor": 26050, "subtotalMinor": 26050, "taxMinor": 0, "tipMinor": 0, "discountMinor": 0, "totalMinor": 26050, "reconciled": true }
+}

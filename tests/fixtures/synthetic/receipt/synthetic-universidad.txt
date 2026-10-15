@@ -1,0 +1,8 @@
+UNIVERSIDAD EJEMPLO SINTETICO
+Factura No. 000456
+Estudiante: Maria Ejemplo
+Matricula semestre               3,500.00
+Creditos 12 x 1,250.00          15,000.00
+Laboratorio                      1,200.00
+Beca institucional              -2,500.00
+TOTAL A PAGAR                   17,200.00
