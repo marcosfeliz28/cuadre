@@ -194,6 +194,8 @@ Marcos debe completar cualquier autenticación de Apple, aceptar acuerdos pendie
 
 ## 10. Pruebas manuales para Marcos
 
+Registro obligatorio de resultados: `docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md` (PF-01 a PF-13). Esta lista resumida no sustituye completar ese protocolo con dispositivo, resultado real y evidencia de cada fallo.
+
 - [ ] Crear un gasto en RD$ y otro de US$10 con tasa 60; comprobar RD$600 equivalentes.
 - [ ] Editar solo descripción y luego categoría del movimiento USD; conservar monto, tasa y equivalente.
 - [ ] Pegar `-100`, `abc200` y fechas imposibles; mostrar error y no guardar.
