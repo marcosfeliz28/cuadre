@@ -26,7 +26,7 @@ const esDO = {
   settings: {
     security: 'Seguridad', lock: 'Bloquear al salir de Cuadre', lockHelp: 'Usa Face ID, huella o el código seguro del dispositivo.', testUnlock: 'Probar desbloqueo', encryptionHelp: 'La base local usa SQLCipher y su clave se guarda en el almacén seguro del dispositivo.',
     lockUnchanged: 'No se cambió el bloqueo', verifyFailed: 'No se pudo verificar', categories: 'Categorías · %{ledger}', categoryName: 'Nombre de la categoría', icon: 'Ícono', expense: 'Gasto', income: 'Ingreso', fixed: 'Fija', variable: 'Variable', keywords: 'Palabras clave, separadas por comas', creating: 'Creando…', create: 'Crear categoría', categoryFailed: 'No se creó la categoría', retry: 'Intenta de nuevo',
-    currencyPrivacy: 'Moneda y privacidad', currencyRegion: 'Moneda base: DOP · Región: República Dominicana', privacy: 'La tasa USD/DOP se introduce manualmente. Cuadre no envía movimientos ni descripciones a servidores.', state: 'Estado del producto', schema: 'Esquema de datos v4 · Identificador provisional com.marcosfeliz.cuadre', publisher: 'Debe confirmarse el publicador antes del primer build firmado de tienda.',
+    currencyPrivacy: 'Moneda y privacidad', currencyRegion: 'Moneda base: DOP · Región: República Dominicana', privacy: 'La tasa USD/DOP se introduce manualmente. Cuadre no envía movimientos ni descripciones a servidores.', state: 'Estado del producto', schema: 'Esquema de datos v6 · Identificador provisional com.marcosfeliz.cuadre', publisher: 'Debe confirmarse el publicador antes del primer build firmado de tienda.',
   },
   error: { title: 'Cuadre no puede abrir tus datos', protection: 'La aplicación se detuvo para evitar guardar información sin protección.' },
 };

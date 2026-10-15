@@ -4,7 +4,7 @@ export interface Migration {
   sql: string;
 }
 
-export const LATEST_SCHEMA_VERSION = 5;
+export const LATEST_SCHEMA_VERSION = 6;
 
 export const MIGRATIONS: Migration[] = [
   {
@@ -162,7 +162,8 @@ export const MIGRATIONS: Migration[] = [
       BEFORE INSERT ON transactions
       WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
         SELECT 1 FROM transactions existing
-        WHERE existing.recurring_id = NEW.recurring_id
+        WHERE existing.id <> NEW.id
+          AND existing.recurring_id = NEW.recurring_id
           AND existing.recurring_month = NEW.recurring_month
       )
       BEGIN
@@ -199,13 +200,50 @@ export const MIGRATIONS: Migration[] = [
       BEFORE INSERT ON transactions
       WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
         SELECT 1 FROM transactions existing
-        WHERE existing.recurring_id = NEW.recurring_id
+        WHERE existing.id <> NEW.id
+          AND existing.recurring_id = NEW.recurring_id
           AND existing.recurring_month = NEW.recurring_month
       )
       BEGIN
         SELECT RAISE(ABORT, 'mes recurrente ya reservado');
       END;
       CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_update
+      BEFORE UPDATE OF recurring_id, recurring_month, deleted_at ON transactions
+      WHEN NEW.recurring_id IS NOT NULL
+        AND (
+          NEW.recurring_id IS NOT OLD.recurring_id
+          OR NEW.recurring_month IS NOT OLD.recurring_month
+          OR (OLD.deleted_at IS NOT NULL AND NEW.deleted_at IS NULL)
+        )
+        AND EXISTS (
+          SELECT 1 FROM transactions existing
+          WHERE existing.id <> NEW.id
+            AND existing.recurring_id = NEW.recurring_id
+            AND existing.recurring_month = NEW.recurring_month
+        )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
+      END;
+    `,
+  },
+  {
+    version: 6,
+    name: 'repair-recurring-idempotent-upsert-trigger',
+    sql: `
+      DROP TRIGGER IF EXISTS trg_transactions_recurring_reservation_insert;
+      DROP TRIGGER IF EXISTS trg_transactions_recurring_reservation_update;
+      CREATE TRIGGER trg_transactions_recurring_reservation_insert
+      BEFORE INSERT ON transactions
+      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+        SELECT 1 FROM transactions existing
+        WHERE existing.id <> NEW.id
+          AND existing.recurring_id = NEW.recurring_id
+          AND existing.recurring_month = NEW.recurring_month
+      )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
+      END;
+      CREATE TRIGGER trg_transactions_recurring_reservation_update
       BEFORE UPDATE OF recurring_id, recurring_month, deleted_at ON transactions
       WHEN NEW.recurring_id IS NOT NULL
         AND (

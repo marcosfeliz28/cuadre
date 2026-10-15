@@ -2,8 +2,8 @@ import { can, canReadLedger } from '../src/domain/entitlements';
 import { LATEST_SCHEMA_VERSION, MIGRATIONS } from '../src/data/migrations';
 
 describe('arquitectura', () => {
-  test('esquema actual es v5', () => expect(LATEST_SCHEMA_VERSION).toBe(5));
-  test('migraciones están ordenadas', () => expect(MIGRATIONS.map((item) => item.version)).toEqual([1, 2, 3, 4, 5]));
+  test('esquema actual es v6', () => expect(LATEST_SCHEMA_VERSION).toBe(6));
+  test('migraciones están ordenadas', () => expect(MIGRATIONS.map((item) => item.version)).toEqual([1, 2, 3, 4, 5, 6]));
   test('crea libros', () => expect(MIGRATIONS[0]?.sql).toContain('CREATE TABLE IF NOT EXISTS ledgers'));
   test('crea transacciones con checks monetarios', () => expect(MIGRATIONS[0]?.sql).toContain('amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0)'));
   test('crea ImportRow', () => expect(MIGRATIONS[1]?.sql).toContain('CREATE TABLE IF NOT EXISTS import_rows'));

@@ -116,7 +116,7 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
 
   useEffect(() => {
     if (initialized) void refresh();
-  }, [initialized, refresh]);
+  }, [activeLedgerId, activeMonth, initialized, refresh]);
 
   const saveTransaction = useCallback(async (draft: TransactionDraft) => {
     const db = await getDatabase();

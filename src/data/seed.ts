@@ -1,4 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
+import { withSerializedTransaction } from '@/src/data/writeQueue';
 
 type SeedCategory = [string, string, string, string, string, string, string[]];
 
@@ -30,7 +31,7 @@ const businessCategories: SeedCategory[] = [
 
 export async function seedInitialData(db: SQLiteDatabase): Promise<void> {
   const now = new Date().toISOString();
-  await db.withTransactionAsync(async () => {
+  await withSerializedTransaction(db, async () => {
     await db.runAsync('INSERT OR IGNORE INTO ledgers (id, name, created_at) VALUES (?, ?, ?)', 'personal', 'Personal', now);
     await db.runAsync('INSERT OR IGNORE INTO ledgers (id, name, created_at) VALUES (?, ?, ?)', 'business', 'Negocio', now);
     for (const ledgerId of ['personal', 'business']) {

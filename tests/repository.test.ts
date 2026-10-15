@@ -3,6 +3,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { MIGRATIONS } from '../src/data/migrations';
 import { setCategoryArchived, setTransactionDeleted, upsertTransaction } from '../src/data/repository';
+import { seedInitialData } from '../src/data/seed';
 import type { Transaction } from '../src/domain/types';
 
 function databaseAdapter(): { db: SQLiteDatabase; raw: DatabaseSync } {
@@ -89,6 +90,28 @@ describe('repositorio transaccional y aislado por libro', () => {
       upsertTransaction(db, transaction({ id: 'tx-b' })),
     ])).resolves.toHaveLength(2);
     expect(raw.prepare('SELECT COUNT(*) AS count FROM transactions').get()).toMatchObject({ count: 2 });
+    raw.close();
+  });
+
+  test('serializa el sembrado si coincide con un guardado pendiente', async () => {
+    const { db, raw } = databaseAdapter();
+    await expect(Promise.all([
+      upsertTransaction(db, transaction({ id: 'during-seed' })),
+      seedInitialData(db),
+    ])).resolves.toHaveLength(2);
+    expect(raw.prepare("SELECT id FROM transactions WHERE id = 'during-seed'").get())
+      .toMatchObject({ id: 'during-seed' });
+    raw.close();
+  });
+
+  test('permite editar por upsert la misma fila recurrente sin liberar su reserva', async () => {
+    const { db, raw } = databaseAdapter();
+    const recurring = transaction({ id: 'recurring', recurringId: 'rule-1', recurringMonth: '2026-10' });
+    await upsertTransaction(db, recurring);
+    await expect(upsertTransaction(db, { ...recurring, description: 'Editada' })).resolves.toBeUndefined();
+    await expect(upsertTransaction(db, { ...recurring, id: 'duplicate' })).rejects.toThrow('reservado');
+    expect(raw.prepare("SELECT description FROM transactions WHERE id = 'recurring'").get())
+      .toMatchObject({ description: 'Editada' });
     raw.close();
   });
 });

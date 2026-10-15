@@ -2,14 +2,14 @@
 
 ## 1. Resumen
 
-Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 89 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
+Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 92 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
 
 ## 2. Qué se hizo
 
 - Libros Personal y Negocio separados desde la base de datos hasta las agregaciones y pantallas.
 - Movimientos manuales DOP/USD con tasa histórica, reembolsos, edición, cambio de categoría, borrado lógico y deshacer.
 - Totales por categoría, gastos fijos/variables, ingresos y balance original DOP/USD más consolidado DOP.
-- SQLite con migraciones numeradas hasta esquema v5, claves foráneas, restricciones monetarias e idempotencia mensual de recurrentes incluso tras borrado lógico, sin eliminar historial legado.
+- SQLite con migraciones numeradas hasta esquema v6, claves foráneas, restricciones monetarias e idempotencia mensual de recurrentes incluso tras borrado lógico, sin eliminar historial legado y permitiendo el upsert de la misma fila.
 - Tablas y repositorios iniciales para importaciones, filas de importación, recurrentes, presupuestos y ajustes.
 - SQLCipher obligatorio; clave aleatoria de 256 bits en SecureStore y verificación de `PRAGMA cipher_version` antes de migrar.
 - Bloqueo opcional con biometría o código del dispositivo; la navegación no se monta hasta conocer el estado seguro.
@@ -17,7 +17,7 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
 - Textos visibles centralizados con `i18n-js` y locale `es-DO`.
 - Planes FREE/PRO centralizados: el historial de Negocio siempre es legible, las escrituras Pro se restringen y los perfiles EAS internos tienen un desbloqueo explícito que producción desactiva.
 - Configuración EAS para development, preview APK y production; proyecto Expo enlazado a `@marcosfeliz28/cuadre`.
-- Se corrigieron los hallazgos R1–R11 aceptados de las revisiones independientes de ChatGPT Nube y Claude.
+- Se corrigieron los hallazgos R1–R12 aceptados de las revisiones independientes de ChatGPT Nube y Claude; R7 y R8 se reforzaron tras la revisión incremental de `e51aeb9`.
 
 ## 3. Archivos nuevos y modificados
 
@@ -32,9 +32,9 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
 - `src/domain/aggregates.ts`: agregaciones por libro, mes, categoría y moneda.
 - `src/domain/types.ts`: contratos de la Etapa 1.
 - `src/domain/entitlements.ts`: matriz FREE/PRO e interruptor de desarrollo.
-- `src/data/migrations.ts`: esquema SQLite v1-v5.
+- `src/data/migrations.ts`: esquema SQLite v1-v6.
 - `src/data/database.ts`: apertura cifrada, validación SQLCipher y migraciones sin fallback.
-- `src/data/repository.ts`: libros, categorías y movimientos.
+- `src/data/repository.ts`, `src/data/writeQueue.ts`: libros, categorías, movimientos y serialización compartida de todas las escrituras.
 - `src/data/futureRepositories.ts`: contratos persistentes de importación, recurrentes, presupuesto y ajustes.
 - `src/data/seed.ts`: libros y categorías iniciales por libro.
 - `src/context/AppDataContext.tsx`, `src/context/refreshSelection.ts`: coordinación de persistencia y rechazo de resultados obsoletos al cambiar libro o mes.
@@ -86,9 +86,9 @@ PASS tests/aggregates.test.ts
 PASS tests/architecture.test.ts
 
 Test Suites: 8 passed, 8 total
-Tests:       89 passed, 89 total
+Tests:       92 passed, 92 total
 Snapshots:   0 total
-Time:        2.138 s
+Time:        1.731 s
 Ran all test suites.
 ```
 
@@ -132,7 +132,8 @@ Running 21 checks on your project...
 - Build previo de configuración, no candidato: `0bf0d27d-c0f4-4c97-aff5-f565c9e4ec11` (`0d98163`), finalizado pero descartado por ser anterior a las correcciones.
 - Build corregido anterior: `8319923b-8918-4e7a-b885-d0e75cb32f62` (`4b286d0`), finalizado pero reemplazado tras la auditoría de Claude.
 - Build `04b1400a-2c5a-4ad5-8a16-6bbe539a0b8b` (`1eff60f`): **RECHAZADO** tras descubrirse R7, porque las transacciones exclusivas abrían una conexión SQLCipher sin clave.
-- Nuevo build candidato: pendiente de generarse desde el commit que corrige R7–R11; el enlace se añadirá después de finalizar y verificarse la descarga.
+- Build `90485463-a4c9-41d2-8be6-051a18d65eb8` (`e51aeb9`): **CANCELADO Y RECHAZADO** después de la revisión incremental que detectó R7/R8 incompletos y R12.
+- Nuevo build candidato: pendiente de generarse desde el commit que corrige R7–R12; el enlace se añadirá después de finalizar y verificarse la descarga.
 
 ## 6. Qué NO se hizo o quedó pendiente
 
@@ -142,7 +143,7 @@ Running 21 checks on your project...
 - Elegir si el publicador final será persona o empresa y confirmar `com.marcosfeliz.cuadre` antes de tienda.
 - Resolver advertencias de `npm audit`: 41 vulnerabilidades transitivas de producción reportadas; la solución automática propuesta fuerza versiones incompatibles (por ejemplo Expo 44), por lo que no se aplicó `--force`.
 - Etapas 2–8. Las ramas remotas `claude/*` ya existen, pero sus módulos puros no se integraron en Etapa 1: primero deben someterse a diff completo, pruebas y typecheck al llegar a cada etapa.
-- Revisión incremental de ChatGPT Nube sobre el nuevo commit que corrige R7–R11.
+- Revisión incremental final de ChatGPT Nube sobre el nuevo commit que corrige R7–R12.
 
 ## 7. Desviaciones de GUIA.md
 
@@ -208,7 +209,8 @@ Marcos debe completar cualquier autenticación de Apple, aceptar acuerdos pendie
 - Commit base corregido del primer build EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac` (APK ya reemplazado).
 - Revisión independiente actual: `docs/revisiones/REVISION_ETAPA_1.md`; su veredicto sobre `1eff60f` fue RECHAZAR por R7–R11.
 - Correcciones: R1 tasa exacta; R2 parser estricto; R3 bloqueo fail-closed; R5 calendario real; R6 comprobación de SQLCipher.
-- Correcciones R7–R11: misma conexión SQLCipher con cola de escrituras; refrescos ligados a la selección actual; historial de Negocio visible con escrituras separadas; migración v3 preservada; versión tomada de `schema_migrations`.
+- Revisión incremental `e1ac588`: rechazó `e51aeb9` por serialización incompleta del sembrado, falta de lectura al cambiar selección y trigger no idempotente.
+- Correcciones R7–R12: misma conexión SQLCipher con cola única compartida por migración, sembrado, repositorios actuales y futuros; nueva lectura por libro/mes con descarte de obsoletas; historial de Negocio visible con escrituras separadas; migración v3 preservada; versión tomada de `schema_migrations`; upsert recurrente propio permitido sin liberar la reserva.
 - Revisión de la auditoría de Claude: `docs/revisiones/REVISION_CLAUDE_ETAPA_1.md`.
 - Licencia propietaria aislada: `a3f2774`.
 - Repositorio privado: `https://github.com/marcosfeliz28/cuadre`.

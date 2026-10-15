@@ -4,14 +4,14 @@ describe('ajustes y versión del esquema', () => {
   test('lee la versión aplicada desde schema_migrations y no desde settings', async () => {
     const db = {
       getFirstAsync: jest.fn(async (sql: string) => {
-        if (sql.includes('MAX(version)')) return { version: 5 };
+        if (sql.includes('MAX(version)')) return { version: 6 };
         if (sql.includes('FROM settings')) return undefined;
         return undefined;
       }),
     };
 
     const settings = await readAppSettings(db as never);
-    expect(settings.schemaVersion).toBe(5);
+    expect(settings.schemaVersion).toBe(6);
     expect(db.getFirstAsync).toHaveBeenCalledWith(expect.stringContaining('schema_migrations'));
   });
 
@@ -23,7 +23,7 @@ describe('ajustes y versión del esquema', () => {
 
     await writeAppSettings(db as never, {
       baseCurrency: 'DOP', locale: 'es-DO', lockEnabled: false,
-      aiConsent: false, schemaVersion: 5,
+      aiConsent: false, schemaVersion: 6,
     });
 
     const keys = db.runAsync.mock.calls.map((call) => call[1]);
