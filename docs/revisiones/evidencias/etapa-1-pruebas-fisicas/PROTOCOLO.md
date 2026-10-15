@@ -65,6 +65,8 @@ Registrar la base previa y las diferencias esperadas en cada caso para evitar qu
 
 PF-19 a PF-24 ya están exigidos por la revisión vigente. No se inventan interruptores de depuración ni se pide a Marcos extraer claves o manipular datos reales. PC debe publicar un método reproducible, datos sintéticos y evidencia del entorno/artefacto utilizado antes de cada control; si el candidato no permite realizarlo con el medio disponible, marcar `BLOQUEADO` y conservarlo pendiente. Un mock de Node no sustituye el resultado nativo y un artefacto instrumentado separado no se atribuye al APK candidato.
 
+Evidencia estática parcial ya disponible: `docs/revisiones/evidencias/etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md`. Confirma bibliotecas y símbolos SQLCipher empaquetados, pero no cambia PF-20/PF-21 de `PENDIENTE` porque no ejecuta el APK.
+
 | ID | Pasos | Resultado esperado | Resultado real | Evidencia/nota |
 |---|---|---|---|---|
 | PF-19 | En instalación aislada, probar instalación limpia y actualización desde versiones/esquemas anteriores identificados hasta v7. PC prepara la pareja recurrente legada sintética activa+borrada y registra todas sus filas/campos antes y después. Editar las filas permitidas y probar reserva/restauración conflictiva mediante el medio nativo documentado. | La actualización conserva exactamente filas, importes, tasas, vínculos y tombstones. v7 permite la edición propia prevista y rechaza duplicados, cambio a reserva ocupada y restauración conflictiva sin perder historial. No requiere pantalla de recurrentes de Etapa 2. | PENDIENTE | PENDIENTE |
