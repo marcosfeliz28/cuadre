@@ -127,7 +127,9 @@ Running 21 checks on your project...
 - Proyecto: `https://expo.dev/accounts/marcosfeliz28/projects/cuadre`
 - Build previo de configuración, no candidato: `0bf0d27d-c0f4-4c97-aff5-f565c9e4ec11` (`0d98163`), finalizado pero descartado por ser anterior a las correcciones.
 - Build corregido anterior: `8319923b-8918-4e7a-b885-d0e75cb32f62` (`4b286d0`), finalizado pero reemplazado tras la auditoría de Claude.
-- Nuevo build candidato: pendiente de generar desde el commit que incorpora las correcciones de esa auditoría. No instalar el APK anterior como candidato final.
+- Build candidato final: `04b1400a-2c5a-4ad5-8a16-6bbe539a0b8b` (`1eff60f`).
+- Estado: **FINISHED**, completado el 15 de octubre de 2026 a las 07:39:37 UTC, sin error de compilación.
+- APK candidato final: `https://expo.dev/artifacts/eas/9ItxxGsmmUZ9l7Kbqh-hO4j1wET1Ef9fz8-Jv0_2Iuw.apk`.
 
 ## 6. Qué NO se hizo o quedó pendiente
 
@@ -137,7 +139,7 @@ Running 21 checks on your project...
 - Elegir si el publicador final será persona o empresa y confirmar `com.marcosfeliz.cuadre` antes de tienda.
 - Resolver advertencias de `npm audit`: 41 vulnerabilidades transitivas de producción reportadas; la solución automática propuesta fuerza versiones incompatibles (por ejemplo Expo 44), por lo que no se aplicó `--force`.
 - Etapas 2–8. Las ramas remotas `claude/*` ya existen, pero sus módulos puros no se integraron en Etapa 1: primero deben someterse a diff completo, pruebas y typecheck al llegar a cada etapa.
-- Auditoría externa final de Claude para la Etapa 1.
+- Revisión final de ChatGPT Nube sobre `1eff60f` y este informe actualizado.
 
 ## 7. Desviaciones de GUIA.md
 
@@ -158,7 +160,7 @@ Running 21 checks on your project...
 
 ### Android
 
-1. Usar únicamente el enlace del nuevo APK candidato que se añadirá a la sección 5 cuando finalice EAS.
+1. Abrir el [APK candidato final](https://expo.dev/artifacts/eas/9ItxxGsmmUZ9l7Kbqh-hO4j1wET1Ef9fz8-Jv0_2Iuw.apk).
 2. Descargar el archivo y confirmar que Android identifica el paquete `com.marcosfeliz.cuadre`.
 3. En Android, autorizar temporalmente la instalación desde el navegador si el sistema lo solicita.
 4. Instalar Cuadre. No usar Expo Go: SQLCipher y la autenticación nativa requieren este build.
@@ -199,8 +201,10 @@ Marcos debe completar cualquier autenticación de Apple, aceptar acuerdos pendie
 ## Evidencia de versión y revisión
 
 - Commit de implementación corregida: `e6eb0ce`.
-- Commit reconciliado y enviado a EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac`.
+- Commit de correcciones tras auditoría de Claude: `1eff60fbecdba4ff0a5411c6eb9862ddc4142763`.
+- Commit base corregido del primer build EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac` (APK ya reemplazado).
 - Revisión independiente inicial: `docs/revisiones/REVISION_ETAPA_1.md` sobre `a3f2774`.
 - Correcciones: R1 tasa exacta; R2 parser estricto; R3 bloqueo fail-closed; R5 calendario real; R6 comprobación de SQLCipher.
+- Revisión de la auditoría de Claude: `docs/revisiones/REVISION_CLAUDE_ETAPA_1.md`.
 - Licencia propietaria aislada: `a3f2774`.
 - Repositorio privado: `https://github.com/marcosfeliz28/cuadre`.
