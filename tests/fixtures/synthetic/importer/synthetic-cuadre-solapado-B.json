@@ -1,0 +1,13 @@
+{
+  "description": "SINTETICO inventado. Cuadre B 08-10 al 15-10: 75.50+50.00*3+300.00+20.25 = 545.75; ya en A: 75.50 y dos propinas (175.50 en total); nuevas: 50.00+300.00+20.25 = 370.25",
+  "rows": [
+    ["Fecha", "Concepto", "Monto"],
+    ["08/10/2026", "Pedido 2003", "75.50"],
+    ["10/10/2026", "PROPINA", "50.00"],
+    ["10/10/2026", "Propina ", "50.00"],
+    ["10/10/2026", "Propína", "50.00"],
+    ["12/10/2026", "Pedido 2004", "300.00"],
+    ["15/10/2026", "Pedido 2005", "20.25"]
+  ],
+  "expected": { "netMinor": 54575, "dateFrom": "2026-10-08", "dateTo": "2026-10-15", "newMinor": 37025, "hardDuplicates": 3 }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "SINTETICO inventado. Neto esperado calculado a mano: 1200.50+850.00-150.25+2000.00+499.75 = 4400.00",
+  "rows": [
+    ["Cuadre sintético PedidosYa (datos inventados)"],
+    ["Periodo: 01/10/2026 al 07/10/2026"],
+    [],
+    ["Fecha", "Concepto", "Monto"],
+    ["01/10/2026", "Pedido 1001", "RD$ 1,200.50"],
+    ["02/10/2026", "Pedido 1002", "850.00"],
+    ["03/10/2026", "Pedido 1003", "(150.25)"],
+    ["05/10/2026", "Pedido 1004", "2,000.00"],
+    ["07/10/2026", "Pedido 1005", "499.75"],
+    ["", "Total", "4,400.00"]
+  ],
+  "expected": { "headerRowIndex": 3, "candidates": 6, "totalRowIndex": 9, "netMinorWithoutTotal": 440000, "normalMinor": 455025, "refundMinor": 15025, "dateFrom": "2026-10-01", "dateTo": "2026-10-07" }
+}

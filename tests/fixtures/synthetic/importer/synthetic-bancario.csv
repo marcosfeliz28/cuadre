@@ -1,0 +1,7 @@
+Banco Sintético - Estado de cuenta inventado
+Cuenta: 000-SYNTHETIC
+
+Fecha,Descripción,Monto,Moneda
+"05 oct 2026","Supermercado Ejemplo, Sucursal 1","RD$ 1,200.50",DOP
+"06 oct 2026","Cafetería Ejemplo","-85.00",DOP
+"07 oct 2026","Tienda en línea Ejemplo","US$ 20.00",USD
