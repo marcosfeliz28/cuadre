@@ -2,6 +2,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { assertMoneyMinor } from '@/src/domain/money';
 import type { AppSettings, Budget, ImportBatch, ImportRow, RecurringRule } from '@/src/domain/types';
+import { LATEST_SCHEMA_VERSION } from '@/src/data/migrations';
 
 export async function saveImportBatch(db: SQLiteDatabase, item: ImportBatch): Promise<void> {
   assertMoneyMinor(item.totalBaseMinor);
@@ -64,13 +65,16 @@ export async function writeSetting(db: SQLiteDatabase, key: string, value: unkno
 }
 
 export async function readAppSettings(db: SQLiteDatabase): Promise<AppSettings> {
+  const migration = await db.getFirstAsync<{ version: number | null }>(
+    'SELECT MAX(version) AS version FROM schema_migrations',
+  );
   return {
     baseCurrency: 'DOP',
     locale: 'es-DO',
     lockEnabled: await readSetting<boolean>(db, 'lockEnabled') ?? false,
     aiConsent: await readSetting<boolean>(db, 'aiConsent') ?? false,
     lastBackupAt: await readSetting<string | null>(db, 'lastBackupAt') ?? undefined,
-    schemaVersion: await readSetting<number>(db, 'schemaVersion') ?? 3,
+    schemaVersion: migration?.version ?? LATEST_SCHEMA_VERSION,
   };
 }
 
@@ -81,6 +85,5 @@ export async function writeAppSettings(db: SQLiteDatabase, settings: AppSettings
     await writeSetting(db, 'lockEnabled', settings.lockEnabled);
     await writeSetting(db, 'aiConsent', settings.aiConsent);
     await writeSetting(db, 'lastBackupAt', settings.lastBackupAt ?? null);
-    await writeSetting(db, 'schemaVersion', settings.schemaVersion);
   });
 }

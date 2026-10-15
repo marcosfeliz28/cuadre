@@ -15,7 +15,7 @@ function migratedDatabase(): DatabaseSync {
 }
 
 describe('migraciones SQLite reales', () => {
-  test('las cuatro migraciones se ejecutan en orden sobre SQLite', () => {
+  test('las cinco migraciones se ejecutan en orden sobre SQLite', () => {
     const db = migratedDatabase();
     const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all() as Array<{ name: string }>;
     expect(tables.map((row) => row.name)).toEqual(expect.arrayContaining([
@@ -60,6 +60,33 @@ describe('migraciones SQLite reales', () => {
     insert.run('one', 'deleted');
     expect(() => insert.run('two', null)).toThrow();
     expect(() => db.prepare('UPDATE transactions SET deleted_at = NULL WHERE id = ?').run('one')).not.toThrow();
+    db.close();
+  });
+
+  test('migra desde v3 sin borrar el historial duplicado permitido anteriormente', () => {
+    const db = new DatabaseSync(':memory:');
+    db.exec('PRAGMA foreign_keys = ON');
+    for (const migration of MIGRATIONS.slice(0, 3)) db.exec(migration.sql);
+    db.prepare('INSERT INTO ledgers (id, name, created_at) VALUES (?, ?, ?)')
+      .run('personal', 'Personal', '2026-10-15T00:00:00Z');
+    db.prepare(`INSERT INTO categories
+      (id, ledger_id, flow, kind, name, icon, color, keywords_json, is_archived)
+      VALUES ('food', 'personal', 'expense', 'variable', 'Comida', 'x', '#EA580C', '[]', 0)`).run();
+    const insert = db.prepare(`INSERT INTO transactions
+      (id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
+       amount_base_minor, category_id, description, source, is_refund,
+       recurring_id, recurring_month, created_at, updated_at, deleted_at)
+      VALUES (?, 'personal', 'expense', '2026-10-01', 'DOP', 100, 1000000, 100,
+       'food', '', 'manual', 0, 'rule-legacy', '2026-10', 'now', 'now', ?)`);
+    insert.run('deleted-legacy', 'deleted');
+    insert.run('active-legacy', null);
+
+    expect(() => db.exec(MIGRATIONS[3]!.sql)).not.toThrow();
+    expect(() => db.exec(MIGRATIONS[4]!.sql)).not.toThrow();
+    const rows = db.prepare("SELECT id FROM transactions WHERE recurring_id = 'rule-legacy'").all();
+    expect(rows).toHaveLength(2);
+    expect(() => insert.run('third', null)).toThrow();
+    expect(() => db.prepare("UPDATE transactions SET deleted_at = NULL WHERE id = 'deleted-legacy'").run()).toThrow();
     db.close();
   });
 

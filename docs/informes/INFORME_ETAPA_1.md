@@ -2,22 +2,22 @@
 
 ## 1. Resumen
 
-Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 81 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
+Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 89 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
 
 ## 2. Qué se hizo
 
 - Libros Personal y Negocio separados desde la base de datos hasta las agregaciones y pantallas.
 - Movimientos manuales DOP/USD con tasa histórica, reembolsos, edición, cambio de categoría, borrado lógico y deshacer.
 - Totales por categoría, gastos fijos/variables, ingresos y balance original DOP/USD más consolidado DOP.
-- SQLite con migraciones numeradas hasta esquema v4, claves foráneas, restricciones monetarias e idempotencia mensual de recurrentes incluso tras borrado lógico.
+- SQLite con migraciones numeradas hasta esquema v5, claves foráneas, restricciones monetarias e idempotencia mensual de recurrentes incluso tras borrado lógico, sin eliminar historial legado.
 - Tablas y repositorios iniciales para importaciones, filas de importación, recurrentes, presupuestos y ajustes.
 - SQLCipher obligatorio; clave aleatoria de 256 bits en SecureStore y verificación de `PRAGMA cipher_version` antes de migrar.
 - Bloqueo opcional con biometría o código del dispositivo; la navegación no se monta hasta conocer el estado seguro.
 - Categorías iniciales propias para Personal y Negocio, más creación, archivo y restauración.
 - Textos visibles centralizados con `i18n-js` y locale `es-DO`.
-- Planes FREE/PRO centralizados mediante `can(feature)` e interruptor temporal de desarrollo.
+- Planes FREE/PRO centralizados: el historial de Negocio siempre es legible, las escrituras Pro se restringen y los perfiles EAS internos tienen un desbloqueo explícito que producción desactiva.
 - Configuración EAS para development, preview APK y production; proyecto Expo enlazado a `@marcosfeliz28/cuadre`.
-- Se corrigieron los hallazgos R1, R2, R3, R5 y R6 de la revisión inicial y los hallazgos de seguridad/consistencia aceptados de la auditoría de Claude.
+- Se corrigieron los hallazgos R1–R11 aceptados de las revisiones independientes de ChatGPT Nube y Claude.
 
 ## 3. Archivos nuevos y modificados
 
@@ -32,12 +32,12 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
 - `src/domain/aggregates.ts`: agregaciones por libro, mes, categoría y moneda.
 - `src/domain/types.ts`: contratos de la Etapa 1.
 - `src/domain/entitlements.ts`: matriz FREE/PRO e interruptor de desarrollo.
-- `src/data/migrations.ts`: esquema SQLite v1-v4.
+- `src/data/migrations.ts`: esquema SQLite v1-v5.
 - `src/data/database.ts`: apertura cifrada, validación SQLCipher y migraciones sin fallback.
 - `src/data/repository.ts`: libros, categorías y movimientos.
 - `src/data/futureRepositories.ts`: contratos persistentes de importación, recurrentes, presupuesto y ajustes.
 - `src/data/seed.ts`: libros y categorías iniciales por libro.
-- `src/context/AppDataContext.tsx`: coordinación de persistencia y estado visible.
+- `src/context/AppDataContext.tsx`, `src/context/refreshSelection.ts`: coordinación de persistencia y rechazo de resultados obsoletos al cambiar libro o mes.
 - `src/context/SecurityContext.tsx`: bloqueo fail-closed y retorno desde segundo plano.
 - `src/features/home/HomeScreen.tsx`: selector de libro/mes, pestañas, gráfico y balances.
 - `src/features/transactions/TransactionModal.tsx`: formulario DOP/USD y reembolsos.
@@ -48,7 +48,7 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
 - `tests/repository.test.ts`: atomicidad, categorías archivadas y aislamiento por libro.
 - `tests/aggregates.test.ts`: libros, meses, categorías, monedas y fechas imposibles.
 - `tests/migrations.test.ts`: ejecución real del SQL en `node:sqlite` y restricciones.
-- `tests/architecture.test.ts`: esquema y permisos FREE/PRO.
+- `tests/architecture.test.ts`, `tests/refreshSelection.test.ts`, `tests/futureRepositories.test.ts`: esquema, permisos, carreras de refresco y versión aplicada.
 - `tests/fixtures/README.md`: ubicación reservada para casos anonimizados aportados por Marcos.
 - `README.md`: comandos locales y EAS.
 - `AGENTS.md`, `docs/DECISIONES_V3_2.md`, `docs/REPARTO_TRABAJO.md`: reglas, decisiones y reparto con Claude.
@@ -76,15 +76,19 @@ Entorno: Windows, Node `v24.21.0`, npm `12.2.0`.
 - Salida real:
 
 ```text
-PASS tests/migrations.test.ts
+PASS tests/futureRepositories.test.ts
+PASS tests/refreshSelection.test.ts
+PASS tests/database.test.ts
+PASS tests/repository.test.ts
 PASS tests/money.test.ts
-PASS tests/architecture.test.ts
+PASS tests/migrations.test.ts
 PASS tests/aggregates.test.ts
+PASS tests/architecture.test.ts
 
-Test Suites: 6 passed, 6 total
-Tests:       81 passed, 81 total
+Test Suites: 8 passed, 8 total
+Tests:       89 passed, 89 total
 Snapshots:   0 total
-Time:        4.121 s
+Time:        2.138 s
 Ran all test suites.
 ```
 
@@ -115,19 +119,20 @@ Running 21 checks on your project...
 ### Empaquetado JavaScript Android
 
 - Comando ejecutado: `npx expo export --platform android --output-dir dist-validation`
-- Resultado real: `Android Bundled`, 1,706 módulos, bundle Hermes de 3.6 MB, código de salida `0`.
+- Resultado real: `Android Bundled`, 1,707 módulos, bundle Hermes de 3.7 MB, código de salida `0`.
 
 ### Empaquetado JavaScript iOS
 
 - Comando ejecutado: `npx expo export --platform ios --output-dir dist-validation-ios`
-- Resultado real: `iOS Bundled`, 1,581 módulos, bundle Hermes de 3.4 MB, código de salida `0`.
+- Resultado real: `iOS Bundled`, 1,582 módulos, bundle Hermes de 3.4 MB, código de salida `0`.
 
 ### EAS Build Android
 
 - Proyecto: `https://expo.dev/accounts/marcosfeliz28/projects/cuadre`
 - Build previo de configuración, no candidato: `0bf0d27d-c0f4-4c97-aff5-f565c9e4ec11` (`0d98163`), finalizado pero descartado por ser anterior a las correcciones.
 - Build corregido anterior: `8319923b-8918-4e7a-b885-d0e75cb32f62` (`4b286d0`), finalizado pero reemplazado tras la auditoría de Claude.
-- Nuevo build candidato: pendiente de generar desde el commit que incorpora las correcciones de esa auditoría. No instalar el APK anterior como candidato final.
+- Build `04b1400a-2c5a-4ad5-8a16-6bbe539a0b8b` (`1eff60f`): **RECHAZADO** tras descubrirse R7, porque las transacciones exclusivas abrían una conexión SQLCipher sin clave.
+- Nuevo build candidato: pendiente de generarse desde el commit que corrige R7–R11; el enlace se añadirá después de finalizar y verificarse la descarga.
 
 ## 6. Qué NO se hizo o quedó pendiente
 
@@ -137,7 +142,7 @@ Running 21 checks on your project...
 - Elegir si el publicador final será persona o empresa y confirmar `com.marcosfeliz.cuadre` antes de tienda.
 - Resolver advertencias de `npm audit`: 41 vulnerabilidades transitivas de producción reportadas; la solución automática propuesta fuerza versiones incompatibles (por ejemplo Expo 44), por lo que no se aplicó `--force`.
 - Etapas 2–8. Las ramas remotas `claude/*` ya existen, pero sus módulos puros no se integraron en Etapa 1: primero deben someterse a diff completo, pruebas y typecheck al llegar a cada etapa.
-- Auditoría externa final de Claude para la Etapa 1.
+- Revisión incremental de ChatGPT Nube sobre el nuevo commit que corrige R7–R11.
 
 ## 7. Desviaciones de GUIA.md
 
@@ -158,7 +163,7 @@ Running 21 checks on your project...
 
 ### Android
 
-1. Usar únicamente el enlace del nuevo APK candidato que se añadirá a la sección 5 cuando finalice EAS.
+1. Esperar el enlace del nuevo APK candidato; el APK de `1eff60f` fue rechazado y no debe usarse para aprobación.
 2. Descargar el archivo y confirmar que Android identifica el paquete `com.marcosfeliz.cuadre`.
 3. En Android, autorizar temporalmente la instalación desde el navegador si el sistema lo solicita.
 4. Instalar Cuadre. No usar Expo Go: SQLCipher y la autenticación nativa requieren este build.
@@ -198,9 +203,12 @@ Marcos debe completar cualquier autenticación de Apple, aceptar acuerdos pendie
 
 ## Evidencia de versión y revisión
 
-- Commit de implementación corregida: `e6eb0ce`.
-- Commit reconciliado y enviado a EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac`.
-- Revisión independiente inicial: `docs/revisiones/REVISION_ETAPA_1.md` sobre `a3f2774`.
+- Commit de implementación corregida inicial: `e6eb0ce`.
+- Commit de correcciones tras auditoría de Claude: `1eff60fbecdba4ff0a5411c6eb9862ddc4142763`.
+- Commit base corregido del primer build EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac` (APK ya reemplazado).
+- Revisión independiente actual: `docs/revisiones/REVISION_ETAPA_1.md`; su veredicto sobre `1eff60f` fue RECHAZAR por R7–R11.
 - Correcciones: R1 tasa exacta; R2 parser estricto; R3 bloqueo fail-closed; R5 calendario real; R6 comprobación de SQLCipher.
+- Correcciones R7–R11: misma conexión SQLCipher con cola de escrituras; refrescos ligados a la selección actual; historial de Negocio visible con escrituras separadas; migración v3 preservada; versión tomada de `schema_migrations`.
+- Revisión de la auditoría de Claude: `docs/revisiones/REVISION_CLAUDE_ETAPA_1.md`.
 - Licencia propietaria aislada: `a3f2774`.
 - Repositorio privado: `https://github.com/marcosfeliz28/cuadre`.

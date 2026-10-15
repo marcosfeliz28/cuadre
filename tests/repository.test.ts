@@ -25,10 +25,10 @@ function databaseAdapter(): { db: SQLiteDatabase; raw: DatabaseSync } {
       const result = raw.prepare(sql).run(...params);
       return { changes: Number(result.changes), lastInsertRowId: Number(result.lastInsertRowid) };
     },
-    withExclusiveTransactionAsync: async (task: (txn: SQLiteDatabase) => Promise<void>) => {
+    withTransactionAsync: async (task: () => Promise<void>) => {
       raw.exec('BEGIN IMMEDIATE');
       try {
-        await task(adapter as unknown as SQLiteDatabase);
+        await task();
         raw.exec('COMMIT');
       } catch (error) {
         raw.exec('ROLLBACK');
@@ -79,6 +79,16 @@ describe('repositorio transaccional y aislado por libro', () => {
     await expect(setTransactionDeleted(db, 'business', 'tx-1', true)).rejects.toThrow('no encontrado');
     await expect(setCategoryArchived(db, 'business', 'personal-active', true)).rejects.toThrow('no encontrada');
     expect(raw.prepare('SELECT deleted_at FROM transactions WHERE id = ?').get('tx-1')).toMatchObject({ deleted_at: null });
+    raw.close();
+  });
+
+  test('serializa dos escrituras concurrentes sobre la conexión cifrada compartida', async () => {
+    const { db, raw } = databaseAdapter();
+    await expect(Promise.all([
+      upsertTransaction(db, transaction({ id: 'tx-a' })),
+      upsertTransaction(db, transaction({ id: 'tx-b' })),
+    ])).resolves.toHaveLength(2);
+    expect(raw.prepare('SELECT COUNT(*) AS count FROM transactions').get()).toMatchObject({ count: 2 });
     raw.close();
   });
 });

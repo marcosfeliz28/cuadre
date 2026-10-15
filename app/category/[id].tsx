@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { useAppData } from '@/src/context/AppDataContext';
+import { canWriteLedger } from '@/src/domain/entitlements';
 import { formatMoney } from '@/src/domain/money';
 import type { Transaction } from '@/src/domain/types';
 import { TransactionModal } from '@/src/features/transactions/TransactionModal';
@@ -11,11 +12,12 @@ import { t } from '@/src/i18n';
 
 export default function CategoryRoute(): React.JSX.Element {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { categories, transactions, deleteTransaction, restoreTransaction } = useAppData();
+  const { categories, transactions, activeLedgerId, deleteTransaction, restoreTransaction } = useAppData();
   const category = categories.find((item) => item.id === id);
   const items = useMemo(() => transactions.filter((item) => item.categoryId === id), [id, transactions]);
   const [modalVisible, setModalVisible] = useState(false);
   const [editing, setEditing] = useState<Transaction>();
+  const mayWrite = canWriteLedger(activeLedgerId);
 
   if (!category) return <View style={styles.empty}><Text style={styles.emptyTitle}>{t('category.missing')}</Text></View>;
 
@@ -51,14 +53,14 @@ export default function CategoryRoute(): React.JSX.Element {
               <Text style={styles.description}>{item.description || t('category.noDescription')}</Text>
               <Text style={styles.date}>{item.date}{item.isRefund ? ` · ${t('category.refund')}` : ''}</Text>
             </View>
-            <View style={styles.actions}>
+            {mayWrite && <View style={styles.actions}>
               <Pressable accessibilityLabel={t('common.edit')} onPress={() => { setEditing(item); setModalVisible(true); }}><Ionicons name="create-outline" size={23} color="#2563EB" /></Pressable>
               <Pressable accessibilityLabel={t('common.remove')} onPress={() => requestDelete(item)}><Ionicons name="trash-outline" size={22} color="#DC2626" /></Pressable>
-            </View>
+            </View>}
           </View>
         ))}
       </ScrollView>
-      <Pressable style={styles.fab} onPress={() => { setEditing(undefined); setModalVisible(true); }}><Ionicons name="add" size={28} color="#FFF" /></Pressable>
+      {mayWrite && <Pressable style={styles.fab} onPress={() => { setEditing(undefined); setModalVisible(true); }}><Ionicons name="add" size={28} color="#FFF" /></Pressable>}
       <TransactionModal
         visible={modalVisible}
         flow={category.flow}

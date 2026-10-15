@@ -4,7 +4,7 @@ export interface Migration {
   sql: string;
 }
 
-export const LATEST_SCHEMA_VERSION = 4;
+export const LATEST_SCHEMA_VERSION = 5;
 
 export const MIGRATIONS: Migration[] = [
   {
@@ -135,10 +135,9 @@ export const MIGRATIONS: Migration[] = [
     version: 4,
     name: 'recurring-restore-safety-and-month-validation',
     sql: `
-      DROP INDEX IF EXISTS idx_recurring_one_per_month;
-      CREATE UNIQUE INDEX idx_recurring_one_per_month
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_recurring_one_per_month
         ON transactions (recurring_id, recurring_month)
-        WHERE recurring_id IS NOT NULL;
+        WHERE recurring_id IS NOT NULL AND deleted_at IS NULL;
       CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_month_insert
       BEFORE INSERT ON transactions
       WHEN (NEW.recurring_id IS NULL) <> (NEW.recurring_month IS NULL)
@@ -158,6 +157,70 @@ export const MIGRATIONS: Migration[] = [
         ))
       BEGIN
         SELECT RAISE(ABORT, 'recurring_month inválido');
+      END;
+      CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_insert
+      BEFORE INSERT ON transactions
+      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+        SELECT 1 FROM transactions existing
+        WHERE existing.recurring_id = NEW.recurring_id
+          AND existing.recurring_month = NEW.recurring_month
+      )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
+      END;
+      CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_update
+      BEFORE UPDATE OF recurring_id, recurring_month, deleted_at ON transactions
+      WHEN NEW.recurring_id IS NOT NULL
+        AND (
+          NEW.recurring_id IS NOT OLD.recurring_id
+          OR NEW.recurring_month IS NOT OLD.recurring_month
+          OR (OLD.deleted_at IS NOT NULL AND NEW.deleted_at IS NULL)
+        )
+        AND EXISTS (
+          SELECT 1 FROM transactions existing
+          WHERE existing.id <> NEW.id
+            AND existing.recurring_id = NEW.recurring_id
+            AND existing.recurring_month = NEW.recurring_month
+        )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
+      END;
+    `,
+  },
+  {
+    version: 5,
+    name: 'repair-recurring-index-without-history-loss',
+    sql: `
+      DROP INDEX IF EXISTS idx_recurring_one_per_month;
+      CREATE UNIQUE INDEX idx_recurring_one_per_month
+        ON transactions (recurring_id, recurring_month)
+        WHERE recurring_id IS NOT NULL AND deleted_at IS NULL;
+      CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_insert
+      BEFORE INSERT ON transactions
+      WHEN NEW.recurring_id IS NOT NULL AND EXISTS (
+        SELECT 1 FROM transactions existing
+        WHERE existing.recurring_id = NEW.recurring_id
+          AND existing.recurring_month = NEW.recurring_month
+      )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
+      END;
+      CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_reservation_update
+      BEFORE UPDATE OF recurring_id, recurring_month, deleted_at ON transactions
+      WHEN NEW.recurring_id IS NOT NULL
+        AND (
+          NEW.recurring_id IS NOT OLD.recurring_id
+          OR NEW.recurring_month IS NOT OLD.recurring_month
+          OR (OLD.deleted_at IS NOT NULL AND NEW.deleted_at IS NULL)
+        )
+        AND EXISTS (
+          SELECT 1 FROM transactions existing
+          WHERE existing.id <> NEW.id
+            AND existing.recurring_id = NEW.recurring_id
+            AND existing.recurring_month = NEW.recurring_month
+        )
+      BEGIN
+        SELECT RAISE(ABORT, 'mes recurrente ya reservado');
       END;
     `,
   },

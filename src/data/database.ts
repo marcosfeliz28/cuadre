@@ -43,9 +43,11 @@ async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
     throw new Error(`La base usa el esquema ${current}, superior al compatible ${LATEST_SCHEMA_VERSION}`);
   }
   for (const migration of MIGRATIONS.filter((item) => item.version > current)) {
-    await db.withExclusiveTransactionAsync(async (txn) => {
-      await txn.execAsync(migration.sql);
-      await txn.runAsync(
+    // SQLCipher keys are connection-local. Keep migrations on the already-keyed
+    // connection instead of opening Expo SQLite's separate exclusive connection.
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(migration.sql);
+      await db.runAsync(
         'INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)',
         migration.version,
         migration.name,

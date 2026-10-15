@@ -16,7 +16,7 @@ function fakeDatabase(getFirstAsync: jest.Mock) {
     execAsync: jest.fn().mockResolvedValue(undefined),
     getFirstAsync,
     runAsync: jest.fn().mockResolvedValue({ changes: 1 }),
-    withExclusiveTransactionAsync: jest.fn(),
+    withTransactionAsync: jest.fn(),
     closeAsync: jest.fn().mockResolvedValue(undefined),
   };
 }
@@ -62,7 +62,7 @@ describe('apertura segura de la base', () => {
     const db = fakeDatabase(jest.fn(async (sql: string) => {
       if (sql.includes('cipher_version')) return { cipher_version: '4.6.1' };
       if (sql.includes('sqlite_master')) return { count: 0 };
-      if (sql.includes('MAX(version)')) return { version: 4 };
+      if (sql.includes('MAX(version)')) return { version: 5 };
       return null;
     }));
     mockOpenDatabaseAsync.mockResolvedValue(db);
@@ -73,5 +73,22 @@ describe('apertura segura de la base', () => {
       '0a'.repeat(32),
       { keychainAccessible: 'WHEN_UNLOCKED_THIS_DEVICE_ONLY' },
     );
+  });
+
+  test('ejecuta migraciones en la misma conexión que recibió la clave', async () => {
+    mockGetItemAsync.mockResolvedValue('0a'.repeat(32));
+    const db = fakeDatabase(jest.fn(async (sql: string) => {
+      if (sql.includes('cipher_version')) return { cipher_version: '4.6.1' };
+      if (sql.includes('sqlite_master')) return { count: 0 };
+      if (sql.includes('MAX(version)')) return { version: 0 };
+      return null;
+    }));
+    db.withTransactionAsync.mockImplementation(async (task: () => Promise<void>) => task());
+    mockOpenDatabaseAsync.mockResolvedValue(db);
+    const { getDatabase } = require('../src/data/database') as typeof import('../src/data/database');
+
+    await expect(getDatabase()).resolves.toBe(db);
+    expect(db.withTransactionAsync).toHaveBeenCalledTimes(5);
+    expect(db.execAsync).toHaveBeenCalledWith(expect.stringContaining('CREATE TABLE IF NOT EXISTS ledgers'));
   });
 });
