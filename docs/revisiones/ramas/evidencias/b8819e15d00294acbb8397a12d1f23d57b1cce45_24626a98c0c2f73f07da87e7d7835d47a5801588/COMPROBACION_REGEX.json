@@ -1,0 +1,97 @@
+{
+  "repository": "marcosfeliz28/cuadre",
+  "commit_sha": "b8819e15d00294acbb8397a12d1f23d57b1cce45",
+  "source_path": "src/domain/parser/index.ts",
+  "source_blob_sha": "20f9af3a57fcd18455f0de294d14d90ecf62ff14",
+  "currency_token_source": "(?:rd\\\\$|us\\\\$|usd|dop|rd|\\\\$)",
+  "pattern_template_source": "(?:(?<=^|[\\\\s(:;,])(?:${CURRENCY_TOKEN}\\\\s?)?|(?<=${CURRENCY_TOKEN}\\\\s?))(?:-|\\\\u2212\\\\s?)(?:${CURRENCY_TOKEN}\\\\s?)?\\\\d[\\\\d.,]*",
+  "expanded_pattern": "(?:(?<=^|[\\s(:;,])(?:(?:rd\\$|us\\$|usd|dop|rd|\\$)\\s?)?|(?<=(?:rd\\$|us\\$|usd|dop|rd|\\$)\\s?))(?:-|\\u2212\\s?)(?:(?:rd\\$|us\\$|usd|dop|rd|\\$)\\s?)?\\d[\\d.,]*",
+  "flags": "giu",
+  "method": "CURRENCY_TOKEN and RegExp template decoded from exact GitHub source, then evaluated with JavaScript RegExp in the functions tool isolate. Not a run of parseNaturalInput, Jest, Node, Hermes or a native app.",
+  "results": [
+    {
+      "input": "Gasté -100 en taxi",
+      "matches": [
+        {
+          "text": "-100",
+          "start": 6,
+          "end": 10
+        }
+      ]
+    },
+    {
+      "input": "Gasté -USD100 en taxi",
+      "matches": [
+        {
+          "text": "-USD100",
+          "start": 6,
+          "end": 13
+        }
+      ]
+    },
+    {
+      "input": "Gasté -US$ 100 en taxi",
+      "matches": [
+        {
+          "text": "-US$ 100",
+          "start": 6,
+          "end": 14
+        }
+      ]
+    },
+    {
+      "input": "Gasté -US$  100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté -US$\t\t100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté -RD$  100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté −  US$100 en taxi",
+      "matches": []
+    },
+    {
+      "input": "Gasté USD -100 en taxi",
+      "matches": [
+        {
+          "text": "USD -100",
+          "start": 6,
+          "end": 14
+        }
+      ]
+    },
+    {
+      "input": "Gasté US$-100 en taxi",
+      "matches": [
+        {
+          "text": "US$-100",
+          "start": 6,
+          "end": 13
+        }
+      ]
+    },
+    {
+      "input": "Gasté -USD100 en taxi y 200 en comida",
+      "matches": [
+        {
+          "text": "-USD100",
+          "start": 6,
+          "end": 13
+        }
+      ]
+    },
+    {
+      "input": "Taxi - US$ 100",
+      "matches": []
+    },
+    {
+      "input": "Llamé al 809-555-1234 y gasté 50",
+      "matches": []
+    }
+  ]
+}
