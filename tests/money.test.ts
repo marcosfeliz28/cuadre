@@ -1,6 +1,6 @@
 import {
-  convertToBaseMinor, DOP_RATE_MICROS, formatMoney, formatRateMicros, parseAmountToMinor, rateToMicros,
-  signedBaseAmount,
+  convertToBaseMinor, DOP_RATE_MICROS, formatMinorForInput, formatMoney, formatRateMicros,
+  parseAmountToMinor, rateToMicros, signedBaseAmount,
 } from '../src/domain/money';
 
 describe('money', () => {
@@ -8,7 +8,7 @@ describe('money', () => {
     ['200', 20_000],
     ['1,200.50', 120_050],
     ['1.200,50', 120_050],
-    ['RD$ 18,000', 1_800_000],
+    ['RD$ 18,000.00', 1_800_000],
     ['US$50.25', 5_025],
     ['0.01', 1],
   ])('parsea %s a centavos', (text, expected) => {
@@ -17,8 +17,31 @@ describe('money', () => {
 
   test('rechaza texto vacío', () => expect(() => parseAmountToMinor('')).toThrow());
   test('rechaza texto sin número', () => expect(() => parseAmountToMinor('pesos')).toThrow());
-  test.each(['-100', '+100', 'abc200', '200abc', '1,2,3', '1.00.00'])('rechaza monto inválido %s', (text) => {
+  test.each([
+    '-100', '+100', 'abc200', '200abc', '1,2,3', '1.00.00',
+    '1,200', '1.200', '10,555', '10.555', 'RD$ 10.555',
+  ])('rechaza monto inválido o ambiguo %s', (text) => {
     expect(() => parseAmountToMinor(text)).toThrow();
+  });
+  test.each([
+    ['1200', 120_000],
+    ['1,200.00', 120_000],
+    ['1.200,00', 120_000],
+    ['10555', 1_055_500],
+    ['10,555.00', 1_055_500],
+    ['10.555,00', 1_055_500],
+  ])('acepta intención explícita %s', (text, expected) => {
+    expect(parseAmountToMinor(text)).toBe(expected);
+  });
+  test.each([
+    [0, '0.00'],
+    [1, '0.01'],
+    [120_050, '1200.50'],
+    [9_000_000_000_000, '90000000000.00'],
+  ])('formatea %s centavos para edición sin flotantes', (minor, expected) => {
+    const formatted = formatMinorForInput(minor as number);
+    expect(formatted).toBe(expected);
+    expect(parseAmountToMinor(formatted)).toBe(minor);
   });
   test('DOP conserva el monto', () => expect(convertToBaseMinor(20_000, DOP_RATE_MICROS)).toBe(20_000));
   test('convierte USD a DOP con tasa entera', () => expect(convertToBaseMinor(10_000, 60_500_000)).toBe(605_000));

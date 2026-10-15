@@ -20,6 +20,13 @@ export function parseAmountToMinor(input: string): number {
   cleaned = cleaned.replace(/\s*(?:USD|DOP)$/i, '');
   if (!cleaned || !/^[0-9., ]+$/.test(cleaned)) throw new Error('Monto inválido');
 
+  // Con un único separador y tres cifras no se puede distinguir de forma segura
+  // entre miles y una entrada decimal con precisión no admitida. Se exige que el
+  // usuario haga explícita su intención: 10555/10,555.00 o 10.55.
+  if (/^\d{1,3}[.,]\d{3}$/.test(cleaned)) {
+    throw new Error('Monto ambiguo: escribe los miles sin separador o añade .00');
+  }
+
   let integerDigits: string;
   let decimalPart = '';
   const plain = /^\d+$/;
@@ -92,5 +99,14 @@ export function formatMoney(amountMinor: number, currency: Currency = 'DOP'): st
     currency,
     minimumFractionDigits: 2,
   }).format(amountMinor / 100);
+}
+
+/** Valor decimal exacto para volver a cargar un campo editable, sin usar punto flotante. */
+export function formatMinorForInput(amountMinor: number): string {
+  assertMoneyMinor(amountMinor);
+  const value = BigInt(amountMinor);
+  const whole = value / 100n;
+  const cents = String(value % 100n).padStart(2, '0');
+  return `${whole}.${cents}`;
 }
 

@@ -3,7 +3,9 @@ import {
   Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View,
 } from 'react-native';
 
-import { DOP_RATE_MICROS, formatRateMicros, parseAmountToMinor, rateToMicros } from '@/src/domain/money';
+import {
+  DOP_RATE_MICROS, formatMinorForInput, formatRateMicros, parseAmountToMinor, rateToMicros,
+} from '@/src/domain/money';
 import { assertAccountingDate, localAccountingDate } from '@/src/domain/date';
 import type { Currency, Flow, Transaction } from '@/src/domain/types';
 import { useAppData } from '@/src/context/AppDataContext';
@@ -34,7 +36,7 @@ export function TransactionModal({ visible, flow, initial, lockedCategoryId, onC
 
   useEffect(() => {
     if (!visible) return;
-    setAmount(initial ? (initial.amountMinor / 100).toFixed(2) : '');
+    setAmount(initial ? formatMinorForInput(initial.amountMinor) : '');
     setCurrency(initial?.currency ?? 'DOP');
     setRate(initial?.currency === 'USD' ? formatRateMicros(initial.fxRateMicros) : '');
     setDate(initial?.date ?? localAccountingDate());

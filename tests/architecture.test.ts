@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { can, canReadLedger } from '../src/domain/entitlements';
 import { LATEST_SCHEMA_VERSION, MIGRATIONS } from '../src/data/migrations';
 
@@ -18,5 +21,10 @@ describe('arquitectura', () => {
   test('pro incluye negocio', () => expect(can('PRO', 'businessLedger')).toBe(true));
   test('pro incluye importación', () => expect(can('PRO', 'spreadsheetImport')).toBe(true));
   test('pro incluye IA futura', () => expect(can('PRO', 'cloudAi')).toBe(true));
+  test('el formulario delega el formateo monetario a money.ts', () => {
+    const source = readFileSync(join(process.cwd(), 'src/features/transactions/TransactionModal.tsx'), 'utf8');
+    expect(source).toContain('formatMinorForInput(initial.amountMinor)');
+    expect(source).not.toContain('.toFixed(');
+  });
 });
 
