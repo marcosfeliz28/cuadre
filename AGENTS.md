@@ -24,3 +24,11 @@ App nativa de finanzas para iPhone y Android con Expo, React Native, TypeScript 
 - Escribe `docs/informes/INFORME_ETAPA_N.md` con salidas reales y el hash del commit revisado.
 - No crees cuentas, pagues, publiques ni generes credenciales en nombre del usuario.
 
+## Revisión obligatoria de ramas claude/*
+
+- Toda rama `claude/*` pasa la revisión independiente completa de ChatGPT nube; el autor no exime de comprobaciones.
+- La entrega debe identificar el SHA exacto de cabecera y el SHA de base, aportar el diff completo y los comandos con su salida real de pruebas/checks relevantes para esa versión.
+- Si falta evidencia, la rama permanece no aprobada y el revisor identifica exactamente qué falta. No basta afirmar que las pruebas pasaron.
+- Una aprobación corresponde únicamente a la versión revisada. Un cambio posterior requiere nueva revisión.
+- Se aplican los mismos controles de dinero, persistencia, libros, seguridad, pruebas y alcance que a las ramas del constructor.
+- Las revisiones de ramas se guardan en la rama predeterminada, bajo `docs/revisiones/ramas/`, para no modificar la cabecera de la rama revisada.
