@@ -1,5 +1,5 @@
 import * as Crypto from 'expo-crypto';
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
 import { localAccountingDate } from '@/src/domain/date';
 import { convertToBaseMinor, DOP_RATE_MICROS } from '@/src/domain/money';
@@ -57,8 +57,12 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [activeLedgerId, setActiveLedgerId] = useState('personal');
   const [activeMonth, setActiveMonth] = useState(localAccountingDate().slice(0, 7));
+  const [initialized, setInitialized] = useState(false);
+  const refreshSequence = useRef(0);
 
   const refresh = useCallback(async () => {
+    const sequence = ++refreshSequence.current;
+    setLoading(true);
     try {
       const db = await getDatabase();
       const [nextLedgers, nextCategories, nextTransactions] = await Promise.all([
@@ -66,14 +70,18 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
         listCategories(db, activeLedgerId),
         listTransactions(db, activeLedgerId, activeMonth),
       ]);
-      setLedgers(nextLedgers);
-      setCategories(nextCategories);
-      setTransactions(nextTransactions);
-      setError(undefined);
+      if (sequence === refreshSequence.current) {
+        setLedgers(nextLedgers);
+        setCategories(nextCategories);
+        setTransactions(nextTransactions);
+        setError(undefined);
+      }
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'No se pudo abrir la base de datos');
+      if (sequence === refreshSequence.current) {
+        setError(caught instanceof Error ? caught.message : 'No se pudo abrir la base de datos');
+      }
     } finally {
-      setLoading(false);
+      if (sequence === refreshSequence.current) setLoading(false);
     }
   }, [activeLedgerId, activeMonth]);
 
@@ -83,7 +91,7 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
       try {
         const db = await getDatabase();
         await seedInitialData(db);
-        if (active) await refresh();
+        if (active) setInitialized(true);
       } catch (caught) {
         if (active) {
           setError(caught instanceof Error ? caught.message : 'No se pudo inicializar Cuadre');
@@ -92,7 +100,11 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
       }
     })();
     return () => { active = false; };
-  }, [refresh]);
+  }, []);
+
+  useEffect(() => {
+    if (initialized) void refresh();
+  }, [initialized, refresh]);
 
   const saveTransaction = useCallback(async (draft: TransactionDraft) => {
     const db = await getDatabase();
@@ -120,14 +132,14 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
   }, [refresh, transactions]);
 
   const deleteTransaction = useCallback(async (id: string) => {
-    await setTransactionDeleted(await getDatabase(), id, true);
+    await setTransactionDeleted(await getDatabase(), activeLedgerId, id, true);
     await refresh();
-  }, [refresh]);
+  }, [activeLedgerId, refresh]);
 
   const restoreTransaction = useCallback(async (id: string) => {
-    await setTransactionDeleted(await getDatabase(), id, false);
+    await setTransactionDeleted(await getDatabase(), activeLedgerId, id, false);
     await refresh();
-  }, [refresh]);
+  }, [activeLedgerId, refresh]);
 
   const addCategory = useCallback(async (
     draft: Pick<Category, 'flow' | 'kind' | 'name' | 'icon' | 'color' | 'keywords'>,
@@ -142,9 +154,9 @@ export function AppDataProvider({ children }: React.PropsWithChildren): React.JS
   }, [activeLedgerId, refresh]);
 
   const archiveCategory = useCallback(async (id: string, archived: boolean) => {
-    await setCategoryArchived(await getDatabase(), id, archived);
+    await setCategoryArchived(await getDatabase(), activeLedgerId, id, archived);
     await refresh();
-  }, [refresh]);
+  }, [activeLedgerId, refresh]);
 
   const value = useMemo<AppDataValue>(() => ({
     loading, error, ledgers, categories, transactions, activeLedgerId, activeMonth,

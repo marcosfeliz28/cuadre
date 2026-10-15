@@ -48,3 +48,6 @@ tests/fixtures/private/
 # generated native folders
 /ios
 /android
+
+# worktrees locales de revisores externos
+.claude/

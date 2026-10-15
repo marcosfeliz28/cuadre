@@ -42,6 +42,13 @@ describe('money', () => {
   test.each(['0', '-60', 'abc60', '60.1234567'])('rechaza tasa inválida %s', (text) => {
     expect(() => rateToMicros(text)).toThrow();
   });
+  test('acepta tasa máxima de 1000', () => expect(rateToMicros('1000')).toBe(1_000_000_000));
+  test.each(['1000.000001', '5850'])('rechaza tasa fuera del máximo %s', (text) => {
+    expect(() => rateToMicros(text)).toThrow();
+  });
+  test('rechaza conversión con tasa directa fuera del máximo', () => {
+    expect(() => convertToBaseMinor(100, 1_000_000_001)).toThrow();
+  });
   test('reembolso cambia el signo en agregación', () => expect(signedBaseAmount({ amountBaseMinor: 2_000, isRefund: true })).toBe(-2_000));
   test('movimiento normal conserva signo', () => expect(signedBaseAmount({ amountBaseMinor: 2_000, isRefund: false })).toBe(2_000));
   test('rechaza tasa cero', () => expect(() => convertToBaseMinor(100, 0)).toThrow());

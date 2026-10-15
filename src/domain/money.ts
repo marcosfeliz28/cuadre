@@ -2,6 +2,7 @@ import type { Currency, Transaction } from './types';
 
 export const RATE_SCALE = 1_000_000;
 export const DOP_RATE_MICROS = RATE_SCALE;
+export const MAX_RATE_MICROS = 1_000 * RATE_SCALE;
 export const MAX_SAFE_MINOR = 9_000_000_000_000;
 
 function assertSafeInteger(value: number, label: string): void {
@@ -53,6 +54,7 @@ export function convertToBaseMinor(amountMinor: number, fxRateMicros: number): n
   assertMoneyMinor(amountMinor);
   assertSafeInteger(fxRateMicros, 'fxRateMicros');
   if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');
+  if (fxRateMicros > MAX_RATE_MICROS) throw new Error('Tasa fuera de rango');
   const numerator = BigInt(amountMinor) * BigInt(fxRateMicros);
   const rounded = (numerator + BigInt(RATE_SCALE / 2)) / BigInt(RATE_SCALE);
   if (rounded > BigInt(MAX_SAFE_MINOR)) throw new Error('Conversión fuera de rango');
@@ -66,13 +68,14 @@ export function rateToMicros(rate: string): number {
   const fraction = BigInt((match[2] ?? '').padEnd(6, '0'));
   const micros = whole * BigInt(RATE_SCALE) + fraction;
   if (micros <= 0n) throw new Error('La tasa debe ser mayor que cero');
-  if (micros > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('Tasa fuera de rango');
+  if (micros > BigInt(MAX_RATE_MICROS)) throw new Error('Tasa fuera de rango');
   return Number(micros);
 }
 
 export function formatRateMicros(fxRateMicros: number): string {
   assertSafeInteger(fxRateMicros, 'fxRateMicros');
   if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');
+  if (fxRateMicros > MAX_RATE_MICROS) throw new Error('Tasa fuera de rango');
   const whole = Math.floor(fxRateMicros / RATE_SCALE);
   const fraction = String(fxRateMicros % RATE_SCALE).padStart(6, '0').replace(/0+$/, '');
   return fraction ? `${whole}.${fraction}` : String(whole);

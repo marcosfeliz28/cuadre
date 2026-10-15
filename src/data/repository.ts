@@ -86,13 +86,15 @@ export async function createCategory(db: SQLiteDatabase, category: Category): Pr
 
 export async function setCategoryArchived(
   db: SQLiteDatabase,
+  ledgerId: string,
   categoryId: string,
   archived: boolean,
 ): Promise<void> {
   const result = await db.runAsync(
-    'UPDATE categories SET is_archived = ? WHERE id = ?',
+    'UPDATE categories SET is_archived = ? WHERE id = ? AND ledger_id = ?',
     archived ? 1 : 0,
     categoryId,
+    ledgerId,
   );
   if (result.changes !== 1) throw new Error('Categoría no encontrada');
 }
@@ -118,44 +120,59 @@ export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): 
   assertMoneyMinor(item.amountMinor);
   assertMoneyMinor(item.amountBaseMinor);
   assertAccountingDate(item.date);
-  const category = await db.getFirstAsync<{ ledger_id: string; flow: string }>(
-    'SELECT ledger_id, flow FROM categories WHERE id = ? AND is_archived = 0',
-    item.categoryId,
-  );
-  if (!category || category.ledger_id !== item.ledgerId || category.flow !== item.flow) {
-    throw new Error('La categoría no pertenece al libro y flujo seleccionados');
-  }
-  await db.runAsync(
-    `INSERT INTO transactions (
-      id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
-      amount_base_minor, category_id, description, source, is_refund,
-      batch_id, recurring_id, recurring_month, row_hash, created_at, updated_at, deleted_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(id) DO UPDATE SET
-      flow=excluded.flow, date=excluded.date, currency=excluded.currency,
-      amount_minor=excluded.amount_minor, fx_rate_micros=excluded.fx_rate_micros,
-      amount_base_minor=excluded.amount_base_minor, category_id=excluded.category_id,
-      description=excluded.description, is_refund=excluded.is_refund,
-      updated_at=excluded.updated_at, deleted_at=excluded.deleted_at`,
-    item.id, item.ledgerId, item.flow, item.date, item.currency, item.amountMinor,
-    item.fxRateMicros, item.amountBaseMinor, item.categoryId, item.description.trim(),
-    item.source, item.isRefund ? 1 : 0, item.batchId ?? null, item.recurringId ?? null,
-    item.recurringMonth ?? null, item.rowHash ?? null, item.createdAt, item.updatedAt,
-    item.deletedAt ?? null,
-  );
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    const existing = await txn.getFirstAsync<{ ledger_id: string; category_id: string }>(
+      'SELECT ledger_id, category_id FROM transactions WHERE id = ?',
+      item.id,
+    );
+    if (existing && existing.ledger_id !== item.ledgerId) {
+      throw new Error('No se puede mover un movimiento a otro libro');
+    }
+    const category = await txn.getFirstAsync<{ ledger_id: string; flow: string; is_archived: number }>(
+      'SELECT ledger_id, flow, is_archived FROM categories WHERE id = ?',
+      item.categoryId,
+    );
+    const keepsArchivedCategory = existing?.category_id === item.categoryId;
+    if (!category || category.ledger_id !== item.ledgerId || category.flow !== item.flow ||
+      (category.is_archived === 1 && !keepsArchivedCategory)) {
+      throw new Error('La categoría no está disponible para el libro y flujo seleccionados');
+    }
+    await txn.runAsync(
+      `INSERT INTO transactions (
+        id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
+        amount_base_minor, category_id, description, source, is_refund,
+        batch_id, recurring_id, recurring_month, row_hash, created_at, updated_at, deleted_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET
+        flow=excluded.flow, date=excluded.date, currency=excluded.currency,
+        amount_minor=excluded.amount_minor, fx_rate_micros=excluded.fx_rate_micros,
+        amount_base_minor=excluded.amount_base_minor, category_id=excluded.category_id,
+        description=excluded.description, source=excluded.source, is_refund=excluded.is_refund,
+        batch_id=excluded.batch_id, recurring_id=excluded.recurring_id,
+        recurring_month=excluded.recurring_month, row_hash=excluded.row_hash,
+        updated_at=excluded.updated_at, deleted_at=excluded.deleted_at`,
+      item.id, item.ledgerId, item.flow, item.date, item.currency, item.amountMinor,
+      item.fxRateMicros, item.amountBaseMinor, item.categoryId, item.description.trim(),
+      item.source, item.isRefund ? 1 : 0, item.batchId ?? null, item.recurringId ?? null,
+      item.recurringMonth ?? null, item.rowHash ?? null, item.createdAt, item.updatedAt,
+      item.deletedAt ?? null,
+    );
+  });
 }
 
 export async function setTransactionDeleted(
   db: SQLiteDatabase,
+  ledgerId: string,
   transactionId: string,
   deleted: boolean,
 ): Promise<void> {
   const now = new Date().toISOString();
   const result = await db.runAsync(
-    'UPDATE transactions SET deleted_at = ?, updated_at = ? WHERE id = ?',
+    'UPDATE transactions SET deleted_at = ?, updated_at = ? WHERE id = ? AND ledger_id = ?',
     deleted ? now : null,
     now,
     transactionId,
+    ledgerId,
   );
   if (result.changes !== 1) throw new Error('Movimiento no encontrado');
 }

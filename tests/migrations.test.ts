@@ -15,7 +15,7 @@ function migratedDatabase(): DatabaseSync {
 }
 
 describe('migraciones SQLite reales', () => {
-  test('las tres migraciones se ejecutan en orden sobre SQLite', () => {
+  test('las cuatro migraciones se ejecutan en orden sobre SQLite', () => {
     const db = migratedDatabase();
     const tables = db.prepare("SELECT name FROM sqlite_master WHERE type='table'").all() as Array<{ name: string }>;
     expect(tables.map((row) => row.name)).toEqual(expect.arrayContaining([
@@ -46,6 +46,31 @@ describe('migraciones SQLite reales', () => {
        'food', '', 'manual', 0, 'rule-1', '2026-10', 'now', 'now')`);
     insert.run('one', '2026-10-01');
     expect(() => insert.run('two', '2026-10-02')).toThrow();
+    db.close();
+  });
+
+  test('un movimiento recurrente borrado sigue reservando su mes y puede restaurarse', () => {
+    const db = migratedDatabase();
+    const insert = db.prepare(`INSERT INTO transactions
+      (id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
+       amount_base_minor, category_id, description, source, is_refund,
+       recurring_id, recurring_month, created_at, updated_at, deleted_at)
+      VALUES (?, 'personal', 'expense', '2026-10-01', 'DOP', 100, 1000000, 100,
+       'food', '', 'manual', 0, 'rule-1', '2026-10', 'now', 'now', ?)`);
+    insert.run('one', 'deleted');
+    expect(() => insert.run('two', null)).toThrow();
+    expect(() => db.prepare('UPDATE transactions SET deleted_at = NULL WHERE id = ?').run('one')).not.toThrow();
+    db.close();
+  });
+
+  test.each(['2026-00', '2026-13', '2026-1', 'octubre'])('rechaza recurring_month inválido %s', (month) => {
+    const db = migratedDatabase();
+    expect(() => db.prepare(`INSERT INTO transactions
+      (id, ledger_id, flow, date, currency, amount_minor, fx_rate_micros,
+       amount_base_minor, category_id, description, source, is_refund,
+       recurring_id, recurring_month, created_at, updated_at)
+      VALUES ('bad-month', 'personal', 'expense', '2026-10-01', 'DOP', 100, 1000000, 100,
+       'food', '', 'manual', 0, 'rule-1', ?, 'now', 'now')`).run(month)).toThrow();
     db.close();
   });
 });

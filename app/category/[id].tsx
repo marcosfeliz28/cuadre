@@ -23,11 +23,18 @@ export default function CategoryRoute(): React.JSX.Element {
     Alert.alert(t('category.deleteTitle'), t('category.deleteMessage'), [
       { text: t('common.cancel'), style: 'cancel' },
       { text: t('common.remove'), style: 'destructive', onPress: async () => {
-        await deleteTransaction(item.id);
-        Alert.alert(t('category.deleted'), t('category.undoQuestion'), [
-          { text: t('common.close') },
-          { text: t('category.undo'), onPress: () => restoreTransaction(item.id) },
-        ]);
+        try {
+          await deleteTransaction(item.id);
+          Alert.alert(t('category.deleted'), t('category.undoQuestion'), [
+            { text: t('common.close') },
+            { text: t('category.undo'), onPress: async () => {
+              try { await restoreTransaction(item.id); }
+              catch { Alert.alert(t('error.title'), t('settings.retry')); }
+            } },
+          ]);
+        } catch {
+          Alert.alert(t('error.title'), t('settings.retry'));
+        }
       } },
     ]);
   };

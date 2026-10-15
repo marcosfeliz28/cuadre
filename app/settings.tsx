@@ -35,6 +35,11 @@ export default function SettingsRoute(): React.JSX.Element {
     } finally { setSaving(false); }
   };
 
+  const toggleCategory = async (id: string, archived: boolean) => {
+    try { await archiveCategory(id, archived); }
+    catch { Alert.alert(t('settings.categoryFailed'), t('settings.retry')); }
+  };
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
       <Section title={t('settings.security')}>
@@ -58,7 +63,7 @@ export default function SettingsRoute(): React.JSX.Element {
         <View style={styles.categoryList}>
           {categories.map((category) => <View key={category.id} style={styles.categoryRow}>
             <Text style={[styles.categoryName, category.isArchived && styles.archived]}>{category.icon} {category.name}</Text>
-            <Pressable onPress={() => archiveCategory(category.id, !category.isArchived)}><Text style={styles.link}>{category.isArchived ? t('common.restore') : t('common.archive')}</Text></Pressable>
+            <Pressable onPress={() => { void toggleCategory(category.id, !category.isArchived); }}><Text style={styles.link}>{category.isArchived ? t('common.restore') : t('common.archive')}</Text></Pressable>
           </View>)}
         </View>
       </Section>

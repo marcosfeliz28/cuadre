@@ -4,7 +4,7 @@ export interface Migration {
   sql: string;
 }
 
-export const LATEST_SCHEMA_VERSION = 3;
+export const LATEST_SCHEMA_VERSION = 4;
 
 export const MIGRATIONS: Migration[] = [
   {
@@ -129,6 +129,36 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX IF NOT EXISTS idx_transactions_row_hash
         ON transactions (ledger_id, row_hash)
         WHERE row_hash IS NOT NULL AND deleted_at IS NULL;
+    `,
+  },
+  {
+    version: 4,
+    name: 'recurring-restore-safety-and-month-validation',
+    sql: `
+      DROP INDEX IF EXISTS idx_recurring_one_per_month;
+      CREATE UNIQUE INDEX idx_recurring_one_per_month
+        ON transactions (recurring_id, recurring_month)
+        WHERE recurring_id IS NOT NULL;
+      CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_month_insert
+      BEFORE INSERT ON transactions
+      WHEN (NEW.recurring_id IS NULL) <> (NEW.recurring_month IS NULL)
+        OR (NEW.recurring_month IS NOT NULL AND (
+          NEW.recurring_month NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+          OR substr(NEW.recurring_month, 6, 2) NOT BETWEEN '01' AND '12'
+        ))
+      BEGIN
+        SELECT RAISE(ABORT, 'recurring_month inválido');
+      END;
+      CREATE TRIGGER IF NOT EXISTS trg_transactions_recurring_month_update
+      BEFORE UPDATE OF recurring_id, recurring_month ON transactions
+      WHEN (NEW.recurring_id IS NULL) <> (NEW.recurring_month IS NULL)
+        OR (NEW.recurring_month IS NOT NULL AND (
+          NEW.recurring_month NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]'
+          OR substr(NEW.recurring_month, 6, 2) NOT BETWEEN '01' AND '12'
+        ))
+      BEGIN
+        SELECT RAISE(ABORT, 'recurring_month inválido');
+      END;
     `,
   },
 ];

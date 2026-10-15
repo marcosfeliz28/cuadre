@@ -24,8 +24,8 @@ export function can(plan: Plan, feature: Feature): boolean {
   return plan === 'PRO' || FREE_FEATURES.has(feature);
 }
 
-// Etapas 1–6: permite probar todas las funciones Pro sin compras reales.
-export const DEVELOPMENT_UNLOCK_PRO = true;
+// Solo los builds de desarrollo desbloquean funciones Pro sin compras reales.
+export const DEVELOPMENT_UNLOCK_PRO = typeof __DEV__ !== 'undefined' && __DEV__;
 
 export function isFeatureEnabled(feature: Feature, plan: Plan = 'FREE'): boolean {
   return DEVELOPMENT_UNLOCK_PRO || can(plan, feature);
