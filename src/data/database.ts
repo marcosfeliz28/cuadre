@@ -3,6 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import * as SQLite from 'expo-sqlite';
 
 import { LATEST_SCHEMA_VERSION, MIGRATIONS } from './migrations';
+import { withSerializedTransaction } from './writeQueue';
 
 const DATABASE_NAME = 'cuadre.db';
 const DATABASE_KEY_NAME = 'cuadre.database.key.v1';
@@ -45,7 +46,7 @@ async function migrate(db: SQLite.SQLiteDatabase): Promise<void> {
   for (const migration of MIGRATIONS.filter((item) => item.version > current)) {
     // SQLCipher keys are connection-local. Keep migrations on the already-keyed
     // connection instead of opening Expo SQLite's separate exclusive connection.
-    await db.withTransactionAsync(async () => {
+    await withSerializedTransaction(db, async () => {
       await db.execAsync(migration.sql);
       await db.runAsync(
         'INSERT INTO schema_migrations (version, name, applied_at) VALUES (?, ?, ?)',

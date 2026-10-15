@@ -3,6 +3,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { assertMoneyMinor } from '@/src/domain/money';
 import { assertAccountingDate } from '@/src/domain/date';
 import type { Category, Ledger, Transaction } from '@/src/domain/types';
+import { serializeDatabaseWrite, withSerializedTransaction } from '@/src/data/writeQueue';
 
 interface CategoryRow {
   id: string; ledger_id: string; flow: Category['flow']; kind: Category['kind'];
@@ -16,14 +17,6 @@ interface TransactionRow {
   source: Transaction['source']; is_refund: number; batch_id: string | null;
   recurring_id: string | null; recurring_month: string | null; row_hash: string | null;
   created_at: string; updated_at: string; deleted_at: string | null;
-}
-
-let writeQueue: Promise<void> = Promise.resolve();
-
-function serializedWrite<T>(task: () => Promise<T>): Promise<T> {
-  const result = writeQueue.then(() => task(), () => task());
-  writeQueue = result.then(() => undefined, () => undefined);
-  return result;
 }
 
 const mapCategory = (row: CategoryRow): Category => ({
@@ -77,7 +70,7 @@ export async function listCategories(db: SQLiteDatabase, ledgerId: string): Prom
 
 export async function createCategory(db: SQLiteDatabase, category: Category): Promise<void> {
   if (!category.name.trim()) throw new Error('La categoría necesita un nombre');
-  await serializedWrite(() => db.runAsync(
+  await serializeDatabaseWrite(() => db.runAsync(
     `INSERT INTO categories
       (id, ledger_id, flow, kind, name, icon, color, keywords_json, is_archived)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0)`,
@@ -98,7 +91,7 @@ export async function setCategoryArchived(
   categoryId: string,
   archived: boolean,
 ): Promise<void> {
-  await serializedWrite(async () => {
+  await serializeDatabaseWrite(async () => {
     const result = await db.runAsync(
       'UPDATE categories SET is_archived = ? WHERE id = ? AND ledger_id = ?',
       archived ? 1 : 0,
@@ -130,7 +123,7 @@ export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): 
   assertMoneyMinor(item.amountMinor);
   assertMoneyMinor(item.amountBaseMinor);
   assertAccountingDate(item.date);
-  await serializedWrite(() => db.withTransactionAsync(async () => {
+  await withSerializedTransaction(db, async () => {
     const existing = await db.getFirstAsync<{ ledger_id: string; category_id: string }>(
       'SELECT ledger_id, category_id FROM transactions WHERE id = ?',
       item.id,
@@ -167,7 +160,7 @@ export async function upsertTransaction(db: SQLiteDatabase, item: Transaction): 
       item.recurringMonth ?? null, item.rowHash ?? null, item.createdAt, item.updatedAt,
       item.deletedAt ?? null,
     );
-  }));
+  });
 }
 
 export async function setTransactionDeleted(
@@ -176,7 +169,7 @@ export async function setTransactionDeleted(
   transactionId: string,
   deleted: boolean,
 ): Promise<void> {
-  await serializedWrite(async () => {
+  await serializeDatabaseWrite(async () => {
     const now = new Date().toISOString();
     const result = await db.runAsync(
       'UPDATE transactions SET deleted_at = ?, updated_at = ? WHERE id = ? AND ledger_id = ?',
