@@ -1,0 +1,16 @@
+{
+  "description": "SINTETICO inventado. Subtotales 100+200+50=350 y 400+25=425; total general 350+425+75=850. Filas reales suman 850.00",
+  "rows": [
+    ["Fecha", "Concepto", "Monto"],
+    ["13/10/2026", "Artículo A1", "100.00"],
+    ["13/10/2026", "Artículo A2", "200.00"],
+    ["14/10/2026", "Artículo A3", "50.00"],
+    ["", "Subtotal", "350.00"],
+    ["15/10/2026", "Artículo B1", "400.00"],
+    ["15/10/2026", "Artículo B2", "25.00"],
+    ["", "Subtotal", "425.00"],
+    ["16/10/2026", "Artículo suelto", "75.00"],
+    ["", "Total general", "850.00"]
+  ],
+  "expected": { "totalRowIndexes": [4, 7, 9], "realRowsMinor": 85000 }
+}

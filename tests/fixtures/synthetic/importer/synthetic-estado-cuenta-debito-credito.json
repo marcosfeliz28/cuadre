@@ -1,0 +1,14 @@
+{
+  "description": "SINTETICO inventado. DOP debitos 1500.75+2500.00+3200.10=7200.85; credito 300.25; neto 6900.60. USD 9.99.",
+  "rows": [
+    ["Estado de cuenta sintético (datos inventados)"],
+    [],
+    ["Fecha", "Descripción", "Débito", "Crédito", "Moneda"],
+    ["15/10/2026", "Supermercado Ejemplo", 1500.75, "", "DOP"],
+    ["16/10/2026", "Devolución Supermercado", "", 300.25, "DOP"],
+    ["17/10/2026", "Suscripción Streaming", 9.99, "", "USD"],
+    ["18/10/2026", "Gasolinera Total", 2500, "", "DOP"],
+    ["20/10/2026", "Servicio Eléctrico", 3200.1, "", "DOP"]
+  ],
+  "expected": { "headerRowIndex": 2, "candidates": 5, "dop": { "normalMinor": 720085, "refundMinor": 30025, "netMinor": 690060 }, "usd": { "normalMinor": 999, "refundMinor": 0, "netMinor": 999 } }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "SINTETICO inventado. Comercios llamados Total y Balance; ninguna fila es suma de otras. 1800.00+900.00+4200.00 = 6900.00",
+  "rows": [
+    ["Date", "Merchant", "Amount"],
+    ["02/11/2026", "Total", "1,800.00"],
+    ["05/11/2026", "Balance", "900.00"],
+    ["14/11/2026", "Supermercado Ejemplo", "4,200.00"]
+  ],
+  "expected": { "netMinor": 690000, "highSuggestions": 0, "lowSuggestions": 2 }
+}

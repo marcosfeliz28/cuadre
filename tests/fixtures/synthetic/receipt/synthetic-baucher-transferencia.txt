@@ -1,0 +1,9 @@
+BANCO EJEMPLO SINTETICO
+COMPROBANTE DE TRANSFERENCIA
+Fecha: 12/03/2026 14:32
+Cuenta origen: ****4521
+Cuenta destino: ****9876
+Monto transferido: RD$ 5,000.00
+Comision: RD$ 0.00
+Referencia: 884455221100
+Estado: Aprobada

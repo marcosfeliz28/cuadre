@@ -1,0 +1,9 @@
+COFFEE SHOP SYNTHETIC EXAMPLE
+Latte 2 x 4.50                      9.00
+Croissant                           3.75
+Sandwich                            8.25
+Subtotal                           21.00
+Tax                                 1.68
+Tip                                 3.15
+Total                              25.83
+USD

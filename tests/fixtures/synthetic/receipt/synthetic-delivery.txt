@@ -1,0 +1,9 @@
+DELIVERY EJEMPLO SINTETICO
+Orden 00123
+1 Combo Pollo                  RD$ 599.00
+2 Refresco 20oz                RD$ 120.00
+Cargo de envio                 RD$ 100.00
+SUBTOTAL                       RD$ 819.00
+DESCUENTO PROMO                    -81.90
+ITBIS 18%                      RD$ 132.68
+TOTAL A PAGAR                  RD$ 869.78
