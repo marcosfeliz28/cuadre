@@ -1,0 +1,1021 @@
+{
+  "repository": "marcosfeliz28/cuadre",
+  "branch": "claude/fix-compat",
+  "head_sha": "9d0b544740327a0ee29338efe7f054f6a495d284",
+  "base_sha": "a3817489027343433004641c6223a7cf799898f1",
+  "base_selection": "merge-base with default branch master",
+  "default_branch_sha_consulted": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24",
+  "implementation_sha": "839e2b33592507350155b6d23be6b451170d1de2",
+  "previous_review": {
+    "head_sha": "bc27590bd53279b2ebfaeeb86870e6c98c2aca07",
+    "base_sha": "4a2bfa1f2c227e2df8866e51c3ae267e4a190ba1",
+    "manifest_blob_sha": "fdc878845522b43eccac0b7d67d8ff50b4c55ffb",
+    "static_review_complete": true
+  },
+  "stage_1_report": {
+    "path": "docs/informes/INFORME_ETAPA_1.md",
+    "blob_sha": "efd34d9561541702af1fc3e4e1cb4b131c190c3a",
+    "already_reviewed": true
+  },
+  "diff": {
+    "file_count": 82,
+    "additions": 11133,
+    "deletions": 0,
+    "patches_complete_by_line_count": true,
+    "tree_truncated": false
+  },
+  "static_review_complete": true,
+  "full_acceptance_review_complete": false,
+  "unexamined_diff_content": [],
+  "changed_since_previous_review": [
+    "docs/informes/ramas/EVIDENCIA_claude_fix-compat.md",
+    "src/domain/importer/amounts.ts",
+    "src/domain/money.ts",
+    "src/domain/receipt/sums.ts",
+    "src/domain/receipt/verify.ts",
+    "tests/money-strict.test.ts"
+  ],
+  "identical_previously_examined_blobs": [
+    "docs/AUDITORIA_ETAPA_1.md",
+    "src/domain/backup/README.md",
+    "src/domain/backup/backup.ts",
+    "src/domain/backup/errors.ts",
+    "src/domain/backup/index.ts",
+    "src/domain/backup/migrate.ts",
+    "src/domain/backup/preview.ts",
+    "src/domain/backup/restore.ts",
+    "src/domain/backup/types.ts",
+    "src/domain/backup/validate.ts",
+    "src/domain/budget.ts",
+    "src/domain/importer/README.md",
+    "src/domain/importer/analyze.ts",
+    "src/domain/importer/columns.ts",
+    "src/domain/importer/dates.ts",
+    "src/domain/importer/duplicates.ts",
+    "src/domain/importer/hashes.ts",
+    "src/domain/importer/index.ts",
+    "src/domain/importer/rows.ts",
+    "src/domain/importer/summary.ts",
+    "src/domain/importer/text.ts",
+    "src/domain/importer/totals.ts",
+    "src/domain/importer/types.ts",
+    "src/domain/parser/README.md",
+    "src/domain/parser/amounts.ts",
+    "src/domain/parser/categories.ts",
+    "src/domain/parser/dates.ts",
+    "src/domain/parser/flow.ts",
+    "src/domain/parser/index.ts",
+    "src/domain/parser/normalize.ts",
+    "src/domain/parser/numbers.ts",
+    "src/domain/parser/types.ts",
+    "src/domain/receipt/README.md",
+    "src/domain/receipt/edit.ts",
+    "src/domain/receipt/index.ts",
+    "src/domain/receipt/labels.ts",
+    "src/domain/receipt/numbers.ts",
+    "src/domain/receipt/options.ts",
+    "src/domain/receipt/parse.ts",
+    "src/domain/receipt/types.ts",
+    "src/domain/recurring.ts",
+    "tests/backup.test.ts",
+    "tests/budget.test.ts",
+    "tests/fixtures/synthetic/importer/helpers.ts",
+    "tests/fixtures/synthetic/importer/synthetic-bancario.csv",
+    "tests/fixtures/synthetic/importer/synthetic-comercio-total.json",
+    "tests/fixtures/synthetic/importer/synthetic-cuadre-solapado-A.json",
+    "tests/fixtures/synthetic/importer/synthetic-cuadre-solapado-B.json",
+    "tests/fixtures/synthetic/importer/synthetic-estado-cuenta-debito-credito.json",
+    "tests/fixtures/synthetic/importer/synthetic-excel-serial.json",
+    "tests/fixtures/synthetic/importer/synthetic-pedidosya-cuadre.json",
+    "tests/fixtures/synthetic/importer/synthetic-subtotales.json",
+    "tests/fixtures/synthetic/parser/README.md",
+    "tests/fixtures/synthetic/parser/cases.json",
+    "tests/fixtures/synthetic/parser/categories.json",
+    "tests/fixtures/synthetic/receipt/expected.json",
+    "tests/fixtures/synthetic/receipt/synthetic-baucher-transferencia.txt",
+    "tests/fixtures/synthetic/receipt/synthetic-delivery.txt",
+    "tests/fixtures/synthetic/receipt/synthetic-restaurante.txt",
+    "tests/fixtures/synthetic/receipt/synthetic-supermercado-ruido-ocr.txt",
+    "tests/fixtures/synthetic/receipt/synthetic-supermercado.txt",
+    "tests/fixtures/synthetic/receipt/synthetic-universidad.txt",
+    "tests/fixtures/synthetic/receipt/synthetic-usd-cafe.txt",
+    "tests/importer-amounts-dates.test.ts",
+    "tests/importer-columns.test.ts",
+    "tests/importer-fixtures.test.ts",
+    "tests/importer-hashes-duplicates.test.ts",
+    "tests/importer-rows.test.ts",
+    "tests/importer-totals.test.ts",
+    "tests/parser-fixtures.test.ts",
+    "tests/parser.test.ts",
+    "tests/receipt-fixtures.test.ts",
+    "tests/receipt-options.test.ts",
+    "tests/receipt-parse.test.ts",
+    "tests/receipt-verify.test.ts",
+    "tests/recurring.test.ts"
+  ],
+  "unchanged_critical_files": [
+    {
+      "path": "AGENTS.md",
+      "base_blob_sha": "cb9ed54766affac6dec78718d02150114a372af3",
+      "head_blob_sha": "cb9ed54766affac6dec78718d02150114a372af3"
+    },
+    {
+      "path": "docs/GUIA.md",
+      "base_blob_sha": "0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce",
+      "head_blob_sha": "0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce"
+    },
+    {
+      "path": "docs/SISTEMA.md",
+      "base_blob_sha": "e4125c9e3776a33a395160b63ba0404300e71c68",
+      "head_blob_sha": "e4125c9e3776a33a395160b63ba0404300e71c68"
+    },
+    {
+      "path": "docs/DECISIONES_V3_2.md",
+      "base_blob_sha": "0240977cb42df54b5b69530fbb0e5af5b56bbad0",
+      "head_blob_sha": "0240977cb42df54b5b69530fbb0e5af5b56bbad0"
+    },
+    {
+      "path": "src/domain/types.ts",
+      "base_blob_sha": "1a7c10e9f9bbe54c901a2765874593b9563b3974",
+      "head_blob_sha": "1a7c10e9f9bbe54c901a2765874593b9563b3974"
+    },
+    {
+      "path": "src/domain/date.ts",
+      "base_blob_sha": "0851d925b1c24d8a6d4332ac555d939900a83eda",
+      "head_blob_sha": "0851d925b1c24d8a6d4332ac555d939900a83eda"
+    },
+    {
+      "path": "src/data/migrations.ts",
+      "base_blob_sha": "58ad5a4f5e8035cf51cb27cdf21836f32580386f",
+      "head_blob_sha": "58ad5a4f5e8035cf51cb27cdf21836f32580386f"
+    },
+    {
+      "path": "src/data/database.ts",
+      "base_blob_sha": "62beaf4d5195a360c93ecc646408d7c309f7d7d2",
+      "head_blob_sha": "62beaf4d5195a360c93ecc646408d7c309f7d7d2"
+    },
+    {
+      "path": "src/data/repository.ts",
+      "base_blob_sha": "0961577bc0825ec1e2a3ae7a6c31083c196a04a8",
+      "head_blob_sha": "0961577bc0825ec1e2a3ae7a6c31083c196a04a8"
+    },
+    {
+      "path": "src/data/writeQueue.ts",
+      "base_blob_sha": "3bdaba7479dec1268e4851c2e66e0e3b46eabf2a",
+      "head_blob_sha": "3bdaba7479dec1268e4851c2e66e0e3b46eabf2a"
+    },
+    {
+      "path": "src/data/futureRepositories.ts",
+      "base_blob_sha": "9dd3d9f037ea30acc98b2f3bdc7ac886e7af9097",
+      "head_blob_sha": "9dd3d9f037ea30acc98b2f3bdc7ac886e7af9097"
+    },
+    {
+      "path": "src/data/seed.ts",
+      "base_blob_sha": "132a9e3f3d9a4e658cbe61089af8c1f971a45ebf",
+      "head_blob_sha": "132a9e3f3d9a4e658cbe61089af8c1f971a45ebf"
+    },
+    {
+      "path": "src/context/SecurityContext.tsx",
+      "base_blob_sha": "f8dd0f8e2436be10bd26a13d41b1b4a258db00ac",
+      "head_blob_sha": "f8dd0f8e2436be10bd26a13d41b1b4a258db00ac"
+    },
+    {
+      "path": "src/context/AppDataContext.tsx",
+      "base_blob_sha": "1f1557c40fef070121253947e3590e646df77cfb",
+      "head_blob_sha": "1f1557c40fef070121253947e3590e646df77cfb"
+    },
+    {
+      "path": "src/features/transactions/TransactionModal.tsx",
+      "base_blob_sha": "cb54a00b880508dadea2e4e2314c1c5e798ba766",
+      "head_blob_sha": "cb54a00b880508dadea2e4e2314c1c5e798ba766"
+    },
+    {
+      "path": "eas.json",
+      "base_blob_sha": "633b5267bf592bf016c0a1cffb0e126e3eec4d93",
+      "head_blob_sha": "633b5267bf592bf016c0a1cffb0e126e3eec4d93"
+    },
+    {
+      "path": "app.json",
+      "base_blob_sha": "7df0b238aaf5cff9974065e87fa3fd2bf03bb359",
+      "head_blob_sha": "7df0b238aaf5cff9974065e87fa3fd2bf03bb359"
+    },
+    {
+      "path": "package.json",
+      "base_blob_sha": "82e572cddd7adcb44afc7ace166cc20e7f4eaf9a",
+      "head_blob_sha": "82e572cddd7adcb44afc7ace166cc20e7f4eaf9a"
+    },
+    {
+      "path": "package-lock.json",
+      "base_blob_sha": "031d465e6bbd082497db9328c02f02a86e48ce0f",
+      "head_blob_sha": "031d465e6bbd082497db9328c02f02a86e48ce0f"
+    },
+    {
+      "path": "LICENSE",
+      "base_blob_sha": "8f64e4baaf2a862dfaf28989edbe0d704948cd6a",
+      "head_blob_sha": "8f64e4baaf2a862dfaf28989edbe0d704948cd6a"
+    },
+    {
+      "path": "src/context/refreshSelection.ts",
+      "base_blob_sha": "4501f7234a466ca99e090a75da087a1c2623ad15",
+      "head_blob_sha": "4501f7234a466ca99e090a75da087a1c2623ad15"
+    },
+    {
+      "path": "tests/database.test.ts",
+      "base_blob_sha": "b93ca06c87a62879d4066ae47e99a57f9221c21a",
+      "head_blob_sha": "b93ca06c87a62879d4066ae47e99a57f9221c21a"
+    },
+    {
+      "path": "tests/migrations.test.ts",
+      "base_blob_sha": "87ef3be322f3b6b31254a9ad934fb3dd8cc15d75",
+      "head_blob_sha": "87ef3be322f3b6b31254a9ad934fb3dd8cc15d75"
+    },
+    {
+      "path": "tests/money.test.ts",
+      "base_blob_sha": "a05b2141cc71f2a37acebf41431cacda7cea7987",
+      "head_blob_sha": "a05b2141cc71f2a37acebf41431cacda7cea7987"
+    },
+    {
+      "path": "tests/refreshSelection.test.ts",
+      "base_blob_sha": "98631db86eeb90573afd2bdef991b81d69b95926",
+      "head_blob_sha": "98631db86eeb90573afd2bdef991b81d69b95926"
+    },
+    {
+      "path": "tests/repository.test.ts",
+      "base_blob_sha": "0104b8e36b9208f0c8a1aff88edda365390bb4c8",
+      "head_blob_sha": "0104b8e36b9208f0c8a1aff88edda365390bb4c8"
+    }
+  ],
+  "technical_verdict": "APROBAR",
+  "integration_authorized": false,
+  "integration_block_reason": "Requires explicit decision by Marcos in his Codex PC chat; author claim is not proof; prior notice and issue comments do not authorize integration or product edits.",
+  "author_authorization_claim_verified": false,
+  "closed_findings": [
+    "FC1",
+    "FC2",
+    "FC3",
+    "FC4",
+    "FC5",
+    "FC6",
+    "FC7",
+    "FC8"
+  ],
+  "execution": {
+    "source_path": "docs/informes/ramas/EVIDENCIA_claude_fix-compat.md",
+    "source_blob_sha": "e7a47a23e37a0cd403bf220744e94670c7473f7e",
+    "executed_code_sha": "86b96515154e2f5ea5f12a6d75361d560c13cb38",
+    "evidence_commit_sha": "85606a930c2e24e9657ccf6870dfe69bca3f9ea5",
+    "head_delta": "documentation only; product, tests, configuration, dependencies identical",
+    "environment": "Linux 6.18.44-fc-v114; Node v22.22.0; npm 10.9.4",
+    "jest_command": "npx jest --runInBand --testPathIgnorePatterns /.claude/",
+    "jest_suites_passed": 24,
+    "jest_tests_passed": 1103,
+    "jest_exit_code": 0,
+    "typecheck_command": "npx tsc --noEmit",
+    "typecheck_exit_code": 0,
+    "reviewer_reran_suite": false,
+    "reviewer_helper_examples": 14,
+    "reviewer_oracle_comparisons": 18104,
+    "workflow_runs": 0,
+    "check_runs": 0
+  },
+  "files": [
+    {
+      "path": "docs/AUDITORIA_ETAPA_1.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "c77fbf47e2d1a8de4c97ac71f2ccc1837147c1ee",
+      "additions": 63,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "docs/informes/ramas/EVIDENCIA_claude_fix-compat.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "e7a47a23e37a0cd403bf220744e94670c7473f7e",
+      "additions": 47,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/README.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "a9708a78c6dc20c41dfc34d609bb8244aa5282f3",
+      "additions": 131,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/backup.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "dc1f7c26635f453a16ac79ac9e8e1f40fd6f028d",
+      "additions": 256,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/errors.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "2836650ad1e4a65ce8894f8f01d00116b5d4ca72",
+      "additions": 63,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/index.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "6deafb2cfe8df777d3ff3d53d3914a44083a14d1",
+      "additions": 15,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/migrate.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "f66ab9ca9fa78c65ce0f94b9fd62d2253dfb84d5",
+      "additions": 119,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/preview.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "dee3bdc12b3479741ed700eb730ee50bb2f7d37f",
+      "additions": 83,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/restore.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "a58fc64247f27102c09989ec54d523cb106f3729",
+      "additions": 480,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/types.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "45259acd128ca83b817362a5d39c806094a797a2",
+      "additions": 228,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/backup/validate.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "e91c1659b5fc5603a6703fd23536a3c571249b5b",
+      "additions": 425,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/budget.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "99abeae6ae5749b0ea68c49bd3ece6fc811d5548",
+      "additions": 123,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/README.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "1dd5d74735cea199c4dc958f86da0c1294788d46",
+      "additions": 53,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/amounts.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "77d7781784f2e93c0a728daf305bc3cab6183f67",
+      "additions": 130,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/analyze.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "18b8b87a105d409ea23ac82ec377a3b754dee913",
+      "additions": 66,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/columns.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "5f2db6160c085fa5815cecc262be3d680362f823",
+      "additions": 198,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/dates.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "ad62d5b1f9e676d8596fa337d4917e28dd713992",
+      "additions": 116,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/duplicates.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "e3e07a3036787fc29203ddbec8e5368c83a8e115",
+      "additions": 58,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/hashes.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "940119d8c662beb2b500f233b3d5bb6dc85e8647",
+      "additions": 60,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/index.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "90bc55f944a79483e40b365e5432cb029d581172",
+      "additions": 11,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/rows.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "ccb34cab0070824dd7758531b8b5f4ffc2dfcc9f",
+      "additions": 159,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/summary.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "80dd416c99b6db6ccdb623083ee548263266d483",
+      "additions": 62,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/text.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "669c2cd25dd53d30f4c530d794638f7bf3ae1c7f",
+      "additions": 25,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/totals.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "1b05b7d4d9bc8cf798e133fa357ffcc8e04e5aa3",
+      "additions": 112,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/importer/types.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "7e10bd3745964cdae6fa6ffed266d1f33b6a6636",
+      "additions": 179,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/money.ts",
+      "status": "modified",
+      "base_blob_sha": "846adc9d36a1a0681bd6b2ab477309de086c3b83",
+      "head_blob_sha": "c2448c31fc533dbe5bf2fbcd37659d2e1e49d3b1",
+      "additions": 40,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/README.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "9af8741f322c2dfbdcf8c25d47c72e0e90b568e7",
+      "additions": 47,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/amounts.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "1bfdc351fc18cbdd310e0c2a9df3f4f385def511",
+      "additions": 234,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/categories.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "cfd055d3b825c4acefcd323dde7b8ed3af1d338f",
+      "additions": 95,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/dates.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "1b6a57ab8bce710b65245e7b5285ea8b8fd6ea57",
+      "additions": 195,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/flow.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "a860b447f68bb56f2b1fb5d96ab10a4f5faf6f6d",
+      "additions": 154,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/index.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "3f32b1fd9f1d5a0ef03a1e103e99fcdd58e3085c",
+      "additions": 219,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/normalize.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "8c48c084696ab702e7b9ef5780f87c7c3b2acead",
+      "additions": 99,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/numbers.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "7a8b645637a5cea8d84c453b993fe5a3bb7b58e2",
+      "additions": 100,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/parser/types.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "75d93ee2c9893124be0d7fc1457e49ae53cf0e03",
+      "additions": 65,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/README.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "d791139615945c180837d507dd7e43c725f3d55d",
+      "additions": 45,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/edit.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "9441f8adbeccf4c62c995b6510f56cfbd0e3d0c4",
+      "additions": 72,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/index.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "236b77cc4bd73c0706c19247e660491b17a19657",
+      "additions": 32,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/labels.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "ab7651cd5da8ed7a9641c8b39128b8c0d21dfe68",
+      "additions": 66,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/numbers.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "de8f96fa58ae59ebfea15250b297f12d1c357566",
+      "additions": 181,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/options.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "d616033ce9486cd2bb613a2a81afae32a0a36b8b",
+      "additions": 165,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/parse.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "6989aceaa66910c5447810a2e7f2577f96cdf4b0",
+      "additions": 189,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/sums.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "6f864461f69de55d3beecb06bafe7e9cbf2444a2",
+      "additions": 49,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/types.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "ace4ed09e047d50046b8a568ed2125f9aefff1b4",
+      "additions": 69,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/receipt/verify.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "64ea427dfaca2f392260a78ca42f76d4ae1c297d",
+      "additions": 262,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "src/domain/recurring.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "de59251e23ed54cd7c74d72ed8b535624f51a743",
+      "additions": 167,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/backup.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "04f5dbb8328e71a0704101ead945d767f20a9b24",
+      "additions": 1302,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/budget.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "3676a9d65623482359883acb645c0d99e14fa569",
+      "additions": 199,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/helpers.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "804a053b6c2c42c1d1a57e15971797063c7e219c",
+      "additions": 47,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-bancario.csv",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "81dbaecae37fb107a35d4de3e5c5b661b8f7f283",
+      "additions": 7,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-comercio-total.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "4a818220cfe88ccc69fe445bebe137861bc2e66d",
+      "additions": 10,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-cuadre-solapado-A.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "4115f0f0bb982c10bc55e7e95ea29a2440289d27",
+      "additions": 12,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-cuadre-solapado-B.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "7ab8a5f368b9b8f1eb14ff75d807f5ef91abf864",
+      "additions": 13,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-estado-cuenta-debito-credito.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "2515d97e797cc802776ba46fdcf7c9a7b496d300",
+      "additions": 14,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-excel-serial.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "0650dc157f4e465f562a75d6c14bc0512ec64588",
+      "additions": 11,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-pedidosya-cuadre.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "0f6460c07191a7426e75049feff4dd4b8d1f94ad",
+      "additions": 16,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/importer/synthetic-subtotales.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "c39aeed6f532e88fd6901b093fd3a90f67814fed",
+      "additions": 16,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/parser/README.md",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "264e5a6525ffb6a078cadec7c8171152b27dff8f",
+      "additions": 26,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/parser/cases.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "061d396eaa01e38f75cc535cf5dc80a405b5d3c5",
+      "additions": 120,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/parser/categories.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "74cdb311ae24532abdd6174afaa98ad458db7f4f",
+      "additions": 15,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/expected.json",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "1bdc9d39ba8c33062fc673b2b3b8fd304942cbc7",
+      "additions": 10,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-baucher-transferencia.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "9198a5c9aad86e954ba889f4c8c2b05d9aa1fd4f",
+      "additions": 9,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-delivery.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "cfb3c545899597aea7336cb9053c707c10584f20",
+      "additions": 9,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-restaurante.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "4ad855b9d7841a7f1a4a0431ad464c3bb96d4599",
+      "additions": 10,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-supermercado-ruido-ocr.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "84ed421527ee3168d5580292b1c314890a3d4ee9",
+      "additions": 7,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-supermercado.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "b0f7724e116471919e78c39a3008a6783f5a4689",
+      "additions": 16,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-universidad.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "dd4c87fe1a5bbd077d15557437922e2104ab05e2",
+      "additions": 8,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/fixtures/synthetic/receipt/synthetic-usd-cafe.txt",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "97a37af387d7a7d586812244b94a7ef465ccc9d7",
+      "additions": 9,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/importer-amounts-dates.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "f8c37a4f665593a107d183bc645b8e1bff2492c5",
+      "additions": 217,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/importer-columns.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "9b4543e5780889e24e35554a66d69a89619fefc4",
+      "additions": 148,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/importer-fixtures.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "ae18ca7d4f88c2e3edec9ad331727b5648fdab93",
+      "additions": 248,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/importer-hashes-duplicates.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "289ad5b6c3f3d04a3ec18776ee534fe86d982e03",
+      "additions": 247,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/importer-rows.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "2421c74e1b4372abd33ee1883de6eed4a9b67f02",
+      "additions": 295,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/importer-totals.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "f3abd404bb9cc657d7ffef097d3ab86c9b3c3336",
+      "additions": 149,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/money-strict.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "2af05a66c74abb59b6accc51915120eadd2015a0",
+      "additions": 96,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/parser-fixtures.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "ad1379c571355d6e7115f4ba5a40e5f9103893b9",
+      "additions": 67,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/parser.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "54cb781520fc18216c0ca6bbe27b0022b07daa25",
+      "additions": 834,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/receipt-fixtures.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "328cb9db194327b0dbc905da00c23d0a6d189125",
+      "additions": 126,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/receipt-options.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "94e0cb726613c67131d04d514714945ce667f83b",
+      "additions": 238,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/receipt-parse.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "d4ea0ebd7d6f7d6ab1455db094d2692f8325239b",
+      "additions": 267,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/receipt-verify.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "6c6411d0f5abf33617881632a0c105f3a6cbde0b",
+      "additions": 211,
+      "deletions": 0,
+      "static_examination_complete": true
+    },
+    {
+      "path": "tests/recurring.test.ts",
+      "status": "added",
+      "base_blob_sha": null,
+      "head_blob_sha": "1e85b2ca448d826cd03f6d032eed92d534419f2a",
+      "additions": 297,
+      "deletions": 0,
+      "static_examination_complete": true
+    }
+  ]
+}

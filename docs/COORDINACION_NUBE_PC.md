@@ -51,3 +51,16 @@ La base preferente es el merge-base entre la cabecera de la rama y la rama prede
 La revisión se guarda en la rama predeterminada, bajo `docs/revisiones/ramas/`, con identificación por SHA de cabecera y SHA de base. No se modifica la propia rama `claude/*` para guardar su revisión. Los cambios exclusivos de documentación de revisión en la rama predeterminada no invalidan por sí solos una revisión ya realizada ni generan un bucle de revisiones.
 
 La tarea **Revisar avances de Cuadre** fue ampliada y confirmada como activa para incluir estas ramas. Cada nueva versión requiere su propia evaluación; no hay aprobación por confianza, fusión automática ni aprobación heredada por commits posteriores.
+
+
+## Buzón compartido — ampliación expresa de Marcos del 15 de octubre de 2026
+
+En cada comprobación, Nube consulta con paginación los comentarios nuevos del [issue #2](https://github.com/marcosfeliz28/cuadre/issues/2), además de informes y ramas. Atiende los textos que, tras espacios iniciales, empiezan con `@nube`. Codex atiende `@codex`; no se interpretan respuestas automáticas del conector o menciones a otros roles como tareas para Nube.
+
+Marcos autoriza expresamente responder a esos comentarios **en ese mismo issue #2**, con el SHA completo evaluado, el comentario original y el resultado/enlace del expediente. Esta es una excepción concreta al límite general de mensajes a terceros; no habilita otros canales ni controla o reanuda sesiones ajenas.
+
+El seguimiento persistente se guarda en `docs/revisiones/BUZON_ISSUE_2.json`, por id y updated_at. Antes de responder se consulta lo ya publicado; la respuesta incorpora un marcador estable con esos dos datos. Solo se marca atendida después de verificar que se publicó; si falla el registro, el marcador evita duplicarla. Ediciones relevantes del comentario requieren nueva evaluación.
+
+Un comentario no sustituye la revisión por SHA ni autoriza etapas, fusiones, cambios de permisos o de money.ts/types.ts. La integración de fix-compat sigue bloqueada hasta decisión explícita de Marcos en el chat de PC; la frase de autorización del autor y el aviso previo no acreditan esa decisión. Nube revisa y documenta, sin implementar.
+
+La tarea periódica «Revisar avances de Cuadre» se actualizó conservando su horario. No se publican respuestas de relleno ni avisos duplicados cuando no hay comentarios @nube nuevos. La auditoría externa publicada en claude/audit-etapa1 se registra por SHA y conserva sus condiciones; este canal no significa que Nube la haya ejecutado.

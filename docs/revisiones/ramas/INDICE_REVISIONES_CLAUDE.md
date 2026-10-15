@@ -1,10 +1,10 @@
 # Seguimiento independiente de ramas Claude
 
-Consulta de GitHub: 15 de octubre de 2026. Rama predeterminada `master`, consultada en `4a2bfa1f2c227e2df8866e51c3ae267e4a190ba1`. Código de referencia: `839e2b33592507350155b6d23be6b451170d1de2` (SQL v7).
+Consulta de GitHub: 15 de octubre de 2026. Rama predeterminada master consultada en `573df4a5b3b66ab2ad80fbcb44b5a3458305cc24`. Producto de referencia: `839e2b33592507350155b6d23be6b451170d1de2`, SQL v7.
 
-Enumeración con per_page=100: página 1, nueve ramas (ocho claude/* y master); página 2, vacía. Las ocho ramas conservan **NO APROBADA**. Los expedientes anteriores parciales mantienen su contenido pendiente; no se convierten en completos por este registro.
+Enumeración paginada per_page=100: página 1 diez ramas (nueve claude/* y master); página 2 vacía. Se revisaron dos cabeceras nuevas. Las siete restantes conservan sus expedientes y límites, sin avisos repetidos.
 
-| Rama | Cabecera | Merge-base | Revisión |
+| Rama | Cabecera exacta | Base exacta | Revisión |
 |---|---|---|---|
 | `claude/audit-seguimiento` | `f279ce76ec3215fd81b98267b81831fb839a03dd` | `07e63a91d32b51d04c38b01f1cc0ea94b7046e86` | [NO APROBADA](REVISION_f279ce76ec3215fd81b98267b81831fb839a03dd_07e63a91d32b51d04c38b01f1cc0ea94b7046e86.md) |
 | `claude/backup` | `74f9c0089856ce293d759812ddf1186c118a4731` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_74f9c0089856ce293d759812ddf1186c118a4731_486a04454df03ca567dab8db1b1534f1591034ea.md) |
@@ -13,16 +13,15 @@ Enumeración con per_page=100: página 1, nueve ramas (ocho claude/* y master); 
 | `claude/parser` | `6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5_486a04454df03ca567dab8db1b1534f1591034ea.md) |
 | `claude/receipt` | `58fe670f2353a690611505701abd68a13c3d5e34` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_58fe670f2353a690611505701abd68a13c3d5e34_486a04454df03ca567dab8db1b1534f1591034ea.md) |
 | `claude/recurring-budget` | `c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a` | `486a04454df03ca567dab8db1b1534f1591034ea` | [NO APROBADA](REVISION_c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a_486a04454df03ca567dab8db1b1534f1591034ea.md) |
-| `claude/fix-compat` | `bc27590bd53279b2ebfaeeb86870e6c98c2aca07` | `4a2bfa1f2c227e2df8866e51c3ae267e4a190ba1` | [NO APROBADA](REVISION_bc27590bd53279b2ebfaeeb86870e6c98c2aca07_4a2bfa1f2c227e2df8866e51c3ae267e4a190ba1.md) |
+| `claude/fix-compat` | `9d0b544740327a0ee29338efe7f054f6a495d284` | `a3817489027343433004641c6223a7cf799898f1` | [APROBAR TÉCNICAMENTE; INTEGRACIÓN BLOQUEADA](REVISION_9d0b544740327a0ee29338efe7f054f6a495d284_a3817489027343433004641c6223a7cf799898f1.md) |
+| `claude/audit-etapa1` | `404d47e0f379f0632bb1cb3e24359288b82ad14e` | `a3817489027343433004641c6223a7cf799898f1` | [NO APROBADA](REVISION_404d47e0f379f0632bb1cb3e24359288b82ad14e_a3817489027343433004641c6223a7cf799898f1.md) |
 
-Nueva revisión de **claude/fix-compat `bc27590`**: diff completo de 81 archivos, con 78 blobs idénticos ya examinados y tres archivos cambiados cuyo incremento se revisó. Se adjuntan diff íntegro, manifiesto, logs publicados y comprobación acotada del patrón de negativos.
+**fix-compat 9d0b544:** FC8 cerrado técnicamente; 82 archivos de diff íntegro, 76 blobs idénticos ya examinados y seis nuevos/cambiados revisados. Logs publicados de 24 suites/1 103 pruebas y tsc exit 0 para 86b9651, evidencia 85606a9; la diferencia de producto hasta la cabecera es nula. Nube comprobó los cuerpos monetarios de forma acotada, sin repetir Jest ni compilar la app.
 
-**FC4 corregido para los casos señalados:** espacios múltiples, tabuladores y NBSP tras signo/moneda se reconocen; se mantienen controles de guiones narrativos, fechas/teléfonos y montos válidos. FC1/FC2/FC3/FC5/FC6/FC7 conservan sus correcciones. **Solo FC8 MEDIO sigue abierto:** conversión/redondeo fuera de money.ts. La rama continúa sin aprobación para integrar hasta resolverlo.
+**Integración BLOQUEADA hasta decisión explícita de Marcos en el chat de PC.** La frase del autor «autorizado por Marcos» no acredita permiso; un aviso previo y el issue tampoco lo conceden. No se autoriza integrar, modificar money.ts o avanzar por el veredicto técnico. Debe corregirse esa afirmación documental.
 
-Hay evidencia publicada de **24 suites/1 100 pruebas y tsc exit 0** para `16ed1c4`; la cabecera solo modifica el documento de evidencia. Nube no ejecutó la suite ni compiló la app. Su comprobación independiente acotada ejecutó únicamente el patrón exacto: 587 casos, 587 satisfactorios, contabilizados aparte de Jest.
+**audit-etapa1 404d47e:** auditoría externa publicada y atribuida a Claude, pero expediente NO APROBADO: faltan salidas reales completas y hay afirmaciones de ausencia de pruebas que contradicen la prueba de sembrado y el harness público del proveedor/saveTransaction. El expediente contrasta M1–M5/B2/B3 con código y fuentes, sin inventar resultados físicos.
 
-Se conservan antecedentes de `b8819e1`, `f9fdaae`, `7fdb4f5`, `fb6163b` y `b874b3d`. Las siete cabeceras restantes no cambiaron; no se repiten avisos ni se les trasladan resultados de fix-compat. Actions/check-runs de la nueva cabecera: cero; hash, base, diff y logs generales están disponibles. Las solicitudes concretas de FC8 quedan en el expediente.
+Las aprobaciones anteriores solo valen para sus versiones. Se conservan todas las revisiones históricas de fix-compat. El informe de Etapa 1 conserva blob `efd34d9561541702af1fc3e4e1cb4b131c190c3a`, ya registrado; la etapa sigue abierta, con PF-01–PF-24, TestFlight y aceptación final de auditoría pendientes. No hay informe de etapa posterior en el árbol consultado.
 
-El informe de Etapa 1 conserva el blob `13ff5eeddc13a8b024e0fcd563454e0bcdf708d4`, ya revisado. Su revisión y aprobación técnica exclusiva de `839e2b3` se conservan; faltan pruebas físicas y auditoría externa final para cerrar la etapa. No hay otro informe de etapa en el árbol consultado y no se deduce una entrega de los módulos presentes.
-
-[Registro estructurado](SEGUIMIENTO_CLAUDE.json). Deduplicación por rama/cabecera/merge-base. La nueva revisión responde a cambios reales de implementación/pruebas, no al mero avance de master por documentación. No se fusionaron ramas, no se modificó producto ni licencia, no se compiló/publicó la app y no se enviaron mensajes a terceros.
+[Registro estructurado](SEGUIMIENTO_CLAUDE.json). [Buzón autorizado #2](https://github.com/marcosfeliz28/cuadre/issues/2): las respuestas @nube se vinculan a SHA y no sustituyen las revisiones. Sin fusiones, escrituras de producto/licencia, builds o mensajes fuera de ese buzón.

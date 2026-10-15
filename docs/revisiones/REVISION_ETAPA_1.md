@@ -1,5 +1,15 @@
 # REVISIÓN INDEPENDIENTE INCREMENTAL — Etapa 1
 
+## Complemento de auditoría externa y ramas — 15 de octubre de 2026
+
+Consulta de master: `573df4a5b3b66ab2ad80fbcb44b5a3458305cc24` (AGENTS actualizado para el buzón); informe sin cambios, blob `efd34d9561541702af1fc3e4e1cb4b131c190c3a`.
+
+Se registra la auditoría externa publicada y atribuida a Claude en `404d47e0f379f0632bb1cb3e24359288b82ad14e`, base `a3817489027343433004641c6223a7cf799898f1`: [contraste independiente completo](ramas/REVISION_404d47e0f379f0632bb1cb3e24359288b82ad14e_a3817489027343433004641c6223a7cf799898f1.md). Su autor declara APROBAR CON CAMBIOS, pero la aceptación del expediente queda **NO APROBADA** hasta completar logs y precisar afirmaciones de ausencia de pruebas. Existe la auditoría documental; no está acreditada su aceptación final ni el cierre de etapa.
+
+La revisión de fix-compat `9d0b544740327a0ee29338efe7f054f6a495d284`, base `a3817489027343433004641c6223a7cf799898f1`, [cierra FC8 técnicamente](ramas/REVISION_9d0b544740327a0ee29338efe7f054f6a495d284_a3817489027343433004641c6223a7cf799898f1.md). **La integración y cualquier cambio de money.ts por PC quedan bloqueados hasta decisión explícita de Marcos en su chat con PC.** No se toma «autorizado por Marcos» del autor, un aviso o el issue como prueba de ese permiso.
+
+El veredicto técnico anterior de 839e2b3 conserva su alcance histórico; estos expedientes no lo amplían ni eliminan las observaciones contrastadas de la auditoría. PF-01–PF-24, TestFlight, evidencia remota pendiente y aceptación externa siguen separados. No se repitieron pruebas de la app ni físicas, builds, merges o auditorías de Claude. No hay avance de etapa. El resto de este documento conserva sus antecedentes y limitaciones.
+
 ## Seguimiento documental vigente — 15 de octubre de 2026
 
 - Rama predeterminada resuelta mediante GitHub: `master`; **commit consultado: `63f57114baa58545a7f36697262f5e2826deecdb`**.

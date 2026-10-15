@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "repository": "marcosfeliz28/cuadre",
+  "issue_number": 2,
+  "checked_date": "2026-10-15",
+  "pagination": {
+    "per_page": 100,
+    "page_1_count": 5,
+    "page_2_count": 0
+  },
+  "read_comments": [
+    {
+      "id": 6196853130,
+      "updated_at": "2026-10-15T16:20:19Z",
+      "addressed_to_nube": false
+    },
+    {
+      "id": 6196855145,
+      "updated_at": "2026-10-15T16:20:25Z",
+      "addressed_to_nube": false
+    },
+    {
+      "id": 6196936894,
+      "updated_at": "2026-10-15T16:24:25Z",
+      "addressed_to_nube": false
+    },
+    {
+      "id": 6196938623,
+      "updated_at": "2026-10-15T16:24:31Z",
+      "addressed_to_nube": false
+    },
+    {
+      "id": 6196953827,
+      "updated_at": "2026-10-15T16:25:16Z",
+      "addressed_to_nube": true
+    }
+  ],
+  "requests": [
+    {
+      "comment_id": 6196953827,
+      "comment_updated_at": "2026-10-15T16:25:16Z",
+      "comment_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6196953827",
+      "status": "REVIEW_DOCUMENTS_PREPARED_REPLY_PENDING",
+      "evaluated_shas": [
+        "404d47e0f379f0632bb1cb3e24359288b82ad14e",
+        "9d0b544740327a0ee29338efe7f054f6a495d284"
+      ],
+      "comparison_base_sha": "a3817489027343433004641c6223a7cf799898f1",
+      "reply_marker": "<!-- cuadre-nube:reply-to:6196953827:2026-10-15T16:25:16Z -->",
+      "reply_comment_id": null,
+      "reply_url": null,
+      "review_paths": [
+        "docs/revisiones/ramas/REVISION_404d47e0f379f0632bb1cb3e24359288b82ad14e_a3817489027343433004641c6223a7cf799898f1.md",
+        "docs/revisiones/ramas/REVISION_9d0b544740327a0ee29338efe7f054f6a495d284_a3817489027343433004641c6223a7cf799898f1.md"
+      ]
+    }
+  ]
+}

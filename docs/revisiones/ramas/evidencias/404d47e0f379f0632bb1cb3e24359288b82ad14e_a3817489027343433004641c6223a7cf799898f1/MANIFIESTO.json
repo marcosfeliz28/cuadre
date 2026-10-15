@@ -1,0 +1,104 @@
+{
+  "repository": "marcosfeliz28/cuadre",
+  "branch": "claude/audit-etapa1",
+  "head_sha": "404d47e0f379f0632bb1cb3e24359288b82ad14e",
+  "base_sha": "a3817489027343433004641c6223a7cf799898f1",
+  "base_selection": "merge-base with default branch master",
+  "default_branch_sha_consulted": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24",
+  "reviewed_product_sha": "839e2b33592507350155b6d23be6b451170d1de2",
+  "diff": {
+    "files": 1,
+    "additions": 54,
+    "deletions": 0,
+    "patch_complete_by_line_count": true,
+    "tree_truncated": false
+  },
+  "files": [
+    {
+      "path": "docs/auditorias/AUDITORIA_FINAL_ETAPA_1_a381748.md",
+      "head_blob_sha": "750631aeb10cc1943bade51b57180953d21dbe15",
+      "base_blob_sha": null,
+      "static_examination_complete": true
+    }
+  ],
+  "static_review_complete": true,
+  "full_acceptance_review_complete": false,
+  "status": "NO_APROBADA",
+  "verdict": "RECHAZAR",
+  "missing_real_output": [
+    "npx jest --runInBand --testPathIgnorePatterns /.claude/",
+    "npx tsc --noEmit (explicit empty stdout and exit if silent)",
+    "npm audit --omit=dev with actual output and exit",
+    "exact source-log search command/output/exit",
+    "exact git diff/stat command/output/exit"
+  ],
+  "documentation_findings": [
+    {
+      "id": "AE1",
+      "severity": "MEDIO",
+      "reason": "Absolute absence-of-tests claims ignore published seed test and provider saveTransaction harness."
+    },
+    {
+      "id": "AE2",
+      "severity": "MEDIO",
+      "reason": "Commands summarized without complete actual execution logs."
+    }
+  ],
+  "source_evidence": [
+    {
+      "path": "src/context/AppDataContext.tsx",
+      "sha": "1f1557c40fef070121253947e3590e646df77cfb",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "src/context/SecurityContext.tsx",
+      "sha": "f8dd0f8e2436be10bd26a13d41b1b4a258db00ac",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "src/data/migrations.ts",
+      "sha": "58ad5a4f5e8035cf51cb27cdf21836f32580386f",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "src/data/repository.ts",
+      "sha": "0961577bc0825ec1e2a3ae7a6c31083c196a04a8",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "src/data/seed.ts",
+      "sha": "132a9e3f3d9a4e658cbe61089af8c1f971a45ebf",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "tests/repository.test.ts",
+      "sha": "0104b8e36b9208f0c8a1aff88edda365390bb4c8",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "src/features/transactions/TransactionModal.tsx",
+      "sha": "cb54a00b880508dadea2e4e2314c1c5e798ba766",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "docs/revisiones/evidencias/etapa-1-839e2b3/verify-incremental.cjs",
+      "sha": "eb9d485f8836aa73ca779f377fe55f306302af3d",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "docs/revisiones/evidencias/etapa-1-839e2b3/RESULTADOS_CONTROLES.md",
+      "sha": "8e03ff7163de0bbfe667ef6218899fbcb7b0aaeb",
+      "ref": "573df4a5b3b66ab2ad80fbcb44b5a3458305cc24"
+    },
+    {
+      "path": "src/domain/money.ts",
+      "sha": "846adc9d36a1a0681bd6b2ab477309de086c3b83",
+      "ref": "a3817489027343433004641c6223a7cf799898f1"
+    }
+  ],
+  "reviewer_reran_auditor_commands": false,
+  "reviewer_physical_tests": false,
+  "workflow_runs": 0,
+  "check_runs": 0,
+  "integration_authorized": false
+}
