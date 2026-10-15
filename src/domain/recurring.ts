@@ -13,7 +13,7 @@ import type { Currency, RecurringRule, Transaction } from './types';
  *   independiente de lo ya existente, para que llamar de nuevo sea idempotente.
  *   `truncated` cuenta los meses anteriores a la ventana que NO existen (no se recuperan).
  * - `existingMonthsByRule` debe incluir TAMBIÉN los meses de movimientos borrados lógicamente si
- *   se quiere respetar el borrado del usuario (el índice único de la BD ignora los borrados).
+ *   se quiere respetar el borrado del usuario (desde el esquema v4 el índice único NO ignora los borrados: el mes queda reservado).
  */
 
 export const DEFAULT_MAX_BACKFILL_MONTHS = 24;

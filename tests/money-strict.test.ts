@@ -42,7 +42,10 @@ describe('rateToMicros', () => {
     }
   });
 
-  test.todo('rechazar tasas sobre 1000 DOP por USD (hoy "5850" se acepta y multiplicaría por 100 un error de tecleo)');
+  test('rechaza tasas sobre 1000 DOP por USD (error de tecleo tipo "5850")', () => {
+    expect(() => rateToMicros('5850')).toThrow('Tasa fuera de rango');
+    expect(rateToMicros('1000')).toBe(1_000_000_000);
+  });
 });
 
 describe('assertAccountingDate', () => {
