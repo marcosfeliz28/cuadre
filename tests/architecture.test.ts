@@ -1,0 +1,18 @@
+import { can } from '../src/domain/entitlements';
+import { LATEST_SCHEMA_VERSION, MIGRATIONS } from '../src/data/migrations';
+
+describe('arquitectura', () => {
+  test('esquema actual es v3', () => expect(LATEST_SCHEMA_VERSION).toBe(3));
+  test('migraciones están ordenadas', () => expect(MIGRATIONS.map((item) => item.version)).toEqual([1, 2, 3]));
+  test('crea libros', () => expect(MIGRATIONS[0]?.sql).toContain('CREATE TABLE IF NOT EXISTS ledgers'));
+  test('crea transacciones con checks monetarios', () => expect(MIGRATIONS[0]?.sql).toContain('amount_minor INTEGER NOT NULL CHECK (amount_minor >= 0)'));
+  test('crea ImportRow', () => expect(MIGRATIONS[1]?.sql).toContain('CREATE TABLE IF NOT EXISTS import_rows'));
+  test('protege recurrentes por mes', () => expect(MIGRATIONS[2]?.sql).toContain('idx_recurring_one_per_month'));
+  test('free incluye respaldo', () => expect(can('FREE', 'backup')).toBe(true));
+  test('free no incluye negocio', () => expect(can('FREE', 'businessLedger')).toBe(false));
+  test('free no incluye OCR', () => expect(can('FREE', 'receiptOcr')).toBe(false));
+  test('pro incluye negocio', () => expect(can('PRO', 'businessLedger')).toBe(true));
+  test('pro incluye importación', () => expect(can('PRO', 'spreadsheetImport')).toBe(true));
+  test('pro incluye IA futura', () => expect(can('PRO', 'cloudAi')).toBe(true));
+});
+
