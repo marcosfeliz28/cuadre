@@ -1,6 +1,10 @@
 # Protocolo de pruebas físicas — Etapa 1
 
-La ejecución Android de este protocolo corresponde al siguiente APK candidato de Etapa 1. El plan iPhone/TestFlight se registra por separado más abajo y permanece pendiente:
+La ejecución Android vigente de este protocolo está **PENDIENTE de un nuevo candidato** que contenga M1/M2. Antes de iniciar PF-01–PF-24 deben registrarse aquí su build EAS, commit fuente, URL y SHA-256. El plan iPhone/TestFlight se registra por separado más abajo y permanece pendiente.
+
+## Antecedente histórico — no usar para aprobar la versión actual
+
+El artefacto siguiente corresponde a `4bbb616`/`839e2b3`, no contiene M1/M2 y queda conservado únicamente para trazabilidad:
 
 - Build EAS: `39dec9ea-2021-4b86-865a-6c2043d858d1`.
 - Código aprobado: `839e2b33592507350155b6d23be6b451170d1de2`.
@@ -8,7 +12,7 @@ La ejecución Android de este protocolo corresponde al siguiente APK candidato d
 - SHA-256 del APK descargado en PC: `69D81045B423F65C3FD2ACFB4D779FA083E2823EE8A39E833E829E4FE966A585`.
 - Enlace: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`.
 
-Para Android usar este candidato, no otro APK ni Expo Go como sustituto. Un control separado con otro artefacto debe identificarse expresamente y no valida por sí mismo al candidato. Usar únicamente datos sintéticos y no incluir descripciones financieras reales en capturas. Los datos EAS y SHA anteriores proceden de PC; Nube no los verificó por descarga (HTTP 403), según la revisión vigente.
+No ejecutar ni completar resultados del protocolo vigente con ese APK histórico. Cuando exista el nuevo candidato, usar exactamente ese artefacto identificado, no otro APK ni Expo Go como sustituto. Un control separado con otro artefacto debe identificarse expresamente y no valida por sí mismo al candidato vigente. Usar únicamente datos sintéticos y no incluir descripciones financieras reales en capturas. Los datos EAS y SHA históricos proceden de PC; Nube no los verificó por descarga (HTTP 403), según la revisión vigente.
 
 ## Identidad de la ejecución
 
@@ -65,7 +69,7 @@ Registrar la base previa y las diferencias esperadas en cada caso para evitar qu
 
 PF-19 a PF-24 ya están exigidos por la revisión vigente. No se inventan interruptores de depuración ni se pide a Marcos extraer claves o manipular datos reales. PC debe publicar un método reproducible, datos sintéticos y evidencia del entorno/artefacto utilizado antes de cada control; si el candidato no permite realizarlo con el medio disponible, marcar `BLOQUEADO` y conservarlo pendiente. Un mock de Node no sustituye el resultado nativo y un artefacto instrumentado separado no se atribuye al APK candidato.
 
-Evidencia estática parcial publicada por PC: [inspección nativa del APK](../etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md). Los tamaños, hashes por ABI y nombres SQLCipher encontrados son resultados de PC; Nube revisó únicamente su atribución y alcance documental, sin verificar de nuevo los bytes. No acredita cifrado, carga efectiva de bibliotecas, clave errónea ni SecureStore; PF-20/PF-21 conservan `PENDIENTE` hasta sus comprobaciones físicas. Una comprobación de emulador se registra por separado y no sustituye esas pruebas.
+Evidencia estática parcial histórica publicada por PC: [inspección nativa del APK anterior](../etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md). Los tamaños, hashes por ABI y nombres SQLCipher encontrados son resultados de PC; Nube revisó únicamente su atribución y alcance documental, sin verificar de nuevo los bytes. No acredita el nuevo candidato, cifrado, carga efectiva de bibliotecas, clave errónea ni SecureStore; PF-20/PF-21 conservan `PENDIENTE` hasta sus comprobaciones físicas. Una comprobación de emulador se registra por separado y no sustituye esas pruebas.
 
 | ID | Pasos | Resultado esperado | Resultado real | Evidencia/nota |
 |---|---|---|---|---|

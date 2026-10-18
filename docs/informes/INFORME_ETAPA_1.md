@@ -130,15 +130,17 @@ EXIT_CODE=1
 
 No se modificaron ni excluyeron dependencias en el alcance autorizado de M1/M2. El resultado no se presenta como Doctor verde.
 
-### Empaquetado JavaScript Android
+### Empaquetado JavaScript Android (evidencia histórica)
 
 - Comando ejecutado: `npx expo export --platform android --output-dir dist-validation`
 - Resultado real: `Android Bundled`, 1,708 módulos, bundle Hermes de 3.7 MB, código de salida `0`.
+- Alcance: ejecución anterior sobre el código aprobado `839e2b3`; no se repitió sobre `ca9f239` y no acredita M1/M2.
 
-### Empaquetado JavaScript iOS
+### Empaquetado JavaScript iOS (evidencia histórica)
 
 - Comando ejecutado: `npx expo export --platform ios --output-dir dist-validation-ios`
 - Resultado real: `iOS Bundled`, 1,583 módulos, bundle Hermes de 3.4 MB, código de salida `0`.
+- Alcance: ejecución anterior sobre el código aprobado `839e2b3`; no se repitió sobre `ca9f239` y no acredita M1/M2.
 
 ### EAS Build Android
 
@@ -150,7 +152,7 @@ No se modificaron ni excluyeron dependencias en el alcance autorizado de M1/M2. 
 - Build técnicamente aprobado con cambios: `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` (`f47abf794bdc43ba0afe04cba4a341ae1567c3a6`), reemplazado para cerrar el caso legado restante de R12.
 - Build candidato previo: `39dec9ea-2021-4b86-865a-6c2043d858d1`, generado después de la aprobación técnica independiente del código `839e2b33592507350155b6d23be6b451170d1de2` y desde el commit documental `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`. No contiene M1/M2 y queda reemplazado para la aprobación final.
 - Estado: **FINISHED**, completado el 15 de octubre de 2026 a las 09:02:07 UTC.
-- APK candidato: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`.
+- APK histórico de ese build: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`. Se conserva solo como antecedente y no debe usarse para aprobar la versión actual.
 - Verificación desde PC realizada el 15 de octubre de 2026: redirecciones seguidas hasta HTTP `200`, tipo `application/octet-stream`, longitud `131948267` bytes y nombre final `application-39dec9ea-2021-4b86-865a-6c2043d858d1.apk`.
 - Descarga completa verificada: SHA-256 `69D81045B423F65C3FD2ACFB4D779FA083E2823EE8A39E833E829E4FE966A585`; contenedor APK/ZIP legible con 1,319 entradas, `AndroidManifest.xml`, `classes.dex` y 100 bibliotecas nativas `.so`.
 
@@ -182,10 +184,10 @@ No se modificaron ni excluyeron dependencias en el alcance autorizado de M1/M2. 
 
 ### Android
 
-1. Descargar el APK candidato definitivo: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`. No usar los APK anteriores para la aprobación final.
-2. Descargar el archivo y confirmar que Android identifica el paquete `com.marcosfeliz.cuadre`.
-3. En Android, autorizar temporalmente la instalación desde el navegador si el sistema lo solicita.
-4. Instalar Cuadre. No usar Expo Go: SQLCipher y la autenticación nativa requieren este build.
+1. Esperar a que se publique el nuevo candidato con build EAS, commit fuente y SHA-256 identificados; actualmente figura `PENDIENTE`.
+2. No usar el APK histórico `39dec9ea-2021-4b86-865a-6c2043d858d1` para aprobar M1/M2 ni completar el protocolo vigente.
+3. Cuando exista el candidato vigente, descargarlo y confirmar que Android identifica el paquete `com.marcosfeliz.cuadre`.
+4. Autorizar temporalmente la instalación desde el navegador si Android lo solicita e instalar Cuadre. No usar Expo Go: SQLCipher y la autenticación nativa requieren un build nativo.
 
 Para regenerarlo desde Windows:
 
@@ -227,7 +229,7 @@ Registro obligatorio de resultados: [protocolo físico de Etapa 1](../revisiones
 - Commit de implementación corregida inicial: `e6eb0ce`.
 - Commit de correcciones tras auditoría de Claude: `1eff60fbecdba4ff0a5411c6eb9862ddc4142763`.
 - Commit de código aprobado técnicamente por ChatGPT Nube: `839e2b33592507350155b6d23be6b451170d1de2`.
-- Commit de la revisión aprobatoria y fuente exacta del APK candidato: `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`.
+- Commit de la revisión aprobatoria y fuente exacta del APK histórico anterior: `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`.
 - Commit de M1/M2: `4f78a39cdfcea07dc53f5537cda8ab9631d671cb`; precisión del aviso y evidencia vigente: `ca9f239adcd75d9c50f9b409778b9902d8ce9590`.
 - Commit base corregido del primer build EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac` (APK ya reemplazado).
 - Revisión independiente actual: `docs/revisiones/REVISION_ETAPA_1.md`; aprobó con cambios M1/M2 en `4f78a39`, solicitó esta evidencia y mantiene abiertas las demás puertas de la Etapa 1.
