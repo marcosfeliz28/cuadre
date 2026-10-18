@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-18",
+  "reviewer": "ChatGPT Nube",
+  "repository": "marcosfeliz28/cuadre",
+  "default_branch": "master",
+  "consulted_commit": "215a937f2c170815167c4310e562a695a3625eac",
+  "comparison_base": "8a8db7d7d54487295e7da9b95e28a329019a9a05",
+  "code_commit_unchanged": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+  "scope": "documentary_DOC-ARTEFACTO_only",
+  "diff": {
+    "path": "docs/revisiones/evidencias/etapa-1-215a937/DIFF_COMPLETO.patch",
+    "files": 2,
+    "additions": 17,
+    "deletions": 11,
+    "patch_reconstruction_checks": [
+      {
+        "path": "docs/informes/INFORME_ETAPA_1.md",
+        "before_blob": "a8683ca5af791409eb56bc1458e610ed12f8c383",
+        "after_blob": "529a499157b4e00fd293a93914f766f9c883498d",
+        "additions": 10,
+        "deletions": 8,
+        "patch_reconstructs_exact_blob": true
+      },
+      {
+        "path": "docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md",
+        "before_blob": "ebebd5daad8ba32dc95057ab8ab63fb5696ff0c6",
+        "after_blob": "280574f5ce1a1d8a19e62f8f470bf378909005c6",
+        "additions": 7,
+        "deletions": 3,
+        "patch_reconstructs_exact_blob": true
+      }
+    ]
+  },
+  "complete_trees": true,
+  "tree_scope": {
+    "changed_from_parent": [
+      "docs/informes/INFORME_ETAPA_1.md",
+      "docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md"
+    ],
+    "non_documentation_changed_since_ca9": []
+  },
+  "documentary_check_results": {
+    "scope_is_exactly_two_docs": true,
+    "product_identical_to_ca9": true,
+    "pf_cases_count": 24,
+    "pf_cases_unchanged": true,
+    "all_pf_results_pending": true,
+    "no_definitive_apk_claim": true,
+    "current_android_candidate_pending": true,
+    "old_apk_explicitly_historical": true,
+    "protocol_old_apk_prohibited": true,
+    "metro_historical_statements": 2
+  },
+  "line_evidence": {
+    "docs/informes/INFORME_ETAPA_1.md": [
+      {
+        "line": 133,
+        "text": "### Empaquetado JavaScript Android (evidencia histórica)"
+      },
+      {
+        "line": 137,
+        "text": "- Alcance: ejecución anterior sobre el código aprobado `839e2b3`; no se repitió sobre `ca9f239` y no acredita M1/M2."
+      },
+      {
+        "line": 139,
+        "text": "### Empaquetado JavaScript iOS (evidencia histórica)"
+      },
+      {
+        "line": 143,
+        "text": "- Alcance: ejecución anterior sobre el código aprobado `839e2b3`; no se repitió sobre `ca9f239` y no acredita M1/M2."
+      },
+      {
+        "line": 155,
+        "text": "- APK histórico de ese build: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`. Se conserva solo como antecedente y no debe usarse para aprobar la versión actual."
+      },
+      {
+        "line": 187,
+        "text": "1. Esperar a que se publique el nuevo candidato con build EAS, commit fuente y SHA-256 identificados; actualmente figura `PENDIENTE`."
+      },
+      {
+        "line": 188,
+        "text": "2. No usar el APK histórico `39dec9ea-2021-4b86-865a-6c2043d858d1` para aprobar M1/M2 ni completar el protocolo vigente."
+      }
+    ],
+    "docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md": [
+      {
+        "line": 3,
+        "text": "La ejecución Android vigente de este protocolo está **PENDIENTE de un nuevo candidato** que contenga M1/M2. Antes de iniciar PF-01–PF-24 deben registrarse aquí su build EAS, commit fuente, URL y SHA-256. El plan iPhone/TestFlight se registra por separado más abajo y permanece pendiente."
+      },
+      {
+        "line": 5,
+        "text": "## Antecedente histórico — no usar para aprobar la versión actual"
+      },
+      {
+        "line": 15,
+        "text": "No ejecutar ni completar resultados del protocolo vigente con ese APK histórico. Cuando exista el nuevo candidato, usar exactamente ese artefacto identificado, no otro APK ni Expo Go como sustituto. Un control separado con otro artefacto debe identificarse expresamente y no valida por sí mismo al candidato vigente. Usar únicamente datos sintéticos y no incluir descripciones financieras reales en capturas. Los datos EAS y SHA históricos proceden de PC; Nube no los verificó por descarga (HTTP 403), según la revisión vigente."
+      },
+      {
+        "line": 72,
+        "text": "Evidencia estática parcial histórica publicada por PC: [inspección nativa del APK anterior](../etapa-1-apk-39dec9ea/INSPECCION_NATIVA_PC.md). Los tamaños, hashes por ABI y nombres SQLCipher encontrados son resultados de PC; Nube revisó únicamente su atribución y alcance documental, sin verificar de nuevo los bytes. No acredita el nuevo candidato, cifrado, carga efectiva de bibliotecas, clave errónea ni SecureStore; PF-20/PF-21 conservan `PENDIENTE` hasta sus comprobaciones físicas. Una comprobación de emulador se registra por separado y no sustituye esas pruebas."
+      }
+    ]
+  },
+  "instructions": [
+    {
+      "path": "AGENTS.md",
+      "sha": "e0bfc708d42164db1c0fdbab65f2b87c96a8d75b"
+    },
+    {
+      "path": "docs/GUIA.md",
+      "sha": "0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce"
+    },
+    {
+      "path": "docs/SISTEMA.md",
+      "sha": "e4125c9e3776a33a395160b63ba0404300e71c68"
+    },
+    {
+      "path": "docs/DECISIONES_V3_2.md",
+      "sha": "0240977cb42df54b5b69530fbb0e5af5b56bbad0"
+    }
+  ],
+  "preserved_prior_evidence": {
+    "review_commit": "146c894d9f08bf7447e74d7f80923d521640faca",
+    "review_blob": "c05aaec5eb7c7b285e551f11706e924e3bb24bd6",
+    "author_log_path": "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md",
+    "author_log_blob": "1a48394af9dc6c742d5d3735201e4e6b851f9dac",
+    "source_checkout": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+    "targeted_tests": 68,
+    "full_tests": 111,
+    "typecheck_exit": 0,
+    "doctor_exit": 1,
+    "doctor_checks": "20/21",
+    "rerun_by_cloud": false
+  },
+  "critical_non_documentation_blob_identity": [
+    {
+      "path": "LICENSE",
+      "sha": "8f64e4baaf2a862dfaf28989edbe0d704948cd6a",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "app.json",
+      "sha": "7df0b238aaf5cff9974065e87fa3fd2bf03bb359",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "app/_layout.tsx",
+      "sha": "e38e9a54c66faef25b001225a47e0cce3f76df3c",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "app/category/[id].tsx",
+      "sha": "bf1e430a1b3c46b869c45462f834d5ef36190641",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "app/index.tsx",
+      "sha": "9cb506f3ed9d54a450d56c816555082bfb77db23",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "app/settings.tsx",
+      "sha": "2859d7b59abc76993bcf290c9957dfd01485013b",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "eas.json",
+      "sha": "633b5267bf592bf016c0a1cffb0e126e3eec4d93",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha": "031d465e6bbd082497db9328c02f02a86e48ce0f",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "package.json",
+      "sha": "82e572cddd7adcb44afc7ace166cc20e7f4eaf9a",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/components/DonutChart.tsx",
+      "sha": "65883066819a330a3c7c9d0e535a310d5a667497",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/components/ErrorState.tsx",
+      "sha": "4825f8e0c553dcbd425ce1cf7637345de42f0a48",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/context/AppDataContext.tsx",
+      "sha": "1f1557c40fef070121253947e3590e646df77cfb",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/context/SecurityContext.tsx",
+      "sha": "f8dd0f8e2436be10bd26a13d41b1b4a258db00ac",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/context/refreshSelection.ts",
+      "sha": "4501f7234a466ca99e090a75da087a1c2623ad15",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/data/database.ts",
+      "sha": "62beaf4d5195a360c93ecc646408d7c309f7d7d2",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/data/futureRepositories.ts",
+      "sha": "9dd3d9f037ea30acc98b2f3bdc7ac886e7af9097",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/data/migrations.ts",
+      "sha": "58ad5a4f5e8035cf51cb27cdf21836f32580386f",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/data/repository.ts",
+      "sha": "0961577bc0825ec1e2a3ae7a6c31083c196a04a8",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/data/seed.ts",
+      "sha": "132a9e3f3d9a4e658cbe61089af8c1f971a45ebf",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/data/writeQueue.ts",
+      "sha": "3bdaba7479dec1268e4851c2e66e0e3b46eabf2a",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/domain/aggregates.ts",
+      "sha": "69308bf32a52e25cdb52bb7f4ddbf08ed74b90ae",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/domain/date.ts",
+      "sha": "0851d925b1c24d8a6d4332ac555d939900a83eda",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/domain/entitlements.ts",
+      "sha": "cbddd756943fbb360487ba4e0fa1dc93d03cb578",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/domain/money.ts",
+      "sha": "d81edd41bd158f0236c8c337fb04682b0f0e571f",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/domain/types.ts",
+      "sha": "1a7c10e9f9bbe54c901a2765874593b9563b3974",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/features/home/HomeScreen.tsx",
+      "sha": "82db19c2d2b35f2b02f6ca85dd72e433933dd498",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/features/transactions/TransactionModal.tsx",
+      "sha": "8d15d25fba699d7393b8bd97aa262bb6b51b0bd8",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "src/i18n/index.ts",
+      "sha": "1b973a454ae04a4030fb886b2d364369729dd539",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/aggregates.test.ts",
+      "sha": "dd7cf80ffd6f39deb2024f616135f294396ecd31",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/architecture.test.ts",
+      "sha": "8505fb29822c21341dc00b1978bfba712171e046",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/database.test.ts",
+      "sha": "b93ca06c87a62879d4066ae47e99a57f9221c21a",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/fixtures/README.md",
+      "sha": "229a94ad4ae393053dbf2f0b5ddbc5dae1751dcc",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/futureRepositories.test.ts",
+      "sha": "6723e0da285c3e59949e0b8d906652b4111acdd7",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/migrations.test.ts",
+      "sha": "87ef3be322f3b6b31254a9ad934fb3dd8cc15d75",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/money.test.ts",
+      "sha": "32e563ca54c4d1a17ada8c57b787a5e3aaa0c0e3",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/refreshSelection.test.ts",
+      "sha": "98631db86eeb90573afd2bdef991b81d69b95926",
+      "identical_to_ca9": true
+    },
+    {
+      "path": "tests/repository.test.ts",
+      "sha": "0104b8e36b9208f0c8a1aff88edda365390bb4c8",
+      "identical_to_ca9": true
+    }
+  ],
+  "branch_pagination": {
+    "per_page": 100,
+    "page_1_count": 11,
+    "page_2_count": 0
+  },
+  "branch_head_merge_base_checks": [
+    {
+      "branch": "claude/audit-etapa1",
+      "head": "42b34bfcedb70e4461f38b8458ba05e91262602c",
+      "base": "a3817489027343433004641c6223a7cf799898f1",
+      "recorded_base": "a3817489027343433004641c6223a7cf799898f1",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/audit-seguimiento",
+      "head": "f279ce76ec3215fd81b98267b81831fb839a03dd",
+      "base": "07e63a91d32b51d04c38b01f1cc0ea94b7046e86",
+      "recorded_base": "07e63a91d32b51d04c38b01f1cc0ea94b7046e86",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/backup",
+      "head": "74f9c0089856ce293d759812ddf1186c118a4731",
+      "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "recorded_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/fix-compat",
+      "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+      "base": "a3817489027343433004641c6223a7cf799898f1",
+      "recorded_base": "a3817489027343433004641c6223a7cf799898f1",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/importer",
+      "head": "049d8b378d89efa8f180b61c8eccf004971a1794",
+      "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "recorded_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/integration-v2",
+      "head": "29ce288d612c5b87ea76f8b780be68a61c090d6a",
+      "base": "4b286d0d95dc94ea7be8a83f808d9b702dc30bac",
+      "recorded_base": "4b286d0d95dc94ea7be8a83f808d9b702dc30bac",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/parser",
+      "head": "6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5",
+      "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "recorded_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/plan-etapas-2-3",
+      "head": "7a47aed606684163da08b24a195e4bd76727f822",
+      "base": "fd20619b5a5d90314ded00df0dcd83624a16ada5",
+      "recorded_base": "fd20619b5a5d90314ded00df0dcd83624a16ada5",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/receipt",
+      "head": "58fe670f2353a690611505701abd68a13c3d5e34",
+      "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "recorded_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "pair_unchanged": true
+    },
+    {
+      "branch": "claude/recurring-budget",
+      "head": "c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a",
+      "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "recorded_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+      "pair_unchanged": true
+    }
+  ],
+  "new_branch_reviews_created": 0,
+  "mailbox": {
+    "issue": 2,
+    "page_1_count": 16,
+    "page_2_count": 0,
+    "request_id": 6252635761,
+    "request_updated_at": "2026-10-18T17:01:42Z"
+  },
+  "documentary_verdict": "APROBAR",
+  "product_technical_status": "APROBAR_CON_CAMBIOS_RETAINED_NOT_REISSUED",
+  "closed_findings": [
+    "M1M2-E1",
+    "M1M2-E2",
+    "DOC-ARTEFACTO"
+  ],
+  "retained_open_finding": {
+    "id": "CHECK-DOCTOR",
+    "severity": "MEDIO",
+    "reason": "Published PC Doctor output remains 20/21 exit 1; packages unchanged"
+  },
+  "stage_1_closed": false,
+  "physical_tests_executed": false,
+  "application_tests_executed_by_cloud": false,
+  "builds_or_exports_executed": false,
+  "product_or_dependency_changes_by_cloud": false
+}

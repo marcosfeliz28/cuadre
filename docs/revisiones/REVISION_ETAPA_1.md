@@ -1,98 +1,63 @@
-# REVISIÓN INDEPENDIENTE INCREMENTAL — Etapa 1, cierre M1M2-E1/E2
+# REVISIÓN INDEPENDIENTE — Etapa 1, cierre documental DOC-ARTEFACTO
 
 Fecha: 18 de octubre de 2026. Revisor: ChatGPT Nube.
 
 ## Identidad y alcance
 
-- Rama predeterminada resuelta mediante GitHub: **master**.
-- **Commit del informe consultado: `6fc44efa707eca7c224067a20e9815b52297c380`**, padre `ca9f239adcd75d9c50f9b409778b9902d8ce9590`.
-- **Código evaluado: `ca9f239adcd75d9c50f9b409778b9902d8ce9590`**, padre/base de comparación `ee14700b73e2ff524c77e5c3e129790984f5da39`.
-- **Informe: `docs/informes/INFORME_ETAPA_1.md`, blob `a8683ca5af791409eb56bc1458e610ed12f8c383`.** Sustituye el blob anterior `efd34d9561541702af1fc3e4e1cb4b131c190c3a`.
-- Salidas PC: [SALIDAS.md](../informes/evidencias/etapa-1-ca9f239/SALIDAS.md), blob `1a48394af9dc6c742d5d3735201e4e6b851f9dac`, checkout declarado exacto `ca9f239adcd75d9c50f9b409778b9902d8ce9590`.
-- Solicitud expresa de Marcos y [comentario 6252540820](https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6252540820), versión `2026-10-18T16:52:49Z`. La revisión no autoriza modificar producto/dependencias, integrar Claude, compilar ni avanzar de etapa.
-- AGENTS, GUIA, SISTEMA y DECISIONES_V3_2 se leyeron en el commit consultado; mantienen respectivamente blobs `e0bfc708d42164db1c0fdbab65f2b87c96a8d75b`, `0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce`, `e4125c9e3776a33a395160b63ba0404300e71c68` y `0240977cb42df54b5b69530fbb0e5af5b56bbad0`.
-- Antecedente íntegro: [revisión M1/M2 anterior](https://github.com/marcosfeliz28/cuadre/blob/ee14700b73e2ff524c77e5c3e129790984f5da39/docs/revisiones/REVISION_ETAPA_1.md). Conserva las revisiones, harness y aprobaciones históricas de 839e2b3/4bbb616; no se atribuyen sus ejecuciones a esta versión.
+- Rama predeterminada resuelta por GitHub: **master**.
+- **Commit documental consultado: `215a937f2c170815167c4310e562a695a3625eac`. Padre/base exacta: `8a8db7d7d54487295e7da9b95e28a329019a9a05`.**
+- **Informe: `docs/informes/INFORME_ETAPA_1.md`, blob `529a499157b4e00fd293a93914f766f9c883498d`**, anterior `a8683ca5af791409eb56bc1458e610ed12f8c383`.
+- Protocolo consultado: `docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md`, blob `280574f5ce1a1d8a19e62f8f470bf378909005c6`, anterior `ebebd5daad8ba32dc95057ab8ab63fb5696ff0c6`.
+- Solicitud de Marcos y [comentario 6252635761](https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6252635761), versión `2026-10-18T17:01:42Z`.
+- [Revisión anterior íntegra](https://github.com/marcosfeliz28/cuadre/blob/146c894d9f08bf7447e74d7f80923d521640faca/docs/revisiones/REVISION_ETAPA_1.md): conserva la evaluación de ca9f239/6fc44ef, sus comprobaciones y antecedentes. Esta revisión actualiza el estado documental; no reabre ni sustituye sus pruebas por ejecuciones nuevas.
+- AGENTS, GUIA, SISTEMA y DECISIONES_V3_2 se consultaron en este commit y conservan sus blobs anteriores: `e0bfc708d42164db1c0fdbab65f2b87c96a8d75b`, `0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce`, `e4125c9e3776a33a395160b63ba0404300e71c68`, `0240977cb42df54b5b69530fbb0e5af5b56bbad0`.
 
 ## 1. Veredicto
 
-**APROBAR CON CAMBIOS la entrega incremental exacta de ca9f239 + 6fc44ef. M1M2-E1 y M1M2-E2 quedan CERRADOS.** Se acepta técnicamente la corrección del aviso y su regresión, y se verifica la entrega de evidencia PC vinculada a ese código. Persisten una contradicción documental sobre el APK y el check de Doctor fallido.
+**APROBAR la corrección documental exacta de 215a937. DOC-ARTEFACTO CERRADO.** No se identifican nuevos hallazgos CRÍTICOS, ALTOS o MEDIOS en este cambio documental.
 
-**Etapa 1 ABIERTA.** Esta aprobación incremental no equivale a aprobación final de toda la etapa ni habilita Etapas 2/3, integración o cambios de paquetes. No hay un nuevo CRÍTICO o ALTO demostrado en este diff.
+La entrega técnica de producto conserva **APROBAR CON CAMBIOS**, con **CHECK-DOCTOR MEDIO abierto** y las demás condiciones de la revisión anterior. **Etapa 1 sigue ABIERTA:** candidato vigente, pruebas físicas Android/iPhone/TestFlight y auditoría externa final aplicable pendientes. Esta aprobación documental no autoriza cambios de producto, dependencias, Claude, compilaciones, publicaciones o avance de etapa.
 
-## 2. Diff y comprobación de las correcciones
+## 2. Comprobación del cierre
 
-[Diff completo ca9f239](evidencias/etapa-1-6fc44ef/DIFF_CA9.patch): dos archivos, **+8/-1**; cambia solamente el texto del error en money.ts y añade dos casos parametrizados en tests/money.test.ts.
+[Diff completo](evidencias/etapa-1-215a937/DIFF_COMPLETO.patch): **dos documentos, +17/-11**. Se leyeron ambos textos nuevos y se reconstruyeron los parches sobre sus extremos completos; el resultado coincide exactamente con los blobs nuevos. Los árboles completos confirman que no cambió ningún otro archivo frente al padre.
 
-[Diff completo 6fc44ef](evidencias/etapa-1-6fc44ef/DIFF_6FC.patch): dos documentos, **+154/-13**. Los cuatro parches se reconstruyeron contra los textos completos de sus extremos y producen exactamente los blobs nuevos; no quedan hunks omitidos. Los árboles completos confirman que entre ca9f239 y 6fc44ef solo cambian el informe y SALIDAS.md. Producto, pruebas, configuración, dependencias y licencia son idénticos entre la versión ejecutada por PC y la versión documental.
-
-**M1M2-E2 cerrado:** money.ts:28 ofrece `10555`, `10,555.00`, `10.555,00` para miles y `10.55` para decimales. Todas esas alternativas producen los centavos esperados; la anterior instrucción «añade .00» desapareció. tests/money.test.ts:26 cubre el mensaje para coma y punto. Las pruebas existentes de alternativas válidas permanecen.
-
-La corrección mantiene el rechazo de `10,555`/`10.555`, negativos y texto mezclado. El formulario sigue parseando antes de guardar; al fallar conserva el texto, presenta Alert y libera saving sin llamar a saveTransaction/onClose. Es una traza estática, no una prueba de UI.
-
-**Regresión crítica histórica comprobada:** TransactionModal continúa usando formatMinorForInput para importes y formatRateMicros para tasas. rateToMicros tiene parser propio de hasta seis decimales. La prueba publicada «editar US$10 a tasa 60 conserva RD$600» permanece en tests/money.test.ts:62. En la comprobación propia acotada, editar/parsear US$10 a tasa 60 conserva **60 000 centavos DOP**, y la tasa 60.123456 conserva sus micros; no se reproduce el antiguo salto a 600 000 000.
-
-**M1M2-E1 cerrado:** el informe nuevo y las salidas completas identifican SHA, entorno Windows/PowerShell/Node/npm, comandos y exits. La evidencia vigente es de **68/111** casos sobre ca9f239; sustituye la petición anterior de 66/109 sobre 4f78a39, cuyo aumento de dos casos concuerda con la regresión añadida. No se exige inventar logs históricos de 4f78a39.
-
-## 3. Pruebas publicadas y evidencia propia
-
-| Autor / comando | Resultado examinado | Alcance |
-|---|---|---|
-| PC: `npx jest --runInBand tests/money.test.ts tests/architecture.test.ts` | 2 suites, **68/68**, exit 0 | Funciones monetarias y control estructural del formulario |
-| PC: `npm test` | 8 suites, **111/111**, exit 0 | Incluye repositorios, SQL de migraciones, libros y refrescos |
-| PC: `npm run typecheck` | tsc sin diagnósticos publicados, exit 0 | TypeScript |
-| PC: `npm run doctor` | **20/21, exit 1** | Único check fallido: versiones Expo/router |
-| Nube: cuerpos de funciones puras en aislado JavaScript | **22 comprobaciones, 22 satisfactorias** | Aviso exacto, alternativas, rechazo, extremos editables, tasas y regresión USD |
-
-[COMPROBACIONES.json](evidencias/etapa-1-6fc44ef/COMPROBACIONES.json) conserva fuente transformada, expectativas y resultados reales de Nube. Solo se retiraron elementos de tipos/export para evaluar las funciones pertinentes, sin cambiar sus cuerpos. **No es Jest, Node, Hermes, Expo ni ejecución de la app.** Las 111 pruebas, TypeScript y Doctor son salidas publicadas por PC, no comandos ejecutados por Nube. Actions y check-runs consultados para ambos SHAs: cero.
-
-[MANIFIESTO.json](evidencias/etapa-1-6fc44ef/MANIFIESTO.json) conserva blobs, comprobación de todos los parches, alcance de árboles, bases de ramas y atribución de evidencia. No se repitieron compilaciones, exportaciones ni descargas de APK. Las exportaciones Metro del informe no traen una nueva ejecución vinculada a ca9f239 en SALIDAS.md: permanecen como antecedentes sin validar esta versión.
-
-## 4. Hallazgos y condiciones abiertas
-
-### DOC-ARTEFACTO — MEDIO — instrucciones contradictorias del candidato
-
-**Comprobación:** informe línea 151 declara que el build `39dec9ea-2021-4b86-865a-6c2043d858d1`, fuente 4bbb616/839e2b3, no contiene M1/M2 y está reemplazado para aprobación final. La línea 185 vuelve a llamar «APK candidato definitivo» al mismo enlace y ordena descargarlo. El protocolo PF-01–PF-24, blob `ebebd5daad8ba32dc95057ab8ab63fb5696ff0c6`, líneas 5–11 todavía prescribe ese candidato antiguo.
-
-Esto puede dirigir las pruebas físicas al artefacto equivocado. No acredita una falla del binario ni invalida el cierre E1/E2.
-
-**PC:** marcar esas instrucciones como históricas y retirar la calificación de candidato definitivo vigente. Mantener el registro anterior intacto como antecedente y dejar la nueva ejecución física pendiente hasta que exista un candidato autorizado con build, commit fuente y SHA-256 identificados. No rellenar el protocolo con resultados ni atribuirle M1/M2 por cambiar un encabezado. Precisar también el carácter histórico/SHA de los resúmenes Metro; no se solicita compilarlos en esta revisión.
-
-### CHECK-DOCTOR — MEDIO — puerta técnica todavía no satisfecha
-
-**Comprobación:** SALIDAS.md:104–123 contiene 20/21, exit 1, con `expo` esperado `~57.0.30` frente a `57.0.29` y `expo-router` esperado `~57.0.28` frente a `57.0.27`. El informe refleja correctamente el fallo. La salida respalda que ese es el único check fallido; no prueba que los 20 restantes se ejecutaran en un teléfono.
-
-El registro honesto cierra E1; **Doctor no queda verde ni se exime su puerta de aceptación**. No se ha demostrado una rotura de ejecución por esos parches.
-
-**PC:** conservar el fallo y preparar su tratamiento por separado dentro de las autorizaciones de Marcos, con compatibilidad y salidas sobre el SHA resultante cuando proceda. No actualizar, excluir paquetes ni usar force bajo esta revisión.
-
-## 5. Controles de Etapa 1 y v3.2
-
-| Control | Contraste en 6fc44ef |
+| Requisito de DOC-ARTEFACTO | Evidencia en 215a937 |
 |---|---|
-| Dinero | Enteros/BigInt, conversión mitad hacia arriba, tasa histórica independiente y formato editable exacto conservados; pruebas y regresión consultadas. |
-| Persistencia / migraciones | database.ts comprueba cipher_version antes de migrar, valida clave antes de persistir una nueva y propaga errores; v1–v7, repositorios y pruebas no cambian. El SQL de tests usa node:sqlite; no acredita SQLCipher nativo. |
-| Calendario | Validación de mes/día/año y bisiesto real en date.ts, aplicada en formulario y repositorio; casos de fechas imposibles presentes. |
-| Libros | Consultas filtran ledger/mes, upsert impide cruzar libro/categoría y agregaciones filtran ledger. Se conservan pruebas de aislamiento, borrado y concurrencia. |
-| Seguridad | SecurityProvider conserva loading/error bloqueantes ante rechazo de lectura SecureStore. No se identifica una corrección de M3 o B2/B3 en estos dos commits; conservan el alcance y comprobaciones pendientes del expediente anterior. No se afirman fallos físicos nuevos. |
-| Pruebas | Hay logs PC completos para las comprobaciones indicadas; las regresiones de arquitectura son estáticas. No prueban navegación, errores nativos, cifrado real ni autenticación física. |
-| Alcance | Solo mensaje/regresión y dos documentos; sin esquemas nuevos, módulos Claude, IA, dependencias o cambios de licencia. ImportRow, presupuestos DOP y reserva mensual existentes no se presentan como entrega de etapas futuras. |
-| Tiendas | app.json/eas.json conservan configuración nativa/provisional. Siguen pendientes binario vigente, TestFlight, publicador/identificador y demás comprobaciones de tienda aplicables. Los avisos npm audit históricos no son una medición actualizada sobre ca9f239. |
+| Retirar el APK antiguo como candidato definitivo | Informe:155 lo conserva solo como histórico; :187–188 deja el nuevo candidato PENDIENTE y prohíbe usar 39dec9ea para aprobar M1/M2. |
+| Protocolo vinculado al candidato correcto | Protocolo:3 exige build EAS, commit fuente, URL y SHA-256 del futuro candidato; :5–15 separa el antecedente y prohíbe completar el protocolo vigente con él. |
+| Inspección nativa anterior no valida el candidato nuevo | Protocolo:72 la identifica como histórica y mantiene SQLCipher/SecureStore y PF-20/PF-21 pendientes. |
+| Exportaciones Metro anteriores no acreditan M1/M2 | Informe:133–143 las marca históricas, atribuidas por PC a 839e2b3, sin repetición sobre ca9f239. Es precisión de alcance publicada por PC; Nube no volvió a ejecutar ni acreditó una nueva ejecución de esos exports. |
+| Preservar pruebas y antecedentes sin inventar resultados | Las 24 filas PF-01–PF-24 son idénticas a las anteriores y mantienen resultado y evidencia PENDIENTE. Se conservan identidad y datos del APK histórico. |
 
-Las 10 ramas claude/* se enumeraron con paginación (11 ramas en página 1, página 2 vacía). Se resolvió nuevamente el merge-base de cada cabecera contra 6fc44ef: **las diez parejas de SHAs coinciden con el seguimiento persistente**. Se conservan sus expedientes y límites, incluidas las revisiones incompletas/no aprobadas. No se crean duplicados ni se declara una revisión completa nueva de esas ramas.
+La contradicción entre «reemplazado» y «definitivo» queda eliminada en el informe y en las instrucciones principales del protocolo. No se convierte el cambio de documentación en entrega de un nuevo binario ni en prueba física superada.
 
-fix-compat 9d0b544 conserva aprobación técnica contra a381748 e integración bloqueada; la política de montos requiere reconciliación con M1/M2 si Marcos autoriza integrar. La auditoría documental Claude 42b34bf corresponde al producto a381748; no audita por extensión ca9f239 ni cierra la etapa.
+## 3. Evidencia y controles conservados
 
-## 6. Instrucciones para PC y pruebas manuales
+[COMPROBACION_DOCUMENTAL.json](evidencias/etapa-1-215a937/COMPROBACION_DOCUMENTAL.json) registra commits/blobs, parches reconstruidos, identidad de árboles, 24 casos pendientes y bases de ramas. Son comprobaciones documentales de esta revisión, no pruebas de ejecución de la app.
 
-1. Conservar cerrados E1/E2 para estos SHAs; no reabrirlos por ausencia de logs que ya se publicaron.
-2. Corregir DOC-ARTEFACTO en documentación, separando el APK histórico del futuro candidato vigente y sus registros de pruebas.
-3. Mantener CHECK-DOCTOR, M3/B2/B3 y las demás puertas según su alcance; no incorporar producto, dependencias o Claude por esta revisión.
-4. Cuando corresponda bajo autorización separada, vincular el candidato final con el código realmente revisado y completar el protocolo físico y la auditoría externa aplicable. No avanzar de etapa.
+Todos los blobs fuera de docs/ son idénticos a `ca9f239adcd75d9c50f9b409778b9902d8ce9590`, incluidas pruebas, dinero, formulario, persistencia, migraciones, libros, seguridad, configuración, package/lockfile y licencia. Se preservan los resultados y límites de la revisión anterior:
 
-No hace falta una nueva decisión de Marcos para guardar este veredicto. Las decisiones previas de publicador/identificador y autenticaciones Apple siguen siendo suyas; esta revisión no las resuelve.
+- **M1M2-E1 y E2 siguen cerrados.** Las [salidas PC](../informes/evidencias/etapa-1-ca9f239/SALIDAS.md), blob `1a48394af9dc6c742d5d3735201e4e6b851f9dac`, siguen vinculadas a ca9f239: 68/68 dirigidas, 111/111 completas y TypeScript exit 0. No se trasladan a un producto modificado, porque el producto es idéntico.
+- La regresión US$10/tasa 60 y los controles de inválidos/calendario, estado seguro SecureStore, motor SQLCipher y separación de libros conservan su revisión previa. El cambio documental no demuestra que hayan sido ejecutados en dispositivos.
+- **CHECK-DOCTOR — MEDIO, abierto:** misma salida PC 20/21, exit 1; expo 57.0.29 frente a ~57.0.30 y expo-router 57.0.27 frente a ~57.0.28. No se declara verde ni se exceptúa la puerta.
+- M3/B2/B3 conservan su alcance y comprobaciones pendientes. No se atribuyen correcciones ni defectos físicos nuevos a estos documentos.
+- El protocolo mantiene SQLCipher, clave/estado SecureStore, migración y conservación de historial, permisos FREE/PRO, respaldo del sistema y privacidad física como controles por artefacto. La política v3.2 y las puertas de tiendas siguen vigentes.
+- **No se ejecutaron Jest, TypeScript, Doctor, exports, builds, descargas o pruebas físicas en esta comprobación documental.** No se requiere repetir la suite solo por estas aclaraciones de texto.
 
-**En Android físico y en iPhone/TestFlight, con artefactos identificados de la versión final:** intentar `10.555` y `10,555`; verificar aviso legible, texto conservado y cero escrituras; corregir por separado a cada alternativa ofrecida y comprobar centavos/totales. Editar un centavo y US$10 a tasa 60 sin alterar dinero; probar tasa 60.123456, negativos/texto inválido, fechas imposibles, reembolsos y separación Personal/Negocio. Repetir persistencia, modo avión, bloqueo/cancelación, letra grande y modo oscuro. PC debe preparar PF-19–PF-24 para migraciones, SQLCipher, clave/estado SecureStore y permisos, con evidencia nativa por artefacto. **No realizadas por Nube; PF-01–PF-24 y la auditoría externa final permanecen pendientes.**
+Ramas: 11 en página 1, página 2 vacía; 10 claude/*. GitHub confirma nuevamente sus merge-base contra 215a937: las diez parejas head/base coinciden con el seguimiento persistente. Se preservan todos los veredictos y límites anteriores; no se generan revisiones duplicadas ni una aprobación nueva de código Claude. La auditoría documental 42b34bf corresponde al producto a381748, sin extensión automática a ca9f239 o al cierre final.
 
-## 7. Publicación y buzón
+## 4. Instrucciones y pruebas pendientes
 
-Solo se publica documentación de revisión, preservando antecedentes. La respuesta al comentario 6252540820 se publica después de verificar este guardado y utiliza marcador por id/updated_at. Su seguimiento persistente se marca atendido únicamente después de verificar la respuesta real. No se inicia ni reanuda ninguna sesión de PC/Claude, ni se envían mensajes fuera del issue #2 autorizado.
+1. Conservar cerrados DOC-ARTEFACTO y M1M2-E1/E2 para las versiones identificadas. No usar el APK 39dec9ea como candidato actual.
+2. Mantener CHECK-DOCTOR y el tratamiento separado de dependencias dentro de las autorizaciones de Marcos; esta revisión no permite actualizar ni excluir paquetes.
+3. Cuando proceda con autorización, identificar el candidato vigente y crear el registro de ejecución correspondiente sin borrar antecedentes. No rellenar resultados pendientes ni atribuir al APK anterior cambios que no contiene.
+4. Completar las demás condiciones técnicas, físicas y de auditoría sobre la versión final; no avanzar de etapa.
+
+No hace falta una decisión nueva de Marcos para aprobar este ajuste documental. Autenticaciones y decisiones de publicador/identificador siguen bajo su responsabilidad cuando correspondan.
+
+**Pruebas manuales en iPhone y Android, todavía pendientes:** PF-01–PF-24 sobre artefactos vigentes identificados. Incluir importes ambiguos y corrección sin escritura indebida, US$10/tasa 60 al editar sin pérdida, tasas históricas, entradas negativas/inválidas, calendario, reembolsos, libros/meses, persistencia y modo avión, bloqueo/biometría/cancelación, letra grande y modo oscuro; PC prepara los controles nativos de SQLCipher, SecureStore, migraciones y permisos. El registro TestFlight sigue separado. Nube no realiza estas pruebas ni la auditoría externa de Claude.
+
+## 5. Buzón y preservación
+
+Se responde al comentario 6252635761 después de verificar esta publicación, con SHA completo y enlace inmutable. Se conserva el marcador por id/updated_at y se registra como atendido solo tras comprobar la respuesta publicada. Se modifica únicamente documentación de revisión en master; sin producto, dependencias, licencia, cambios en ramas Claude, fusiones ni control de sesiones ajenas.
