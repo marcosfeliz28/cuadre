@@ -1,0 +1,159 @@
+{
+  "environment": "functions.exec JavaScript isolate; no Jest/Node/Hermes/app execution",
+  "source_sha": "d81edd41bd158f0236c8c337fb04682b0f0e571f",
+  "code_sha": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+  "transformed_source": "const RATE_SCALE = 1_000_000;\nconst DOP_RATE_MICROS = RATE_SCALE;\nconst MAX_RATE_MICROS = 1_000 * RATE_SCALE;\nconst MAX_SAFE_MINOR = 9_000_000_000_000;\n\nfunction assertSafeInteger(value, label) {\n  if (!Number.isSafeInteger(value)) throw new Error(`${label} debe ser un entero seguro`);\n}\n\nfunction assertMoneyMinor(value) {\n  assertSafeInteger(value, 'amountMinor');\n  if (value < 0 || value > MAX_SAFE_MINOR) throw new Error('amountMinor fuera de rango');\n}\n\nfunction parseAmountToMinor(input) {\n  let cleaned = input.trim();\n  cleaned = cleaned.replace(/^(?:RD\\$|US\\$|USD|DOP|\\$)\\s*/i, '');\n  cleaned = cleaned.replace(/\\s*(?:USD|DOP)$/i, '');\n  if (!cleaned || !/^[0-9., ]+$/.test(cleaned)) throw new Error('Monto inválido');\n\n  // Con un único separador y tres cifras no se puede distinguir de forma segura\n  // entre miles y una entrada decimal con precisión no admitida. Se exige que el\n  // usuario haga explícita su intención: 10555/10,555.00 o 10.55.\n  if (/^\\d{1,3}[.,]\\d{3}$/.test(cleaned)) {\n    throw new Error(\n      'Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55',\n    );\n  }\n\n  let integerDigits;\n  let decimalPart = '';\n  const plain = /^\\d+$/;\n  const simpleDecimal = /^(\\d+)[.,](\\d{1,2})$/;\n  const usGrouped = /^(\\d{1,3}(?:,\\d{3})+)(?:\\.(\\d{1,2}))?$/;\n  const euGrouped = /^(\\d{1,3}(?:\\.\\d{3})+)(?:,(\\d{1,2}))?$/;\n  const spaceGrouped = /^(\\d{1,3}(?: \\d{3})+)(?:[.,](\\d{1,2}))?$/;\n  const decimalMatch = cleaned.match(simpleDecimal);\n  const groupedMatch = cleaned.match(usGrouped) ?? cleaned.match(euGrouped) ?? cleaned.match(spaceGrouped);\n\n  if (plain.test(cleaned)) {\n    integerDigits = cleaned;\n  } else if (decimalMatch) {\n    integerDigits = decimalMatch[1] ?? '';\n    decimalPart = decimalMatch[2] ?? '';\n  } else if (groupedMatch) {\n    integerDigits = (groupedMatch[1] ?? '').replace(/[,. ]/g, '');\n    decimalPart = groupedMatch[2] ?? '';\n  } else {\n    throw new Error('Formato de monto inválido');\n  }\n\n  if (!integerDigits) throw new Error('Monto inválido');\n  const whole = BigInt(integerDigits);\n  const cents = BigInt((decimalPart + '00').slice(0, 2));\n  const result = whole * 100n + cents;\n  if (result > BigInt(MAX_SAFE_MINOR)) throw new Error('Monto fuera de rango');\n  return Number(result);\n}\n\nfunction convertToBaseMinor(amountMinor, fxRateMicros) {\n  assertMoneyMinor(amountMinor);\n  assertSafeInteger(fxRateMicros, 'fxRateMicros');\n  if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');\n  if (fxRateMicros > MAX_RATE_MICROS) throw new Error('Tasa fuera de rango');\n  const numerator = BigInt(amountMinor) * BigInt(fxRateMicros);\n  const rounded = (numerator + BigInt(RATE_SCALE / 2)) / BigInt(RATE_SCALE);\n  if (rounded > BigInt(MAX_SAFE_MINOR)) throw new Error('Conversión fuera de rango');\n  return Number(rounded);\n}\n\nfunction rateToMicros(rate) {\n  const match = rate.trim().match(/^(\\d+)(?:[.,](\\d{1,6}))?$/);\n  if (!match) throw new Error('Formato de tasa inválido');\n  const whole = BigInt(match[1] ?? '0');\n  const fraction = BigInt((match[2] ?? '').padEnd(6, '0'));\n  const micros = whole * BigInt(RATE_SCALE) + fraction;\n  if (micros <= 0n) throw new Error('La tasa debe ser mayor que cero');\n  if (micros > BigInt(MAX_RATE_MICROS)) throw new Error('Tasa fuera de rango');\n  return Number(micros);\n}\n\nfunction formatRateMicros(fxRateMicros) {\n  assertSafeInteger(fxRateMicros, 'fxRateMicros');\n  if (fxRateMicros <= 0) throw new Error('La tasa debe ser mayor que cero');\n  if (fxRateMicros > MAX_RATE_MICROS) throw new Error('Tasa fuera de rango');\n  const whole = Math.floor(fxRateMicros / RATE_SCALE);\n  const fraction = String(fxRateMicros % RATE_SCALE).padStart(6, '0').replace(/0+$/, '');\n  return fraction ? `${whole}.${fraction}` : String(whole);\n}\n\nfunction formatMinorForInput(amountMinor) {\n  assertMoneyMinor(amountMinor);\n  const value = BigInt(amountMinor);\n  const whole = value / 100n;\n  const cents = String(value % 100n).padStart(2, '0');\n  return `${whole}.${cents}`;\n}\n\n",
+  "transform_note": "Removed type-only import and unneeded formatMoney/signedBaseAmount; removed export keywords and only listed TypeScript parameter/return/variable annotations. Logic bodies unchanged.",
+  "results": [
+    {
+      "name": "ambiguous:10,555",
+      "expected": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "actual": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous:10.555",
+      "expected": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "actual": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous:RD$ 10.555",
+      "expected": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "actual": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "pass": true
+    },
+    {
+      "name": "ambiguous:10,555 USD",
+      "expected": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "actual": {
+        "error": "Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55"
+      },
+      "pass": true
+    },
+    {
+      "name": "correction:10555",
+      "expected": 1055500,
+      "actual": 1055500,
+      "pass": true
+    },
+    {
+      "name": "correction:10,555.00",
+      "expected": 1055500,
+      "actual": 1055500,
+      "pass": true
+    },
+    {
+      "name": "correction:10.555,00",
+      "expected": 1055500,
+      "actual": 1055500,
+      "pass": true
+    },
+    {
+      "name": "correction:10.55",
+      "expected": 1055,
+      "actual": 1055,
+      "pass": true
+    },
+    {
+      "name": "correction:10,55",
+      "expected": 1055,
+      "actual": 1055,
+      "pass": true
+    },
+    {
+      "name": "reject:-100",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "reject:+100",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "reject:abc200",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "reject:200abc",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "reject:10.555.00",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "editable:0",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "editable:1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "name": "editable:120050",
+      "expected": 120050,
+      "actual": 120050,
+      "pass": true
+    },
+    {
+      "name": "editable:9000000000000",
+      "expected": 9000000000000,
+      "actual": 9000000000000,
+      "pass": true
+    },
+    {
+      "name": "rate-roundtrip:60000000",
+      "expected": 60000000,
+      "actual": 60000000,
+      "pass": true
+    },
+    {
+      "name": "rate-roundtrip:60123456",
+      "expected": 60123456,
+      "actual": 60123456,
+      "pass": true
+    },
+    {
+      "name": "USD10-rate60-edit",
+      "expected": 60000,
+      "actual": 60000,
+      "pass": true
+    },
+    {
+      "name": "half-up-one-cent-rate60.5",
+      "expected": 61,
+      "actual": 61,
+      "pass": true
+    }
+  ],
+  "passed": 22,
+  "failed": 0
+}

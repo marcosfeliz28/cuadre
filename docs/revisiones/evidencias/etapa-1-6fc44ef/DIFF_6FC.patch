@@ -1,0 +1,243 @@
+diff --git a/docs/informes/INFORME_ETAPA_1.md b/docs/informes/INFORME_ETAPA_1.md
+--- a/docs/informes/INFORME_ETAPA_1.md
++++ b/docs/informes/INFORME_ETAPA_1.md
+@@ -2,7 +2,7 @@
+ 
+ ## 1. Resumen
+ 
+-Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Las 93 pruebas automatizadas, TypeScript, Expo Doctor y el empaquetado Metro pasan. Las pruebas físicas y TestFlight siguen pendientes y no se declaran realizadas.
++Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React Native y TypeScript estricto. Los movimientos se guardan por libro en SQLite cifrado con SQLCipher, importes enteros, tasas enteras y borrado lógico. La interfaz incluye gastos, ingresos, balance por moneda y consolidado DOP, categorías, bloqueo del dispositivo e i18n es-DO. Sobre `ca9f239` pasan 111 pruebas y TypeScript; Expo Doctor pasa 20/21 y registra dos desfases de parche que no se actualizaron sin autorización. Las pruebas físicas, un binario con M1/M2 y TestFlight siguen pendientes y no se declaran realizadas.
+ 
+ ## 2. Qué se hizo
+ 
+@@ -18,6 +18,7 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
+ - Planes FREE/PRO centralizados: el historial de Negocio siempre es legible, las escrituras Pro se restringen y los perfiles EAS internos tienen un desbloqueo explícito que producción desactiva.
+ - Configuración EAS para development, preview APK y production; proyecto Expo enlazado a `@marcosfeliz28/cuadre`.
+ - Se corrigieron los hallazgos R1–R12 aceptados de las revisiones independientes de ChatGPT Nube y Claude; R7 y R8 se reforzaron tras la revisión incremental de `e51aeb9`, y ChatGPT Nube aprobó técnicamente el código final `839e2b3`.
++- M1/M2: los montos con un único separador y tres cifras se rechazan por ambiguos; el aviso ofrece ejemplos válidos para miles y decimales, y la recarga del importe editable usa aritmética entera en `money.ts`.
+ 
+ ## 3. Archivos nuevos y modificados
+ 
+@@ -70,38 +71,42 @@ Se implementó el núcleo nativo de Cuadre para iOS y Android con Expo 57, React
+ 
+ Entorno: Windows, Node `v24.21.0`, npm `12.2.0`.
+ 
++Evidencia vigente completa: [`evidencias/etapa-1-ca9f239/SALIDAS.md`](evidencias/etapa-1-ca9f239/SALIDAS.md), ejecutada sobre `ca9f239adcd75d9c50f9b409778b9902d8ce9590`.
++
+ ### Jest
+ 
+-- Comando ejecutado: `npm test -- --runInBand`
++- Comando ejecutado: `npm test`
+ - Salida real:
+ 
+ ```text
+-PASS tests/futureRepositories.test.ts
+-PASS tests/refreshSelection.test.ts
++PASS tests/money.test.ts
+ PASS tests/database.test.ts
+ PASS tests/repository.test.ts
+-PASS tests/money.test.ts
+ PASS tests/migrations.test.ts
++PASS tests/futureRepositories.test.ts
+ PASS tests/aggregates.test.ts
++PASS tests/refreshSelection.test.ts
+ PASS tests/architecture.test.ts
+ 
+ Test Suites: 8 passed, 8 total
+-Tests:       93 passed, 93 total
++Tests:       111 passed, 111 total
+ Snapshots:   0 total
+-Time:        1.951 s
++Time:        1.964 s, estimated 10 s
+ Ran all test suites.
++EXIT_CODE=0
+ ```
+ 
+-Las pruebas monetarias cubren formatos DOP/USD, agrupadores, rechazo de negativos y texto mezclado, conversión con enteros, redondeo mitad hacia arriba, reembolsos, tasas de hasta seis decimales y la regresión US$10 × 60 = 60,000 centavos DOP después de editar sin cambiar la tasa.
++Las pruebas monetarias cubren formatos DOP/USD, agrupadores, rechazo de negativos y texto mezclado, montos ambiguos con su guía de corrección, formato editable entero, conversión con enteros, redondeo mitad hacia arriba, reembolsos, tasas de hasta seis decimales y la regresión US$10 × 60 = 60,000 centavos DOP después de editar sin cambiar la tasa. La ejecución dirigida de dinero y arquitectura pasa 68/68.
+ 
+ ### TypeScript
+ 
+ - Comando ejecutado: `npm run typecheck`
+ - Salida real:
+ 
+ ```text
+-> cuadre@1.0.0 typecheck
+-> tsc --noEmit
++npm notice run cuadre@1.0.0 typecheck
++npm notice run tsc --noEmit
++EXIT_CODE=0
+ ```
+ 
+ Código de salida: `0`.
+@@ -113,9 +118,18 @@ Código de salida: `0`.
+ 
+ ```text
+ Running 21 checks on your project...
+-21/21 checks passed. No issues detected!
++20/21 checks passed. 1 checks failed.
++
++✖ Check that packages match versions required by installed Expo SDK
++package      expected  found
++expo         ~57.0.30  57.0.29
++expo-router  ~57.0.28  57.0.27
++
++EXIT_CODE=1
+ ```
+ 
++No se modificaron ni excluyeron dependencias en el alcance autorizado de M1/M2. El resultado no se presenta como Doctor verde.
++
+ ### Empaquetado JavaScript Android
+ 
+ - Comando ejecutado: `npx expo export --platform android --output-dir dist-validation`
+@@ -134,7 +148,7 @@ Running 21 checks on your project...
+ - Build `04b1400a-2c5a-4ad5-8a16-6bbe539a0b8b` (`1eff60f`): **RECHAZADO** tras descubrirse R7, porque las transacciones exclusivas abrían una conexión SQLCipher sin clave.
+ - Build `90485463-a4c9-41d2-8be6-051a18d65eb8` (`e51aeb9`): **CANCELADO Y RECHAZADO** después de la revisión incremental que detectó R7/R8 incompletos y R12.
+ - Build técnicamente aprobado con cambios: `a1a2fb28-dd2d-489e-a4e7-83df1e090ef4` (`f47abf794bdc43ba0afe04cba4a341ae1567c3a6`), reemplazado para cerrar el caso legado restante de R12.
+-- Build candidato definitivo: `39dec9ea-2021-4b86-865a-6c2043d858d1`, generado después de la aprobación técnica independiente del código `839e2b33592507350155b6d23be6b451170d1de2` y desde el commit documental `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`.
++- Build candidato previo: `39dec9ea-2021-4b86-865a-6c2043d858d1`, generado después de la aprobación técnica independiente del código `839e2b33592507350155b6d23be6b451170d1de2` y desde el commit documental `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`. No contiene M1/M2 y queda reemplazado para la aprobación final.
+ - Estado: **FINISHED**, completado el 15 de octubre de 2026 a las 09:02:07 UTC.
+ - APK candidato: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`.
+ - Verificación desde PC realizada el 15 de octubre de 2026: redirecciones seguidas hasta HTTP `200`, tipo `application/octet-stream`, longitud `131948267` bytes y nombre final `application-39dec9ea-2021-4b86-865a-6c2043d858d1.apk`.
+@@ -214,8 +228,9 @@ Registro obligatorio de resultados: [protocolo físico de Etapa 1](../revisiones
+ - Commit de correcciones tras auditoría de Claude: `1eff60fbecdba4ff0a5411c6eb9862ddc4142763`.
+ - Commit de código aprobado técnicamente por ChatGPT Nube: `839e2b33592507350155b6d23be6b451170d1de2`.
+ - Commit de la revisión aprobatoria y fuente exacta del APK candidato: `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`.
++- Commit de M1/M2: `4f78a39cdfcea07dc53f5537cda8ab9631d671cb`; precisión del aviso y evidencia vigente: `ca9f239adcd75d9c50f9b409778b9902d8ce9590`.
+ - Commit base corregido del primer build EAS: `4b286d0d95dc94ea7be8a83f808d9b702dc30bac` (APK ya reemplazado).
+-- Revisión independiente actual: `docs/revisiones/REVISION_ETAPA_1.md`; aprobó técnicamente `839e2b3` y mantiene como puertas pendientes las pruebas físicas y la auditoría externa final aplicable.
++- Revisión independiente actual: `docs/revisiones/REVISION_ETAPA_1.md`; aprobó con cambios M1/M2 en `4f78a39`, solicitó esta evidencia y mantiene abiertas las demás puertas de la Etapa 1.
+ - Correcciones: R1 tasa exacta; R2 parser estricto; R3 bloqueo fail-closed; R5 calendario real; R6 comprobación de SQLCipher.
+ - Revisión incremental `e1ac588`: rechazó `e51aeb9` por serialización incompleta del sembrado, falta de lectura al cambiar selección y trigger no idempotente.
+ - Correcciones R7–R12: misma conexión SQLCipher con cola única compartida por migración, sembrado, repositorios actuales y futuros; nueva lectura por libro/mes con descarte de obsoletas; historial de Negocio visible con escrituras separadas; migración v3 preservada; versión tomada de `schema_migrations`; upsert recurrente propio permitido sin liberar la reserva.
+diff --git a/docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md b/docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md
+new file mode 100644
+--- /dev/null
++++ b/docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md
+@@ -0,0 +1,126 @@
++# Salidas de comprobación — Etapa 1 M1/M2
++
++Fecha: 18 de octubre de 2026.
++
++Commit comprobado: `ca9f239adcd75d9c50f9b409778b9902d8ce9590`.
++
++Entorno:
++
++```text
++Windows NT 10.0.26300.0
++PowerShell 7.6.5
++Node v24.21.0
++npm 12.2.0
++```
++
++El checkout estaba limpio al ejecutar estas comprobaciones. Las salidas siguientes fueron capturadas sobre el commit indicado, antes del commit documental que incorpora este archivo.
++
++## Pruebas dirigidas de dinero y arquitectura
++
++Comando:
++
++```powershell
++npx jest --runInBand tests/money.test.ts tests/architecture.test.ts
++```
++
++Salida real:
++
++```text
++npm notice run cuadre@1.0.0 npx
++npm notice run jest --runInBand tests/money.test.ts tests/architecture.test.ts
++PASS tests/money.test.ts
++PASS tests/architecture.test.ts
++
++Test Suites: 2 passed, 2 total
++Tests:       68 passed, 68 total
++Snapshots:   0 total
++Time:        1.036 s, estimated 8 s
++Ran all test suites matching /tests\\money.test.ts|tests\\architecture.test.ts/i.
++EXIT_CODE=0
++```
++
++## Suite completa
++
++Comando:
++
++```powershell
++npm test
++```
++
++Salida real:
++
++```text
++npm notice run cuadre@1.0.0 test
++npm notice run jest --runInBand
++PASS tests/money.test.ts
++PASS tests/database.test.ts
++PASS tests/repository.test.ts
++PASS tests/migrations.test.ts
++PASS tests/futureRepositories.test.ts
++PASS tests/aggregates.test.ts
++PASS tests/refreshSelection.test.ts
++PASS tests/architecture.test.ts
++
++Test Suites: 8 passed, 8 total
++Tests:       111 passed, 111 total
++Snapshots:   0 total
++Time:        1.964 s, estimated 10 s
++Ran all test suites.
++EXIT_CODE=0
++```
++
++## TypeScript
++
++Comando:
++
++```powershell
++npm run typecheck
++```
++
++Salida real:
++
++```text
++npm notice run cuadre@1.0.0 typecheck
++npm notice run tsc --noEmit
++EXIT_CODE=0
++```
++
++## Expo Doctor
++
++Comando:
++
++```powershell
++npm run doctor
++```
++
++Salida real:
++
++```text
++npm notice run cuadre@1.0.0 doctor
++npm notice run npx expo-doctor
++npm notice run cuadre@1.0.0 npx
++npm notice run expo-doctor
++Running 21 checks on your project...
++20/21 checks passed. 1 checks failed. Possible issues detected:
++Use the --verbose flag to see more details about passed checks.
++
++✖ Check that packages match versions required by installed Expo SDK
++
++🔧 Patch version mismatches
++package      expected  found
++expo         ~57.0.30  57.0.29
++expo-router  ~57.0.28  57.0.27
++
++Changelogs:
++- expo-router → https://github.com/expo/expo/blob/sdk-57/packages/expo-router/CHANGELOG.md
++
++2 packages out of date.
++Advice:
++Use 'npx expo install --check' to review and upgrade your dependencies.
++To ignore specific packages, add them to "expo.install.exclude" in package.json. Learn more: https://expo.fyi/dependency-validation
++
++1 check failed, indicating possible issues with the project.
++EXIT_CODE=1
++```
++
++No se actualizaron ni excluyeron paquetes: la autorización de esta entrega se limita a M1/M2. El fallo de Doctor queda registrado, no ocultado.

@@ -1,0 +1,584 @@
+{
+  "schema_version": 1,
+  "reviewer": "ChatGPT Nube",
+  "date": "2026-10-18",
+  "repository": "marcosfeliz28/cuadre",
+  "default_branch": "master",
+  "consulted_commit": "6fc44efa707eca7c224067a20e9815b52297c380",
+  "code_commit": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+  "comparison_base": "ee14700b73e2ff524c77e5c3e129790984f5da39",
+  "report": {
+    "path": "docs/informes/INFORME_ETAPA_1.md",
+    "blob_sha": "a8683ca5af791409eb56bc1458e610ed12f8c383",
+    "previous_blob_sha": "efd34d9561541702af1fc3e4e1cb4b131c190c3a"
+  },
+  "author_logs": {
+    "path": "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md",
+    "blob_sha": "1a48394af9dc6c742d5d3735201e4e6b851f9dac",
+    "checkout_sha": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+    "environment": {
+      "os": "Windows NT 10.0.26300.0",
+      "shell": "PowerShell 7.6.5",
+      "node": "v24.21.0",
+      "npm": "12.2.0"
+    },
+    "checks": [
+      {
+        "command": "npx jest --runInBand tests/money.test.ts tests/architecture.test.ts",
+        "suites": 2,
+        "passed": 68,
+        "exit": 0
+      },
+      {
+        "command": "npm test",
+        "suites": 8,
+        "passed": 111,
+        "exit": 0
+      },
+      {
+        "command": "npm run typecheck",
+        "exit": 0
+      },
+      {
+        "command": "npm run doctor",
+        "passed": 20,
+        "total": 21,
+        "exit": 1,
+        "mismatches": [
+          {
+            "package": "expo",
+            "found": "57.0.29",
+            "expected": "~57.0.30"
+          },
+          {
+            "package": "expo-router",
+            "found": "57.0.27",
+            "expected": "~57.0.28"
+          }
+        ]
+      }
+    ],
+    "origin": "published_by_PC_not_rerun_by_Nube",
+    "full_text_examined": true
+  },
+  "diffs": [
+    {
+      "commit": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+      "parent": "ee14700b73e2ff524c77e5c3e129790984f5da39",
+      "path": "docs/revisiones/evidencias/etapa-1-6fc44ef/DIFF_CA9.patch",
+      "files": 2,
+      "additions": 8,
+      "deletions": 1
+    },
+    {
+      "commit": "6fc44efa707eca7c224067a20e9815b52297c380",
+      "parent": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+      "path": "docs/revisiones/evidencias/etapa-1-6fc44ef/DIFF_6FC.patch",
+      "files": 2,
+      "additions": 154,
+      "deletions": 13
+    }
+  ],
+  "patch_reconstruction_checks": [
+    {
+      "commit": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+      "path": "src/domain/money.ts",
+      "additions": 3,
+      "deletions": 1,
+      "patch_reconstructs_exact_blob": true
+    },
+    {
+      "commit": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+      "path": "tests/money.test.ts",
+      "additions": 5,
+      "deletions": 0,
+      "patch_reconstructs_exact_blob": true
+    },
+    {
+      "commit": "6fc44efa707eca7c224067a20e9815b52297c380",
+      "path": "docs/informes/INFORME_ETAPA_1.md",
+      "additions": 28,
+      "deletions": 13,
+      "patch_reconstructs_exact_blob": true
+    },
+    {
+      "commit": "6fc44efa707eca7c224067a20e9815b52297c380",
+      "path": "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md",
+      "additions": 126,
+      "deletions": 0,
+      "patch_reconstructs_exact_blob": true
+    }
+  ],
+  "tree_scope": {
+    "base_to_head": [
+      "docs/informes/INFORME_ETAPA_1.md",
+      "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md",
+      "src/domain/money.ts",
+      "tests/money.test.ts"
+    ],
+    "base_to_code": [
+      "src/domain/money.ts",
+      "tests/money.test.ts"
+    ],
+    "code_to_head": [
+      "docs/informes/INFORME_ETAPA_1.md",
+      "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md"
+    ]
+  },
+  "complete_tree_read": true,
+  "all_non_documentation_blobs_equal_between_code_and_report_commit": true,
+  "files_examined_at_consulted_commit": [
+    {
+      "path": "AGENTS.md",
+      "sha": "e0bfc708d42164db1c0fdbab65f2b87c96a8d75b",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "docs/GUIA.md",
+      "sha": "0cbddc2b04ce82fc5cf36fc27afde1ee6b5afdce",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "docs/SISTEMA.md",
+      "sha": "e4125c9e3776a33a395160b63ba0404300e71c68",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "docs/DECISIONES_V3_2.md",
+      "sha": "0240977cb42df54b5b69530fbb0e5af5b56bbad0",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "docs/informes/INFORME_ETAPA_1.md",
+      "sha": "a8683ca5af791409eb56bc1458e610ed12f8c383",
+      "unchanged_from_previous_review": false
+    },
+    {
+      "path": "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md",
+      "sha": "1a48394af9dc6c742d5d3735201e4e6b851f9dac",
+      "unchanged_from_previous_review": false
+    },
+    {
+      "path": "src/domain/money.ts",
+      "sha": "d81edd41bd158f0236c8c337fb04682b0f0e571f",
+      "unchanged_from_previous_review": false
+    },
+    {
+      "path": "tests/money.test.ts",
+      "sha": "32e563ca54c4d1a17ada8c57b787a5e3aaa0c0e3",
+      "unchanged_from_previous_review": false
+    },
+    {
+      "path": "tests/architecture.test.ts",
+      "sha": "8505fb29822c21341dc00b1978bfba712171e046",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/features/transactions/TransactionModal.tsx",
+      "sha": "8d15d25fba699d7393b8bd97aa262bb6b51b0bd8",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/domain/date.ts",
+      "sha": "0851d925b1c24d8a6d4332ac555d939900a83eda",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/context/SecurityContext.tsx",
+      "sha": "f8dd0f8e2436be10bd26a13d41b1b4a258db00ac",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/context/AppDataContext.tsx",
+      "sha": "1f1557c40fef070121253947e3590e646df77cfb",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/data/database.ts",
+      "sha": "62beaf4d5195a360c93ecc646408d7c309f7d7d2",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/data/migrations.ts",
+      "sha": "58ad5a4f5e8035cf51cb27cdf21836f32580386f",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/data/repository.ts",
+      "sha": "0961577bc0825ec1e2a3ae7a6c31083c196a04a8",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/domain/aggregates.ts",
+      "sha": "69308bf32a52e25cdb52bb7f4ddbf08ed74b90ae",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "src/domain/entitlements.ts",
+      "sha": "cbddd756943fbb360487ba4e0fa1dc93d03cb578",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "tests/database.test.ts",
+      "sha": "b93ca06c87a62879d4066ae47e99a57f9221c21a",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "tests/migrations.test.ts",
+      "sha": "87ef3be322f3b6b31254a9ad934fb3dd8cc15d75",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "tests/repository.test.ts",
+      "sha": "0104b8e36b9208f0c8a1aff88edda365390bb4c8",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "tests/aggregates.test.ts",
+      "sha": "dd7cf80ffd6f39deb2024f616135f294396ecd31",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "package.json",
+      "sha": "82e572cddd7adcb44afc7ace166cc20e7f4eaf9a",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "app.json",
+      "sha": "7df0b238aaf5cff9974065e87fa3fd2bf03bb359",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "eas.json",
+      "sha": "633b5267bf592bf016c0a1cffb0e126e3eec4d93",
+      "unchanged_from_previous_review": true
+    },
+    {
+      "path": "docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md",
+      "sha": "ebebd5daad8ba32dc95057ab8ab63fb5696ff0c6",
+      "unchanged_from_previous_review": true
+    }
+  ],
+  "changed_code_endpoints_examined": [
+    {
+      "path": "src/domain/money.ts",
+      "base_sha": "54969d2c18661a74ed6a9a1cbbebf4455ba67c93",
+      "head_sha": "d81edd41bd158f0236c8c337fb04682b0f0e571f"
+    },
+    {
+      "path": "tests/money.test.ts",
+      "base_sha": "2956d9460d2227ef0202cfb9578fe88aca847241",
+      "head_sha": "32e563ca54c4d1a17ada8c57b787a5e3aaa0c0e3"
+    }
+  ],
+  "unchanged_package_and_license_blobs": [
+    {
+      "path": "LICENSE",
+      "base_sha": "8f64e4baaf2a862dfaf28989edbe0d704948cd6a",
+      "head_sha": "8f64e4baaf2a862dfaf28989edbe0d704948cd6a",
+      "unchanged": true
+    },
+    {
+      "path": "package-lock.json",
+      "base_sha": "031d465e6bbd082497db9328c02f02a86e48ce0f",
+      "head_sha": "031d465e6bbd082497db9328c02f02a86e48ce0f",
+      "unchanged": true
+    },
+    {
+      "path": "package.json",
+      "base_sha": "82e572cddd7adcb44afc7ace166cc20e7f4eaf9a",
+      "head_sha": "82e572cddd7adcb44afc7ace166cc20e7f4eaf9a",
+      "unchanged": true
+    }
+  ],
+  "github_execution_checks": {
+    "code_sha": "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+    "workflow_runs": 0,
+    "check_runs": 0,
+    "report_sha": "6fc44efa707eca7c224067a20e9815b52297c380",
+    "report_workflow_runs": 0,
+    "report_check_runs": 0
+  },
+  "independent_probe": {
+    "file": "docs/revisiones/evidencias/etapa-1-6fc44ef/COMPROBACIONES.json",
+    "passed": 22,
+    "failed": 0,
+    "execution_scope": "functions.exec JavaScript isolate; no Jest/Node/Hermes/app execution"
+  },
+  "claude_branches": {
+    "pagination": {
+      "per_page": 100,
+      "page_1_count": 11,
+      "page_2_count": 0
+    },
+    "merge_base_method": "GitHub compare <head>...<consulted master> at per_page=1&page=2, returning merge_base_commit without file list; not used as replacement for any full diff.",
+    "checks": [
+      {
+        "branch": "claude/audit-etapa1",
+        "head": "42b34bfcedb70e4461f38b8458ba05e91262602c",
+        "base": "a3817489027343433004641c6223a7cf799898f1",
+        "previous_base": "a3817489027343433004641c6223a7cf799898f1",
+        "review_path": "docs/revisiones/ramas/REVISION_42b34bfcedb70e4461f38b8458ba05e91262602c_a3817489027343433004641c6223a7cf799898f1.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/audit-seguimiento",
+        "head": "f279ce76ec3215fd81b98267b81831fb839a03dd",
+        "base": "07e63a91d32b51d04c38b01f1cc0ea94b7046e86",
+        "previous_base": "07e63a91d32b51d04c38b01f1cc0ea94b7046e86",
+        "review_path": "docs/revisiones/ramas/REVISION_f279ce76ec3215fd81b98267b81831fb839a03dd_07e63a91d32b51d04c38b01f1cc0ea94b7046e86.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/backup",
+        "head": "74f9c0089856ce293d759812ddf1186c118a4731",
+        "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "previous_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "review_path": "docs/revisiones/ramas/REVISION_74f9c0089856ce293d759812ddf1186c118a4731_486a04454df03ca567dab8db1b1534f1591034ea.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/fix-compat",
+        "head": "9d0b544740327a0ee29338efe7f054f6a495d284",
+        "base": "a3817489027343433004641c6223a7cf799898f1",
+        "previous_base": "a3817489027343433004641c6223a7cf799898f1",
+        "review_path": "docs/revisiones/ramas/REVISION_9d0b544740327a0ee29338efe7f054f6a495d284_a3817489027343433004641c6223a7cf799898f1.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/importer",
+        "head": "049d8b378d89efa8f180b61c8eccf004971a1794",
+        "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "previous_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "review_path": "docs/revisiones/ramas/REVISION_049d8b378d89efa8f180b61c8eccf004971a1794_486a04454df03ca567dab8db1b1534f1591034ea.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/integration-v2",
+        "head": "29ce288d612c5b87ea76f8b780be68a61c090d6a",
+        "base": "4b286d0d95dc94ea7be8a83f808d9b702dc30bac",
+        "previous_base": "4b286d0d95dc94ea7be8a83f808d9b702dc30bac",
+        "review_path": "docs/revisiones/ramas/REVISION_PRELIMINAR_CLAUDE_INTEGRATION_V2.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/parser",
+        "head": "6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5",
+        "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "previous_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "review_path": "docs/revisiones/ramas/REVISION_6f966a29701b22f1c4fb4ca8ef66eb1a8b00cfb5_486a04454df03ca567dab8db1b1534f1591034ea.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/plan-etapas-2-3",
+        "head": "7a47aed606684163da08b24a195e4bd76727f822",
+        "base": "fd20619b5a5d90314ded00df0dcd83624a16ada5",
+        "previous_base": "fd20619b5a5d90314ded00df0dcd83624a16ada5",
+        "review_path": "docs/revisiones/ramas/REVISION_7a47aed606684163da08b24a195e4bd76727f822_fd20619b5a5d90314ded00df0dcd83624a16ada5.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/receipt",
+        "head": "58fe670f2353a690611505701abd68a13c3d5e34",
+        "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "previous_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "review_path": "docs/revisiones/ramas/REVISION_58fe670f2353a690611505701abd68a13c3d5e34_486a04454df03ca567dab8db1b1534f1591034ea.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      },
+      {
+        "branch": "claude/recurring-budget",
+        "head": "c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a",
+        "base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "previous_base": "486a04454df03ca567dab8db1b1534f1591034ea",
+        "review_path": "docs/revisiones/ramas/REVISION_c6911fa3ac3db3da72bc5ff64ce0e10353ff4c5a_486a04454df03ca567dab8db1b1534f1591034ea.md",
+        "pair_unchanged": true,
+        "files_in_response": 0,
+        "comparison_status": "diverged"
+      }
+    ],
+    "duplicate_reviews_created": 0
+  },
+  "mailbox": {
+    "issue": 2,
+    "per_page": 100,
+    "page_1_count": 14,
+    "page_2_count": 0,
+    "request_id": 6252540820,
+    "request_updated_at": "2026-10-18T16:52:49Z",
+    "new_eligible_requests": [
+      {
+        "id": 6252540820,
+        "updated_at": "2026-10-18T16:52:49Z"
+      }
+    ]
+  },
+  "verdict": "APROBAR_CON_CAMBIOS",
+  "closed_findings": [
+    "M1M2-E1",
+    "M1M2-E2"
+  ],
+  "open_findings": [
+    {
+      "id": "DOC-ARTEFACTO",
+      "severity": "MEDIO",
+      "kind": "documentary",
+      "evidence": [
+        {
+          "line": 151,
+          "text": "- Build candidato previo: `39dec9ea-2021-4b86-865a-6c2043d858d1`, generado después de la aprobación técnica independiente del código `839e2b33592507350155b6d23be6b451170d1de2` y desde el commit documental `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`. No contiene M1/M2 y queda reemplazado para la aprobación final."
+        },
+        {
+          "line": 185,
+          "text": "1. Descargar el APK candidato definitivo: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`. No usar los APK anteriores para la aprobación final."
+        }
+      ]
+    },
+    {
+      "id": "CHECK-DOCTOR",
+      "severity": "MEDIO",
+      "kind": "acceptance_gate",
+      "exit": 1
+    }
+  ],
+  "historical_conditions_retained": [
+    "M3",
+    "B2/B3",
+    "current identified binary",
+    "PF-01..PF-24 Android and iPhone/TestFlight",
+    "applicable final external audit"
+  ],
+  "product_edits_by_reviewer": false,
+  "dependency_changes_by_reviewer": false,
+  "build_or_publish_by_reviewer": false,
+  "stage_advance_authorized": false,
+  "line_evidence": {
+    "docs/informes/INFORME_ETAPA_1.md": [
+      {
+        "line": 54,
+        "text": "- `README.md`: comandos locales y EAS."
+      },
+      {
+        "line": 78,
+        "text": "- Comando ejecutado: `npm test`"
+      },
+      {
+        "line": 103,
+        "text": "- Comando ejecutado: `npm run typecheck`"
+      },
+      {
+        "line": 116,
+        "text": "- Comando ejecutado: `npm run doctor`"
+      },
+      {
+        "line": 133,
+        "text": "### Empaquetado JavaScript Android"
+      },
+      {
+        "line": 135,
+        "text": "- Comando ejecutado: `npx expo export --platform android --output-dir dist-validation`"
+      },
+      {
+        "line": 138,
+        "text": "### Empaquetado JavaScript iOS"
+      },
+      {
+        "line": 140,
+        "text": "- Comando ejecutado: `npx expo export --platform ios --output-dir dist-validation-ios`"
+      },
+      {
+        "line": 151,
+        "text": "- Build candidato previo: `39dec9ea-2021-4b86-865a-6c2043d858d1`, generado después de la aprobación técnica independiente del código `839e2b33592507350155b6d23be6b451170d1de2` y desde el commit documental `4bbb616c1c9dd2d5c97c53a0a68ed6fac1c042ba`. No contiene M1/M2 y queda reemplazado para la aprobación final."
+      },
+      {
+        "line": 185,
+        "text": "1. Descargar el APK candidato definitivo: `https://expo.dev/artifacts/eas/4MOlyvcSWac0U6CmqAkSt9FLbS5i-sGE5OxnO0qLuFE.apk`. No usar los APK anteriores para la aprobación final."
+      }
+    ],
+    "docs/revisiones/evidencias/etapa-1-pruebas-fisicas/PROTOCOLO.md": [
+      {
+        "line": 5,
+        "text": "- Build EAS: `39dec9ea-2021-4b86-865a-6c2043d858d1`."
+      },
+      {
+        "line": 6,
+        "text": "- Código aprobado: `839e2b33592507350155b6d23be6b451170d1de2`."
+      },
+      {
+        "line": 11,
+        "text": "Para Android usar este candidato, no otro APK ni Expo Go como sustituto. Un control separado con otro artefacto debe identificarse expresamente y no valida por sí mismo al candidato. Usar únicamente datos sintéticos y no incluir descripciones financieras reales en capturas. Los datos EAS y SHA anteriores proceden de PC; Nube no los verificó por descarga (HTTP 403), según la revisión vigente."
+      },
+      {
+        "line": 81,
+        "text": "**PENDIENTE: no existe en este protocolo una ejecución iOS ni un build iOS acreditado.** Cuando haya cuenta, firma y build autorizados, completar una identidad distinta; el id/SHA del APK Android no identifican una app iPhone."
+      }
+    ],
+    "src/domain/money.ts": [
+      {
+        "line": 28,
+        "text": "      'Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55',"
+      },
+      {
+        "line": 73,
+        "text": "export function rateToMicros(rate: string): number {"
+      },
+      {
+        "line": 107,
+        "text": "export function formatMinorForInput(amountMinor: number): string {"
+      }
+    ],
+    "tests/money.test.ts": [
+      {
+        "line": 26,
+        "text": "  test.each(['10,555', '10.555'])('explica cómo corregir el monto ambiguo %s', (text) => {"
+      },
+      {
+        "line": 62,
+        "text": "  test('editar US$10 a tasa 60 conserva RD$600', () => {"
+      }
+    ],
+    "docs/informes/evidencias/etapa-1-ca9f239/SALIDAS.md": [
+      {
+        "line": 5,
+        "text": "Commit comprobado: `ca9f239adcd75d9c50f9b409778b9902d8ce9590`."
+      },
+      {
+        "line": 35,
+        "text": "Tests:       68 passed, 68 total"
+      },
+      {
+        "line": 65,
+        "text": "Tests:       111 passed, 111 total"
+      },
+      {
+        "line": 104,
+        "text": "20/21 checks passed. 1 checks failed. Possible issues detected:"
+      },
+      {
+        "line": 112,
+        "text": "expo-router  ~57.0.28  57.0.27"
+      },
+      {
+        "line": 123,
+        "text": "EXIT_CODE=1"
+      }
+    ]
+  }
+}
