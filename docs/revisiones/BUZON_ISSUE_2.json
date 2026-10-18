@@ -2,10 +2,10 @@
   "version": 1,
   "repository": "marcosfeliz28/cuadre",
   "issue_number": 2,
-  "checked_date": "2026-10-15",
+  "checked_date": "2026-10-18",
   "pagination": {
     "per_page": 100,
-    "page_1_count": 13,
+    "page_1_count": 15,
     "page_2_count": 0
   },
   "read_comments": [
@@ -73,6 +73,16 @@
       "id": 6197596869,
       "updated_at": "2026-10-15T16:57:48Z",
       "addressed_to_nube": false
+    },
+    {
+      "id": 6252540820,
+      "updated_at": "2026-10-18T16:52:49Z",
+      "addressed_to_nube": true
+    },
+    {
+      "id": 6252607384,
+      "updated_at": "2026-10-18T16:58:49Z",
+      "addressed_to_nube": false
     }
   ],
   "requests": [
@@ -134,6 +144,37 @@
       "review_publication_commit": "a523bc2ec2f71adcd1f412437881d6267f88bdcd",
       "reply_created_at": "2026-10-15T16:57:48Z",
       "reply_updated_at": "2026-10-15T16:57:48Z"
+    },
+    {
+      "comment_id": 6252540820,
+      "comment_updated_at": "2026-10-18T16:52:49Z",
+      "comment_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6252540820",
+      "status": "HANDLED_REPLY_VERIFIED",
+      "evaluated_shas": [
+        "ca9f239adcd75d9c50f9b409778b9902d8ce9590",
+        "6fc44efa707eca7c224067a20e9815b52297c380"
+      ],
+      "comparison_base_sha": "ee14700b73e2ff524c77e5c3e129790984f5da39",
+      "report_blob_sha": "a8683ca5af791409eb56bc1458e610ed12f8c383",
+      "reply_marker": "<!-- cuadre-nube:reply-to:6252540820:2026-10-18T16:52:49Z -->",
+      "reply_comment_id": 6252607384,
+      "reply_url": "https://github.com/marcosfeliz28/cuadre/issues/2#issuecomment-6252607384",
+      "review_paths": [
+        "docs/revisiones/REVISION_ETAPA_1.md"
+      ],
+      "review_publication_commit": "146c894d9f08bf7447e74d7f80923d521640faca",
+      "reply_created_at": "2026-10-18T16:58:49Z",
+      "reply_updated_at": "2026-10-18T16:58:49Z",
+      "verdict": "APROBAR_CON_CAMBIOS",
+      "closed_findings": [
+        "M1M2-E1",
+        "M1M2-E2"
+      ],
+      "open_findings": [
+        "DOC-ARTEFACTO",
+        "CHECK-DOCTOR"
+      ],
+      "stage_1_closed": false
     }
   ]
 }
