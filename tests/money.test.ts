@@ -23,6 +23,11 @@ describe('money', () => {
   ])('rechaza monto inválido o ambiguo %s', (text) => {
     expect(() => parseAmountToMinor(text)).toThrow();
   });
+  test.each(['10,555', '10.555'])('explica cómo corregir el monto ambiguo %s', (text) => {
+    expect(() => parseAmountToMinor(text)).toThrow(
+      'Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55',
+    );
+  });
   test.each([
     ['1200', 120_000],
     ['1,200.00', 120_000],

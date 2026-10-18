@@ -24,7 +24,9 @@ export function parseAmountToMinor(input: string): number {
   // entre miles y una entrada decimal con precisión no admitida. Se exige que el
   // usuario haga explícita su intención: 10555/10,555.00 o 10.55.
   if (/^\d{1,3}[.,]\d{3}$/.test(cleaned)) {
-    throw new Error('Monto ambiguo: escribe los miles sin separador o añade .00');
+    throw new Error(
+      'Monto ambiguo: para miles usa 10555, 10,555.00 o 10.555,00; para decimales usa dos cifras, por ejemplo 10.55',
+    );
   }
 
   let integerDigits: string;
